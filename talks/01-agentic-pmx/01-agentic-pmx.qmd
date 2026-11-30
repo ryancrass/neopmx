@@ -1104,7 +1104,7 @@ source("../../R/helpers.R")
 
 ---
 
-## 02 · Data Assembly (Template)
+## 02 · Data Assembly Example
 
 ```{=html}
 <div class="tpl-wrap">
@@ -1118,20 +1118,20 @@ source("../../R/helpers.R")
     </div>
   </div>
 
-  <div class="tpl-grid">
-    <!-- SKILL.md -->
-    <div class="tpl-card t-skill">
+  <div class="tpl-pipeline">
+    <!-- Prompt -->
+    <div class="tpl-card t-prompt">
       <div class="tpl-head">
-        <span class="tpl-title">SKILL.md Excerpt</span>
-        <span class="tpl-chip">.agent/skills/data-assembly/SKILL.md</span>
+        <span class="tpl-title">Scientist Prompt</span>
+        <span class="tpl-chip">CLI Agent</span>
       </div>
-      <pre class="tpl-pre"><span class="k">name:</span> data-assembly
-<span class="k">description:</span> Build NONMEM-ready PK/PD datasets
-<span class="c"># Rules &amp; Guardrails</span>
-- Derive CrCL, BSA &amp; eGFR using <span class="s">scicalc</span> functions only
-- Preserve source USUBJID traceability &amp; numeric flags
-- Assert zero missing dosing times; log BLQ % summary
-- Write reproducible R script + QC summary table</pre>
+      <div class="tpl-prompt-box">
+        <div>“Assemble a NONMEM-ready PopPK dataset from <code>adsl</code> and <code>adpc</code>. Derive baseline CrCL and Mosteller BSA with <code>scicalc</code>, set <code>MDV</code> for BLQ records, and output a dataset QC summary.”</div>
+      </div>
+    </div>
+
+    <div class="tpl-pipe-arrow" style="grid-column: 2;" aria-hidden="true">
+      <svg viewBox="0 0 24 20" width="22" height="18"><line x1="1" y1="10" x2="14" y2="10" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/><polygon points="13,4 23,10 13,16" fill="#0284c7"/></svg>
     </div>
 
     <!-- Generated R Code -->
@@ -1149,37 +1149,54 @@ pk_dat &lt;- adpc |&gt;
     BSA  = calc_bsa(HTBL, WTBL, method = <span class="s">"mosteller"</span>),
     MDV  = ifelse(EVID == 1 | BLQ == 1, 1L, 0L)
   )
-stopifnot(!anyNA(pk_dat$TIME), !anyNA(pk_dat$AMT[pk_dat$EVID == 1]))</pre>
+stopifnot(
+  !anyNA(pk_dat$TIME),
+  !anyNA(pk_dat$AMT[pk_dat$EVID == 1])
+)</pre>
     </div>
 
-    <!-- Scientist Prompt -->
-    <div class="tpl-card t-prompt">
-      <div class="tpl-head">
-        <span class="tpl-title">Scientist Prompt</span>
-        <span class="tpl-chip">CLI Coding Agent</span>
-      </div>
-      <div class="tpl-prompt-box">
-        <div>“Assemble a NONMEM-ready PopPK dataset from <code>adsl</code> and <code>adpc</code>. Derive baseline CrCL and Mosteller BSA with <code>scicalc</code>, set <code>MDV</code> for BLQ records, and output a dataset QC summary.”</div>
-      </div>
+    <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
+      <svg viewBox="0 0 24 20" width="22" height="18"><line x1="1" y1="10" x2="14" y2="10" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round"/><polygon points="13,4 23,10 13,16" fill="#0d9488"/></svg>
     </div>
 
     <!-- Rendered Output -->
     <div class="tpl-card t-output">
       <div class="tpl-head">
-        <span class="tpl-title">Rendered Output Excerpt</span>
+        <span class="tpl-title">Rendered Output</span>
         <span class="tpl-chip">Dataset QC Report</span>
       </div>
       <div class="tpl-out-body">
         <table class="tpl-mini-table">
           <thead><tr><th>Check / Metric</th><th>Result</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>Subjects / PK Observations</td><td>148 / 1,942</td><td><span class="tpl-badge-ok">Verified</span></td></tr>
-            <tr><td>BLQ Observations (MDV = 1)</td><td>80 (4.1%)</td><td><span class="tpl-badge-ok">Flagged</span></td></tr>
-            <tr class="hl"><td>Derived CrCL &amp; BSA (scicalc)</td><td>0 NAs · Range checked</td><td><span class="tpl-badge-ok">Pass</span></td></tr>
+            <tr><td>Subjects / PK Obs</td><td>148 / 1,942</td><td><span class="tpl-badge-ok">Verified</span></td></tr>
+            <tr><td>BLQ Obs (MDV = 1)</td><td>80 (4.1%)</td><td><span class="tpl-badge-ok">Flagged</span></td></tr>
+            <tr class="hl"><td>CrCL &amp; BSA (scicalc)</td><td>0 NAs · In range</td><td><span class="tpl-badge-ok">Pass</span></td></tr>
           </tbody>
         </table>
-        <div class="tpl-out-note"><span>Artifact: <code>data/derived/poppk_v1.csv</code></span><span>Git-tracked &amp; reproducible</span></div>
+        <div class="tpl-out-note"><span><code>data/derived/poppk_v1.csv</code></span><span>Git-tracked</span></div>
       </div>
+    </div>
+
+    <!-- Upward Connectors: SKILL.md -> Code & Output -->
+    <div class="tpl-skill-conn" style="grid-column: 3;" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="18" height="20"><line x1="10" y1="21" x2="10" y2="8" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="5,10 15,10 10,1" fill="#6366f1"/></svg>
+      <span class="tpl-skill-conn-label">Informs code generation</span>
+    </div>
+    <div class="tpl-skill-conn" style="grid-column: 5;" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="18" height="20"><line x1="10" y1="21" x2="10" y2="8" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="5,10 15,10 10,1" fill="#6366f1"/></svg>
+      <span class="tpl-skill-conn-label">Defines QC output standards</span>
+    </div>
+
+    <!-- SKILL.md -->
+    <div class="tpl-card t-skill">
+      <div class="tpl-head">
+        <span class="tpl-title">SKILL.md Excerpt</span>
+        <span class="tpl-chip">.agent/skills/data-assembly/SKILL.md</span>
+      </div>
+      <pre class="tpl-pre"><span class="k">name:</span> data-assembly  <span class="c"># Rules &amp; Guardrails</span>
+- Derive CrCL, BSA &amp; eGFR using <span class="s">scicalc</span> functions only; preserve source USUBJID traceability
+- Assert zero missing dosing times; flag BLQ records (MDV = 1) &amp; emit reproducible R script + QC summary table</pre>
     </div>
   </div>
 </div>
@@ -1187,7 +1204,7 @@ stopifnot(!anyNA(pk_dat$TIME), !anyNA(pk_dat$AMT[pk_dat$EVID == 1]))</pre>
 
 ---
 
-## 03 · Exploratory Analysis (Template)
+## 03 · Exploratory Analysis Example
 
 ```{=html}
 <div class="tpl-wrap">
@@ -1201,20 +1218,20 @@ stopifnot(!anyNA(pk_dat$TIME), !anyNA(pk_dat$AMT[pk_dat$EVID == 1]))</pre>
     </div>
   </div>
 
-  <div class="tpl-grid">
-    <!-- SKILL.md -->
-    <div class="tpl-card t-skill">
+  <div class="tpl-pipeline">
+    <!-- Prompt -->
+    <div class="tpl-card t-prompt">
       <div class="tpl-head">
-        <span class="tpl-title">SKILL.md Excerpt</span>
-        <span class="tpl-chip">.agent/skills/eda-pk/SKILL.md</span>
+        <span class="tpl-title">Scientist Prompt</span>
+        <span class="tpl-chip">CLI Agent</span>
       </div>
-      <pre class="tpl-pre"><span class="k">name:</span> exploratory-analysis
-<span class="k">description:</span> Standard PopPK exploratory diagnostics
-<span class="c"># Rules &amp; Guardrails</span>
-- Use <span class="s">pmxhelpr</span> plotting &amp; summary helpers for consistency
-- Generate both linear and semi-log PK profiles by dose
-- Include baseline covariate table stratified by study
-- Flag potential outliers (&gt;3 SD) for scientist review</pre>
+      <div class="tpl-prompt-box">
+        <div>“Run exploratory PK analysis on <code>poppk_v1.csv</code> using <code>pmxhelpr</code>: produce dose-stratified semi-log profiles (50, 150, 300 mg) and a baseline covariate table across Studies 101 and 102.”</div>
+      </div>
+    </div>
+
+    <div class="tpl-pipe-arrow" style="grid-column: 2;" aria-hidden="true">
+      <svg viewBox="0 0 24 20" width="22" height="18"><line x1="1" y1="10" x2="14" y2="10" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/><polygon points="13,4 23,10 13,16" fill="#0284c7"/></svg>
     </div>
 
     <!-- Generated R Code -->
@@ -1226,48 +1243,64 @@ stopifnot(!anyNA(pk_dat$TIME), !anyNA(pk_dat$AMT[pk_dat$EVID == 1]))</pre>
       <pre class="tpl-pre"><span class="k">library</span>(pmxhelpr); <span class="k">library</span>(ggplot2)
 
 p_pk &lt;- plot_pk_profiles(
-  data  = pk_dat,
-  x     = <span class="s">"TAFD"</span>, y = <span class="s">"DV"</span>,
-  group = <span class="s">"DOSE_COHORT"</span>,
-  scale = <span class="s">"log"</span>, summary = <span class="s">"mean_sd"</span>
+  data    = pk_dat,
+  x       = <span class="s">"TAFD"</span>,
+  y       = <span class="s">"DV"</span>,
+  group   = <span class="s">"DOSE_COHORT"</span>,
+  scale   = <span class="s">"log"</span>,
+  summary = <span class="s">"mean_sd"</span>
 )
 tbl_cov &lt;- summarize_covariates(pk_dat, by = <span class="s">"STUDY"</span>)</pre>
     </div>
 
-    <!-- Scientist Prompt -->
-    <div class="tpl-card t-prompt">
-      <div class="tpl-head">
-        <span class="tpl-title">Scientist Prompt</span>
-        <span class="tpl-chip">CLI Coding Agent</span>
-      </div>
-      <div class="tpl-prompt-box">
-        <div>“Run exploratory PK analysis on <code>poppk_v1.csv</code> using <code>pmxhelpr</code>: produce dose-stratified semi-log profiles (50, 150, 300 mg) and a baseline covariate table across Studies 101 and 102.”</div>
-      </div>
+    <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
+      <svg viewBox="0 0 24 20" width="22" height="18"><line x1="1" y1="10" x2="14" y2="10" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round"/><polygon points="13,4 23,10 13,16" fill="#0d9488"/></svg>
     </div>
 
     <!-- Rendered Output -->
     <div class="tpl-card t-output">
       <div class="tpl-head">
-        <span class="tpl-title">Rendered Output Excerpt</span>
+        <span class="tpl-title">Rendered Output</span>
         <span class="tpl-chip">Semi-Log PK Profile</span>
       </div>
       <div class="tpl-out-body">
-        <svg class="tpl-out-svg" viewBox="0 0 420 128">
-          <line x1="42" y1="104" x2="395" y2="104" stroke="#94a3b8" stroke-width="1.5"/>
-          <line x1="42" y1="14" x2="42" y2="104" stroke="#94a3b8" stroke-width="1.5"/>
-          <line x1="42" y1="44" x2="395" y2="44" stroke="#e2e8f0" stroke-dasharray="3 3"/>
-          <line x1="42" y1="74" x2="395" y2="74" stroke="#e2e8f0" stroke-dasharray="3 3"/>
-          <path d="M44,96 C62,28 84,22 126,34 C195,52 285,68 388,80" fill="none" stroke="#0d9488" stroke-width="2.6"/>
-          <path d="M44,99 C64,46 88,40 130,50 C198,66 286,80 388,90" fill="none" stroke="#0284c7" stroke-width="2.4"/>
-          <path d="M44,102 C66,68 92,64 134,72 C202,84 288,94 388,100" fill="none" stroke="#6366f1" stroke-width="2.2"/>
-          <text x="320" y="25" font-size="10" font-weight="700" fill="#0d9488">— 300 mg</text>
-          <text x="320" y="38" font-size="10" font-weight="700" fill="#0284c7">— 150 mg</text>
-          <text x="320" y="51" font-size="10" font-weight="700" fill="#6366f1">— 50 mg</text>
-          <text x="218" y="121" font-size="10" fill="#64748b" text-anchor="middle">Time After First Dose (h)</text>
-          <text x="14" y="62" font-size="10" fill="#64748b" text-anchor="middle" transform="rotate(-90 14 62)">Log Conc</text>
+        <svg class="tpl-out-svg" viewBox="0 0 380 156">
+          <line x1="40" y1="128" x2="362" y2="128" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="14" x2="40" y2="128" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="40" y1="52" x2="362" y2="52" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+          <line x1="40" y1="90" x2="362" y2="90" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+          <path d="M42,118 C60,32 82,24 122,40 C186,62 268,82 356,96" fill="none" stroke="#0d9488" stroke-width="2.6"/>
+          <path d="M42,122 C62,54 86,46 126,60 C190,80 270,96 356,110" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+          <path d="M42,126 C64,82 90,76 130,86 C194,102 272,114 356,122" fill="none" stroke="#6366f1" stroke-width="2.2"/>
+          <text x="292" y="28" font-size="11" font-weight="700" fill="#0d9488">— 300 mg</text>
+          <text x="292" y="43" font-size="11" font-weight="700" fill="#0284c7">— 150 mg</text>
+          <text x="292" y="58" font-size="11" font-weight="700" fill="#6366f1">— 50 mg</text>
+          <text x="200" y="148" font-size="10.5" fill="#64748b" text-anchor="middle">Time After First Dose (h)</text>
+          <text x="14" y="72" font-size="10.5" fill="#64748b" text-anchor="middle" transform="rotate(-90 14 72)">Log Conc</text>
         </svg>
-        <div class="tpl-out-note"><span>Dose-proportional Cmax &amp; AUC · 2 outlier flags</span><span>pmxhelpr figure</span></div>
+        <div class="tpl-out-note"><span>Dose-proportional · 2 outlier flags</span><span>pmxhelpr</span></div>
       </div>
+    </div>
+
+    <!-- Upward Connectors: SKILL.md -> Code & Output -->
+    <div class="tpl-skill-conn" style="grid-column: 3;" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="18" height="20"><line x1="10" y1="21" x2="10" y2="8" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="5,10 15,10 10,1" fill="#6366f1"/></svg>
+      <span class="tpl-skill-conn-label">Informs code generation</span>
+    </div>
+    <div class="tpl-skill-conn" style="grid-column: 5;" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="18" height="20"><line x1="10" y1="21" x2="10" y2="8" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="5,10 15,10 10,1" fill="#6366f1"/></svg>
+      <span class="tpl-skill-conn-label">Standardizes figure &amp; table output</span>
+    </div>
+
+    <!-- SKILL.md -->
+    <div class="tpl-card t-skill">
+      <div class="tpl-head">
+        <span class="tpl-title">SKILL.md Excerpt</span>
+        <span class="tpl-chip">.agent/skills/eda-pk/SKILL.md</span>
+      </div>
+      <pre class="tpl-pre"><span class="k">name:</span> exploratory-analysis  <span class="c"># Rules &amp; Guardrails</span>
+- Use <span class="s">pmxhelpr</span> plotting &amp; summary helpers; generate both linear and semi-log PK profiles stratified by dose
+- Include baseline covariate table by study &amp; flag potential outliers (&gt;3 SD) for scientist review</pre>
     </div>
   </div>
 </div>
@@ -1275,7 +1308,7 @@ tbl_cov &lt;- summarize_covariates(pk_dat, by = <span class="s">"STUDY"</span>)<
 
 ---
 
-## 04 · Model Development (Template)
+## 04 · Model Development Example
 
 ```{=html}
 <div class="tpl-wrap">
@@ -1291,20 +1324,20 @@ tbl_cov &lt;- summarize_covariates(pk_dat, by = <span class="s">"STUDY"</span>)<
     </div>
   </div>
 
-  <div class="tpl-grid">
-    <!-- SKILL.md -->
-    <div class="tpl-card t-skill">
+  <div class="tpl-pipeline">
+    <!-- Prompt -->
+    <div class="tpl-card t-prompt">
       <div class="tpl-head">
-        <span class="tpl-title">SKILL.md Excerpt</span>
-        <span class="tpl-chip">.agent/skills/model-dev/SKILL.md</span>
+        <span class="tpl-title">Scientist Prompt</span>
+        <span class="tpl-chip">CLI Agent</span>
       </div>
-      <pre class="tpl-pre"><span class="k">name:</span> model-development
-<span class="k">description:</span> Manage NONMEM / Monolix runs via hyperion
-<span class="c"># Rules &amp; Guardrails</span>
-- Increment run IDs sequentially; never overwrite parent runs
-- Submit &amp; parse runs exclusively via <span class="s">hyperion</span>
-- Check minimization, covariance step, RSE &amp; shrinkage
-- Log ΔOFV and scientific rationale before next iteration</pre>
+      <div class="tpl-prompt-box">
+        <div>“Branch <code>run002</code> from <code>run001</code> as a 2-compartment model in NONMEM via <code>hyperion</code>, verify convergence and parameter precision, and update the model comparison log.”</div>
+      </div>
+    </div>
+
+    <div class="tpl-pipe-arrow" style="grid-column: 2;" aria-hidden="true">
+      <svg viewBox="0 0 24 20" width="22" height="18"><line x1="1" y1="10" x2="14" y2="10" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/><polygon points="13,4 23,10 13,16" fill="#0284c7"/></svg>
     </div>
 
     <!-- Generated R Code -->
@@ -1315,40 +1348,57 @@ tbl_cov &lt;- summarize_covariates(pk_dat, by = <span class="s">"STUDY"</span>)<
       </div>
       <pre class="tpl-pre"><span class="k">library</span>(hyperion)
 
-mod002 &lt;- copy_model(<span class="s">"model/pk/run001"</span>, <span class="s">"model/pk/run002"</span>) |&gt;
-  update_model_desc(<span class="s">"2-CMT linear elimination (ADVAN4)"</span>)
+mod002 &lt;- copy_model(
+  <span class="s">"model/pk/run001"</span>,
+  <span class="s">"model/pk/run002"</span>
+) |&gt;
+  update_model_desc(<span class="s">"2-CMT linear (ADVAN4)"</span>)
 
 submit_model(mod002, engine = <span class="s">"nonmem"</span>)
 run_tbl &lt;- summarize_runs(c(<span class="s">"run001"</span>, <span class="s">"run002"</span>))</pre>
     </div>
 
-    <!-- Scientist Prompt -->
-    <div class="tpl-card t-prompt">
-      <div class="tpl-head">
-        <span class="tpl-title">Scientist Prompt</span>
-        <span class="tpl-chip">CLI Coding Agent</span>
-      </div>
-      <div class="tpl-prompt-box">
-        <div>“Branch <code>run002</code> from <code>run001</code> as a 2-compartment model in NONMEM via <code>hyperion</code>, verify convergence and parameter precision, and update the model comparison log.”</div>
-      </div>
+    <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
+      <svg viewBox="0 0 24 20" width="22" height="18"><line x1="1" y1="10" x2="14" y2="10" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round"/><polygon points="13,4 23,10 13,16" fill="#0d9488"/></svg>
     </div>
 
     <!-- Rendered Output -->
     <div class="tpl-card t-output">
       <div class="tpl-head">
-        <span class="tpl-title">Rendered Output Excerpt</span>
+        <span class="tpl-title">Rendered Output</span>
         <span class="tpl-chip">Hyperion Run Log</span>
       </div>
       <div class="tpl-out-body">
         <table class="tpl-mini-table">
-          <thead><tr><th>Run</th><th>Description</th><th>OFV (ΔOFV)</th><th>Max RSE</th></tr></thead>
+          <thead><tr><th>Run</th><th>Model</th><th>OFV (ΔOFV)</th><th>RSE</th></tr></thead>
           <tbody>
-            <tr><td>run001</td><td>1-CMT Base (ADVAN2)</td><td>1428.4 (—)</td><td>18.2%</td></tr>
-            <tr class="hl"><td>run002</td><td>2-CMT Base (ADVAN4)</td><td>1285.8 (−142.6)</td><td>13.6%</td></tr>
+            <tr><td>run001</td><td>1-CMT Base</td><td>1428.4 (—)</td><td>18.2%</td></tr>
+            <tr class="hl"><td>run002</td><td>2-CMT Base</td><td>1285.8 (−142.6)</td><td>13.6%</td></tr>
           </tbody>
         </table>
-        <div class="tpl-out-note"><span>Covariance step successful · Condition # = 42</span><span>Selected for covariate search</span></div>
+        <div class="tpl-out-note"><span>Cov step OK · Cond # = 42</span><span>Selected ✓</span></div>
       </div>
+    </div>
+
+    <!-- Upward Connectors: SKILL.md -> Code & Output -->
+    <div class="tpl-skill-conn" style="grid-column: 3;" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="18" height="20"><line x1="10" y1="21" x2="10" y2="8" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="5,10 15,10 10,1" fill="#6366f1"/></svg>
+      <span class="tpl-skill-conn-label">Governs run branching &amp; submission</span>
+    </div>
+    <div class="tpl-skill-conn" style="grid-column: 5;" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="18" height="20"><line x1="10" y1="21" x2="10" y2="8" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="5,10 15,10 10,1" fill="#6366f1"/></svg>
+      <span class="tpl-skill-conn-label">Enforces run log &amp; ΔOFV criteria</span>
+    </div>
+
+    <!-- SKILL.md -->
+    <div class="tpl-card t-skill">
+      <div class="tpl-head">
+        <span class="tpl-title">SKILL.md Excerpt</span>
+        <span class="tpl-chip">.agent/skills/model-dev/SKILL.md</span>
+      </div>
+      <pre class="tpl-pre"><span class="k">name:</span> model-development  <span class="c"># Rules &amp; Guardrails</span>
+- Increment run IDs sequentially via <span class="s">hyperion</span>; never overwrite parent NONMEM / Monolix runs
+- Check minimization, covariance step, RSE &amp; shrinkage; log ΔOFV &amp; rationale before next iteration</pre>
     </div>
   </div>
 </div>
@@ -1356,7 +1406,7 @@ run_tbl &lt;- summarize_runs(c(<span class="s">"run001"</span>, <span class="s">
 
 ---
 
-## 05 · Model Evaluation (Template)
+## 05 · Model Evaluation Example
 
 ```{=html}
 <div class="tpl-wrap">
@@ -1371,20 +1421,20 @@ run_tbl &lt;- summarize_runs(c(<span class="s">"run001"</span>, <span class="s">
     </div>
   </div>
 
-  <div class="tpl-grid">
-    <!-- SKILL.md -->
-    <div class="tpl-card t-skill">
+  <div class="tpl-pipeline">
+    <!-- Prompt -->
+    <div class="tpl-card t-prompt">
       <div class="tpl-head">
-        <span class="tpl-title">SKILL.md Excerpt</span>
-        <span class="tpl-chip">.agent/skills/model-eval/SKILL.md</span>
+        <span class="tpl-title">Scientist Prompt</span>
+        <span class="tpl-chip">CLI Agent</span>
       </div>
-      <pre class="tpl-pre"><span class="k">name:</span> model-evaluation
-<span class="k">description:</span> Standard GOF, VPC &amp; parameter tables
-<span class="c"># Rules &amp; Guardrails</span>
-- Extract diagnostics with <span class="s">hyperion</span>; style with <span class="s">pmxhelpr</span>
-- Always produce DV vs PRED/IPRED &amp; CWRES vs TIME/PRED
-- Run 500-replicate pcVPC stratified by key covariates
-- Report 95% CI, IIV (%CV) &amp; η-shrinkage in table</pre>
+      <div class="tpl-prompt-box">
+        <div>“Generate full evaluation diagnostics for final model <code>run014</code> using <code>hyperion</code> and <code>pmxhelpr</code>: 4-panel GOF, 500-rep pcVPC by dose, and a submission-ready parameter table.”</div>
+      </div>
+    </div>
+
+    <div class="tpl-pipe-arrow" style="grid-column: 2;" aria-hidden="true">
+      <svg viewBox="0 0 24 20" width="22" height="18"><line x1="1" y1="10" x2="14" y2="10" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/><polygon points="13,4 23,10 13,16" fill="#0284c7"/></svg>
     </div>
 
     <!-- Generated R Code -->
@@ -1396,52 +1446,67 @@ run_tbl &lt;- summarize_runs(c(<span class="s">"run001"</span>, <span class="s">
       <pre class="tpl-pre"><span class="k">library</span>(hyperion); <span class="k">library</span>(pmxhelpr)
 
 diag_df &lt;- read_model_diagnostics(<span class="s">"model/pk/run014"</span>)
+
 p_gof   &lt;- plot_gof_panel(diag_df, theme = <span class="s">"neopmx"</span>)
 p_vpc   &lt;- plot_pcvpc(diag_df, n_sim = 500, by = <span class="s">"DOSE"</span>)
 tbl_est &lt;- format_param_table(<span class="s">"model/pk/run014"</span>)</pre>
     </div>
 
-    <!-- Scientist Prompt -->
-    <div class="tpl-card t-prompt">
-      <div class="tpl-head">
-        <span class="tpl-title">Scientist Prompt</span>
-        <span class="tpl-chip">CLI Coding Agent</span>
-      </div>
-      <div class="tpl-prompt-box">
-        <div>“Generate full evaluation diagnostics for final model <code>run014</code> using <code>hyperion</code> and <code>pmxhelpr</code>: 4-panel GOF, 500-rep pcVPC by dose, and a submission-ready parameter table.”</div>
-      </div>
+    <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
+      <svg viewBox="0 0 24 20" width="22" height="18"><line x1="1" y1="10" x2="14" y2="10" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round"/><polygon points="13,4 23,10 13,16" fill="#0d9488"/></svg>
     </div>
 
     <!-- Rendered Output -->
     <div class="tpl-card t-output">
       <div class="tpl-head">
-        <span class="tpl-title">Rendered Output Excerpt</span>
+        <span class="tpl-title">Rendered Output</span>
         <span class="tpl-chip">GOF Diagnostics</span>
       </div>
       <div class="tpl-out-body">
-        <svg class="tpl-out-svg" viewBox="0 0 420 128">
+        <svg class="tpl-out-svg" viewBox="0 0 380 156">
           <!-- Left Panel: DV vs IPRED -->
-          <rect x="28" y="10" width="166" height="94" fill="#f8fafc" stroke="#cbd5e1"/>
-          <line x1="34" y1="98" x2="188" y2="16" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="4 3"/>
-          <circle cx="52" cy="87" r="3" fill="#0284c7"/><circle cx="70" cy="79" r="3" fill="#0284c7"/>
-          <circle cx="88" cy="68" r="3" fill="#0284c7"/><circle cx="106" cy="59" r="3" fill="#0284c7"/>
-          <circle cx="122" cy="49" r="3" fill="#0284c7"/><circle cx="144" cy="40" r="3" fill="#0284c7"/>
-          <circle cx="164" cy="30" r="3" fill="#0284c7"/><circle cx="176" cy="23" r="3" fill="#0284c7"/>
-          <text x="111" y="119" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">DV vs. IPRED</text>
+          <rect x="16" y="12" width="162" height="114" fill="#f8fafc" stroke="#cbd5e1"/>
+          <line x1="22" y1="120" x2="172" y2="18" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <circle cx="40" cy="107" r="3.2" fill="#0284c7"/><circle cx="58" cy="96" r="3.2" fill="#0284c7"/>
+          <circle cx="76" cy="83" r="3.2" fill="#0284c7"/><circle cx="94" cy="72" r="3.2" fill="#0284c7"/>
+          <circle cx="112" cy="59" r="3.2" fill="#0284c7"/><circle cx="132" cy="46" r="3.2" fill="#0284c7"/>
+          <circle cx="150" cy="34" r="3.2" fill="#0284c7"/><circle cx="164" cy="24" r="3.2" fill="#0284c7"/>
+          <text x="97" y="144" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">DV vs. IPRED</text>
 
           <!-- Right Panel: CWRES vs Time -->
-          <rect x="226" y="10" width="166" height="94" fill="#f8fafc" stroke="#cbd5e1"/>
-          <line x1="226" y1="57" x2="392" y2="57" stroke="#0f172a" stroke-width="1.3"/>
-          <line x1="226" y1="27" x2="392" y2="27" stroke="#94a3b8" stroke-dasharray="3 3"/>
-          <line x1="226" y1="87" x2="392" y2="87" stroke="#94a3b8" stroke-dasharray="3 3"/>
-          <circle cx="244" cy="50" r="3" fill="#0d9488"/><circle cx="264" cy="66" r="3" fill="#0d9488"/>
-          <circle cx="284" cy="44" r="3" fill="#0d9488"/><circle cx="306" cy="61" r="3" fill="#0d9488"/>
-          <circle cx="326" cy="53" r="3" fill="#0d9488"/><circle cx="348" cy="70" r="3" fill="#0d9488"/>
-          <circle cx="368" cy="48" r="3" fill="#0d9488"/><circle cx="382" cy="59" r="3" fill="#0d9488"/>
-          <text x="309" y="119" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">CWRES vs. Time</text>
+          <rect x="202" y="12" width="162" height="114" fill="#f8fafc" stroke="#cbd5e1"/>
+          <line x1="202" y1="69" x2="364" y2="69" stroke="#0f172a" stroke-width="1.3"/>
+          <line x1="202" y1="32" x2="364" y2="32" stroke="#94a3b8" stroke-dasharray="3 3"/>
+          <line x1="202" y1="106" x2="364" y2="106" stroke="#94a3b8" stroke-dasharray="3 3"/>
+          <circle cx="220" cy="60" r="3.2" fill="#0d9488"/><circle cx="240" cy="80" r="3.2" fill="#0d9488"/>
+          <circle cx="260" cy="52" r="3.2" fill="#0d9488"/><circle cx="282" cy="74" r="3.2" fill="#0d9488"/>
+          <circle cx="302" cy="64" r="3.2" fill="#0d9488"/><circle cx="324" cy="84" r="3.2" fill="#0d9488"/>
+          <circle cx="344" cy="56" r="3.2" fill="#0d9488"/><circle cx="356" cy="72" r="3.2" fill="#0d9488"/>
+          <text x="283" y="144" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">CWRES vs. Time</text>
         </svg>
-        <div class="tpl-out-note"><span>No systematic bias · η-shrinkage &lt; 18%</span><span>run014 qualified</span></div>
+        <div class="tpl-out-note"><span>No bias · η-shrinkage &lt; 18%</span><span>run014 qualified</span></div>
       </div>
+    </div>
+
+    <!-- Upward Connectors: SKILL.md -> Code & Output -->
+    <div class="tpl-skill-conn" style="grid-column: 3;" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="18" height="20"><line x1="10" y1="21" x2="10" y2="8" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="5,10 15,10 10,1" fill="#6366f1"/></svg>
+      <span class="tpl-skill-conn-label">Specifies diagnostic workflow</span>
+    </div>
+    <div class="tpl-skill-conn" style="grid-column: 5;" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="18" height="20"><line x1="10" y1="21" x2="10" y2="8" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="5,10 15,10 10,1" fill="#6366f1"/></svg>
+      <span class="tpl-skill-conn-label">Standardizes GOF, VPC &amp; tables</span>
+    </div>
+
+    <!-- SKILL.md -->
+    <div class="tpl-card t-skill">
+      <div class="tpl-head">
+        <span class="tpl-title">SKILL.md Excerpt</span>
+        <span class="tpl-chip">.agent/skills/model-eval/SKILL.md</span>
+      </div>
+      <pre class="tpl-pre"><span class="k">name:</span> model-evaluation  <span class="c"># Rules &amp; Guardrails</span>
+- Extract diagnostics via <span class="s">hyperion</span>; style figures &amp; tables with <span class="s">pmxhelpr</span>
+- Always produce 4-panel GOF, 500-rep pcVPC by dose, and parameter table with 95% CI &amp; η-shrinkage</pre>
     </div>
   </div>
 </div>
@@ -1449,7 +1514,7 @@ tbl_est &lt;- format_param_table(<span class="s">"model/pk/run014"</span>)</pre>
 
 ---
 
-## 06 · Model Application (Template)
+## 06 · Model Application Example
 
 ```{=html}
 <div class="tpl-wrap">
@@ -1463,20 +1528,20 @@ tbl_est &lt;- format_param_table(<span class="s">"model/pk/run014"</span>)</pre>
     </div>
   </div>
 
-  <div class="tpl-grid">
-    <!-- SKILL.md -->
-    <div class="tpl-card t-skill">
+  <div class="tpl-pipeline">
+    <!-- Prompt -->
+    <div class="tpl-card t-prompt">
       <div class="tpl-head">
-        <span class="tpl-title">SKILL.md Excerpt</span>
-        <span class="tpl-chip">.agent/skills/model-sim/SKILL.md</span>
+        <span class="tpl-title">Scientist Prompt</span>
+        <span class="tpl-chip">CLI Agent</span>
       </div>
-      <pre class="tpl-pre"><span class="k">name:</span> model-application
-<span class="k">description:</span> Clinical dosing simulations with mrgsolve
-<span class="c"># Rules &amp; Guardrails</span>
-- Verify <span class="s">mrgsolve</span> model reproduces NONMEM predictions
-- Set explicit random seed; simulate n ≥ 1,000 subjects
-- Summarize median &amp; 90% PI vs. target efficacy window
-- Output reproducible simulation code + decision figure</pre>
+      <div class="tpl-prompt-box">
+        <div>“Simulate steady-state PK for 150 mg QD (n = 1,000) in <code>mrgsolve</code> using final <code>run014</code> estimates, plot the median and 90% PI against the therapeutic window, and report % target attainment.”</div>
+      </div>
+    </div>
+
+    <div class="tpl-pipe-arrow" style="grid-column: 2;" aria-hidden="true">
+      <svg viewBox="0 0 24 20" width="22" height="18"><line x1="1" y1="10" x2="14" y2="10" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/><polygon points="13,4 23,10 13,16" fill="#0284c7"/></svg>
     </div>
 
     <!-- Generated R Code -->
@@ -1489,46 +1554,61 @@ tbl_est &lt;- format_param_table(<span class="s">"model/pk/run014"</span>)</pre>
 
 set.seed(20261129)
 mod &lt;- mread(<span class="s">"model/mrgsolve/pk_final.cpp"</span>)
+
 out &lt;- mod |&gt;
   ev(amt = 150, ii = 24, ss = 1) |&gt;
   mrgsim(nid = 1000, end = 24, delta = 0.25) |&gt;
   as_tibble()</pre>
     </div>
 
-    <!-- Scientist Prompt -->
-    <div class="tpl-card t-prompt">
-      <div class="tpl-head">
-        <span class="tpl-title">Scientist Prompt</span>
-        <span class="tpl-chip">CLI Coding Agent</span>
-      </div>
-      <div class="tpl-prompt-box">
-        <div>“Simulate steady-state PK for 150 mg QD (n = 1,000) in <code>mrgsolve</code> using final <code>run014</code> estimates, plot the median and 90% PI against the therapeutic window, and report % target attainment.”</div>
-      </div>
+    <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
+      <svg viewBox="0 0 24 20" width="22" height="18"><line x1="1" y1="10" x2="14" y2="10" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round"/><polygon points="13,4 23,10 13,16" fill="#0d9488"/></svg>
     </div>
 
     <!-- Rendered Output -->
     <div class="tpl-card t-output">
       <div class="tpl-head">
-        <span class="tpl-title">Rendered Output Excerpt</span>
+        <span class="tpl-title">Rendered Output</span>
         <span class="tpl-chip">Steady-State Simulation</span>
       </div>
       <div class="tpl-out-body">
-        <svg class="tpl-out-svg" viewBox="0 0 420 128">
-          <line x1="42" y1="104" x2="395" y2="104" stroke="#94a3b8" stroke-width="1.5"/>
-          <line x1="42" y1="12" x2="42" y2="104" stroke="#94a3b8" stroke-width="1.5"/>
+        <svg class="tpl-out-svg" viewBox="0 0 380 156">
+          <line x1="38" y1="128" x2="362" y2="128" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="38" y1="14" x2="38" y2="128" stroke="#94a3b8" stroke-width="1.5"/>
           <!-- Safety & Efficacy thresholds -->
-          <line x1="42" y1="26" x2="395" y2="26" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
-          <line x1="42" y1="82" x2="395" y2="82" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <line x1="38" y1="30" x2="362" y2="30" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <line x1="38" y1="102" x2="362" y2="102" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 3"/>
           <!-- 90% PI Ribbon -->
-          <path d="M44,74 C76,22 118,24 185,42 C258,56 328,64 388,68 L388,92 C328,88 258,82 185,72 C118,62 76,60 44,94 Z" fill="#0284c7" fill-opacity="0.18"/>
+          <path d="M40,92 C70,26 110,28 172,50 C238,68 302,78 356,84 L356,114 C302,110 238,102 172,90 C110,76 70,74 40,116 Z" fill="#0284c7" fill-opacity="0.18"/>
           <!-- Median Curve -->
-          <path d="M44,84 C76,40 118,42 185,57 C258,69 328,76 388,80" fill="none" stroke="#0284c7" stroke-width="2.6"/>
-          <text x="392" y="22" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="end">Safety Threshold</text>
-          <text x="392" y="96" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">Efficacy Target (Cmin)</text>
-          <text x="218" y="121" font-size="10" fill="#64748b" text-anchor="middle">Time Post-Dose at Steady State (h)</text>
+          <path d="M40,104 C70,48 110,50 172,70 C238,85 302,94 356,99" fill="none" stroke="#0284c7" stroke-width="2.6"/>
+          <text x="358" y="25" font-size="10" font-weight="700" fill="#b45309" text-anchor="end">Safety Threshold</text>
+          <text x="358" y="118" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">Efficacy Target (Cmin)</text>
+          <text x="200" y="148" font-size="10.5" fill="#64748b" text-anchor="middle">Time Post-Dose at Steady State (h)</text>
         </svg>
-        <div class="tpl-out-note"><span>150 mg QD: <strong>88%</strong> within therapeutic window</span><span>n = 1,000 · 90% PI</span></div>
+        <div class="tpl-out-note"><span>150 mg QD: <strong>88%</strong> in window</span><span>n = 1,000 · 90% PI</span></div>
       </div>
+    </div>
+
+    <!-- Upward Connectors: SKILL.md -> Code & Output -->
+    <div class="tpl-skill-conn" style="grid-column: 3;" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="18" height="20"><line x1="10" y1="21" x2="10" y2="8" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="5,10 15,10 10,1" fill="#6366f1"/></svg>
+      <span class="tpl-skill-conn-label">Enforces seed, n &amp; verification</span>
+    </div>
+    <div class="tpl-skill-conn" style="grid-column: 5;" aria-hidden="true">
+      <svg viewBox="0 0 20 22" width="18" height="20"><line x1="10" y1="21" x2="10" y2="8" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="3 2"/><polygon points="5,10 15,10 10,1" fill="#6366f1"/></svg>
+      <span class="tpl-skill-conn-label">Defines PI &amp; decision metrics</span>
+    </div>
+
+    <!-- SKILL.md -->
+    <div class="tpl-card t-skill">
+      <div class="tpl-head">
+        <span class="tpl-title">SKILL.md Excerpt</span>
+        <span class="tpl-chip">.agent/skills/model-sim/SKILL.md</span>
+      </div>
+      <pre class="tpl-pre"><span class="k">name:</span> model-application  <span class="c"># Rules &amp; Guardrails</span>
+- Verify <span class="s">mrgsolve</span> model reproduces NONMEM predictions; set explicit seed &amp; simulate n ≥ 1,000 subjects
+- Summarize median &amp; 90% PI against target efficacy/safety thresholds with reproducible code + figure</pre>
     </div>
   </div>
 </div>
