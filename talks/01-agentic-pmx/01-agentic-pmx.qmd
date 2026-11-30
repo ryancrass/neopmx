@@ -56,6 +56,11 @@ source("../../R/helpers.R")
 ```{=html}
 <div class="traj-wrap">
   <div class="traj-stage">
+    <!-- Training & Career Development Callout (Spans Steps 3–5) -->
+    <div class="traj-training-note">
+      New Focus of <em>Training &amp; Career Development</em>
+    </div>
+
     <!-- Step 1 -->
     <div class="traj-card traj-step-1">
       <div class="traj-num">1</div>
@@ -1092,7 +1097,7 @@ source("../../R/helpers.R")
   <!-- Outputs Box -->
   <div class="wf-outputs-box">
     <span class="wf-outputs-badge">Outputs</span>
-    <span class="wf-outputs-text"><em>Human-readable, reproducible, and submission-ready</em> code and/or rendered documents.</span>
+    <span class="wf-outputs-text"><em>Human-readable, reproducible, and submission-ready</em> code &amp; rendered documents, which can be <strong>manually edited at any time</strong>.</span>
   </div>
 </div>
 ```
