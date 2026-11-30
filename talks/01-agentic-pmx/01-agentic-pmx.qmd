@@ -683,7 +683,7 @@ source("../../R/helpers.R")
 
 ---
 
-## Mental Model: AI as a High-Functioning Intern
+## Mental Model: AI Agents as High-Functioning Interns
 
 ```{=html}
 <div class="intern-wrap">
@@ -700,95 +700,216 @@ source("../../R/helpers.R")
     </div>
   </div>
 
-  <!-- 5 Supervision Principles -->
-  <div class="intern-grid">
-    <!-- 1. Objectives -->
-    <div class="intern-card c-obj">
-      <div class="intern-card-head">
-        <div class="intern-card-title-group">
-          <span class="intern-icon">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="intern-card-title">1. You Define Objectives</span>
-        </div>
-        <span class="intern-tag">Direction</span>
+  <!-- 1. Foundation + 2-4 Iterative Cycle -->
+  <div class="intern-stack">
+    <!-- 1. Control the Environment (Prerequisite) -->
+    <div class="intern-card c-env">
+      <div class="intern-card-title-group">
+        <span class="intern-icon">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/>
+          </svg>
+        </span>
+        <span class="intern-card-title">1. Control the Environment</span>
       </div>
       <div class="intern-card-body">
-        You do not trust the intern to set analysis goals — <strong>you provide the scientific objectives</strong>, scope, and decision criteria.
+        Control the intern's access to <strong>data, tools, and workspaces</strong> to mitigate potential harms to the lab from errors.
       </div>
+      <span class="intern-tag">Sandbox &amp; Tools</span>
     </div>
 
-    <!-- 2. Methodology -->
-    <div class="intern-card c-plan">
-      <div class="intern-card-head">
-        <div class="intern-card-title-group">
-          <span class="intern-icon">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-            </svg>
-          </span>
-          <span class="intern-card-title">2. Verify the Plan</span>
-        </div>
-        <span class="intern-tag">Audit</span>
+    <!-- 2 -> 3 -> 4 Iterative Scientific Cycle -->
+    <div class="intern-cycle-group">
+      <div class="intern-cycle-badge">↻ Iterative Analysis Cycle</div>
+      <div class="intern-cycle-rail" aria-hidden="true">
+        <svg viewBox="0 0 30 220" preserveAspectRatio="none">
+          <path d="M26,192 L12,192 Q6,192 6,184 L6,36 Q6,28 12,28 L20,28"
+                fill="none" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="5 4"/>
+          <polygon points="18,22 28,28 18,34" fill="#0d9488"/>
+        </svg>
       </div>
-      <div class="intern-card-body">
-        Never accept proposed methodology blindly — <strong>verify every step of the analysis plan</strong>. It is your name on the final document.
+      <div class="intern-cycle-cards">
+        <!-- 2. Define Objectives -->
+        <div class="intern-card c-obj">
+          <div class="intern-card-title-group">
+            <span class="intern-icon">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="intern-card-title">2. Define Objectives</span>
+          </div>
+          <div class="intern-card-body">
+            Do not trust the intern to set analysis goals — <strong>you provide the analysis scope, objectives, and goals</strong>.
+          </div>
+          <span class="intern-tag">Scope</span>
+        </div>
+
+        <div class="intern-down-arrow" aria-hidden="true">
+          <svg viewBox="0 0 20 18" width="18" height="16">
+            <line x1="10" y1="1" x2="10" y2="10" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="5,9 15,9 10,17" fill="#0d9488"/>
+          </svg>
+        </div>
+
+        <!-- 3. Verify the Plan -->
+        <div class="intern-card c-plan">
+          <div class="intern-card-title-group">
+            <span class="intern-icon">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </span>
+            <span class="intern-card-title">3. Verify the Plan</span>
+          </div>
+          <div class="intern-card-body">
+            Critically appraise the intern's plan — <strong>verify the proposed methodology</strong>.
+          </div>
+          <span class="intern-tag">Methods</span>
+        </div>
+
+        <div class="intern-down-arrow" aria-hidden="true">
+          <svg viewBox="0 0 20 18" width="18" height="16">
+            <line x1="10" y1="1" x2="10" y2="10" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="5,9 15,9 10,17" fill="#0d9488"/>
+          </svg>
+        </div>
+
+        <!-- 4. Critically Appraise Results -->
+        <div class="intern-card c-press">
+          <div class="intern-card-title-group">
+            <span class="intern-icon">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <span class="intern-card-title">4. Critically Appraise Results</span>
+          </div>
+          <div class="intern-card-body">
+            Critically review analysis results, provide <strong>scientific interpretation</strong>, and craft <strong>communication strategy</strong> relative to analysis objectives and goals.
+          </div>
+          <span class="intern-tag">Scientific Review</span>
+        </div>
       </div>
     </div>
+  </div>
 
-    <!-- 3. Narrow Bench -->
-    <div class="intern-card c-bench">
-      <div class="intern-card-head">
-        <div class="intern-card-title-group">
-          <span class="intern-icon">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/>
-            </svg>
-          </span>
-          <span class="intern-card-title">3. Narrow Bench Space</span>
-        </div>
-        <span class="intern-tag">Sandbox</span>
+  <!-- Bottom Accountability Banner -->
+  <div class="intern-takeaway">
+    Delegate execution, never judgment — it is always <em>your name</em> on the final document.
+  </div>
+</div>
+```
+
+---
+
+## Mental Model: AI Agents as High-Functioning Students
+
+```{=html}
+<div class="lab-wrap">
+  <!-- PI <-> Intern Framing Bar -->
+  <div class="intern-lead">
+    <div class="intern-persona">
+      <span class="persona-badge mentor">Principal Investigator (Scientist)</span>
+      <span class="persona-desc">Sets objectives and accountable for results</span>
+    </div>
+    <div class="intern-vs">⇄</div>
+    <div class="intern-persona ai">
+      <span class="persona-desc">Executes within clear bounds</span>
+      <span class="persona-badge agent">Lab Intern (AI Agent)</span>
+    </div>
+  </div>
+
+  <!-- 1. Foundation -> [2 -> 3 -> 4 Iterative Cycle] -->
+  <div class="lab-split">
+    <!-- Step 1: Control the Environment -->
+    <div class="lab-card c-env">
+      <div class="lab-card-meta">
+        <span class="lab-step-num">1</span>
+        <span class="intern-tag">Sandbox &amp; Tools</span>
       </div>
-      <div class="intern-card-body">
-        Protect the rest of the lab — grant access only to a <strong>narrow, isolated workspace</strong> so mistakes cannot cause collateral damage.
+      <div class="lab-img-frame">
+        <img src="images/intern-03-environment.jpg" alt="Lab intern working inside a bounded bench workspace with approved lab tools"/>
       </div>
+      <div class="lab-card-title">Control the Environment</div>
+      <div class="lab-card-body">
+        Control the intern's access to <strong>data, tools, and workspaces</strong> to mitigate potential harms to the lab from errors.
+      </div>
+      <div class="lab-prereq-foot">Foundational Guardrail</div>
     </div>
 
-    <!-- 4. Approved Equipment -->
-    <div class="intern-card wide c-tools">
-      <div class="intern-card-head">
-        <div class="intern-card-title-group">
-          <span class="intern-icon">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-            </svg>
-          </span>
-          <span class="intern-card-title">4. Approved Equipment Only</span>
+    <!-- Steps 2 -> 3 -> 4 Iterative Cycle -->
+    <div class="lab-cycle-panel">
+      <div class="lab-cycle-badge">↻ Iterative Analysis Cycle</div>
+      <div class="lab-cycle-row">
+        <!-- Step 2 -->
+        <div class="lab-card c-obj">
+          <div class="lab-card-meta">
+            <span class="lab-step-num">2</span>
+            <span class="intern-tag">Scope</span>
+          </div>
+          <div class="lab-img-frame">
+            <img src="images/intern-01-objectives.jpg" alt="Principal Investigator defining scientific objectives at a whiteboard with a lab intern"/>
+          </div>
+          <div class="lab-card-title">Define Objectives</div>
+          <div class="lab-card-body">
+            Do not trust the intern to set analysis goals — <strong>you provide the analysis scope, objectives, and goals</strong>.
+          </div>
         </div>
-        <span class="intern-tag">Least Privilege</span>
-      </div>
-      <div class="intern-card-body">
-        Provide access <strong>only to the laboratory equipment, data, and tools</strong> required for the planned and approved experiments — nothing extraneous.
-      </div>
-    </div>
 
-    <!-- 5. Interrogate Results -->
-    <div class="intern-card wide c-press">
-      <div class="intern-card-head">
-        <div class="intern-card-title-group">
-          <span class="intern-icon">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-          </span>
-          <span class="intern-card-title">5. Press &amp; Verify Results</span>
+        <div class="lab-arrow">
+          <svg viewBox="0 0 18 20" width="16" height="18">
+            <line x1="1" y1="10" x2="10" y2="10" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="9,5 17,10 9,15" fill="#0d9488"/>
+          </svg>
         </div>
-        <span class="intern-tag">Scientific Review</span>
+
+        <!-- Step 3 -->
+        <div class="lab-card c-plan">
+          <div class="lab-card-meta">
+            <span class="lab-step-num">3</span>
+            <span class="intern-tag">Methods</span>
+          </div>
+          <div class="lab-img-frame">
+            <img src="images/intern-02-plan.jpg" alt="Principal Investigator reviewing and verifying an experimental protocol clipboard with a lab intern"/>
+          </div>
+          <div class="lab-card-title">Verify the Plan</div>
+          <div class="lab-card-body">
+            Critically appraise the intern's plan — <strong>verify the proposed methodology</strong>.
+          </div>
+        </div>
+
+        <div class="lab-arrow">
+          <svg viewBox="0 0 18 20" width="16" height="18">
+            <line x1="1" y1="10" x2="10" y2="10" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="9,5 17,10 9,15" fill="#0d9488"/>
+          </svg>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="lab-card c-press">
+          <div class="lab-card-meta">
+            <span class="lab-step-num">4</span>
+            <span class="intern-tag">Scientific Review</span>
+          </div>
+          <div class="lab-img-frame">
+            <img src="images/intern-04-results.jpg" alt="Principal Investigator and lab intern critically reviewing scientific plots and PK/PD curves together"/>
+          </div>
+          <div class="lab-card-title">Critically Appraise Results</div>
+          <div class="lab-card-body">
+            Critically review analysis results, provide <strong>scientific interpretation</strong>, and craft <strong>communication strategy</strong> relative to analysis objectives and goals.
+          </div>
+        </div>
       </div>
-      <div class="intern-card-body">
-        When results come back, <strong>ask hard questions and press the intern</strong> to validate outputs, diagnostics, and scientific interpretation.
+
+      <!-- Return Arrow 4 -> 2 -->
+      <div class="lab-cycle-return">
+        <svg viewBox="0 0 840 30" preserveAspectRatio="none">
+          <path d="M708,2 L708,14 Q708,22 698,22 L142,22 Q132,22 132,14 L132,10"
+                fill="none" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="6 4"/>
+          <polygon points="126,11 138,11 132,2" fill="#0d9488"/>
+        </svg>
+        <div class="lab-cycle-return-label">Repeat for each analysis iteration</div>
       </div>
     </div>
   </div>

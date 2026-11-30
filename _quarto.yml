@@ -20,7 +20,7 @@ website:
         href: index.qmd
     right:
       - icon: github
-        href: https://github.com/
+        href: https://github.com/ryancrass/neopmx
         aria-label: GitHub
 
 format:

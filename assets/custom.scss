@@ -672,9 +672,9 @@ $code-color: #0369a1;
 .intern-wrap {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .intern-lead {
@@ -701,9 +701,9 @@ $code-color: #0369a1;
 }
 
 .persona-badge {
-  font-size: 0.36em;
+  font-size: 0.41em;
   font-weight: 800;
-  padding: 5px 12px;
+  padding: 5px 13px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -720,65 +720,106 @@ $code-color: #0369a1;
 }
 
 .persona-desc {
-  font-size: 0.36em;
+  font-size: 0.41em;
   color: #475569;
   line-height: 1.25;
 }
 
 .intern-vs {
-  font-size: 0.55em;
+  font-size: 0.58em;
   font-weight: 700;
   color: #6366f1;
 }
 
-.intern-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
+.intern-stack {
+  display: flex;
+  flex-direction: column;
   gap: 14px;
   width: 100%;
 }
 
-.intern-card {
-  grid-column: span 2;
-  background: #ffffff;
-  border: 1.5px solid #cbd5e1;
-  border-top: 4px solid #0284c7;
-  border-radius: 10px;
-  padding: 13px 15px;
-  box-sizing: border-box;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.intern-card.wide {
-  grid-column: span 3;
-}
-
-.intern-card.c-obj   { border-top-color: #0d9488; }
-.intern-card.c-plan  { border-top-color: #0284c7; }
-.intern-card.c-bench { border-top-color: #d97706; }
-.intern-card.c-tools { border-top-color: #4f46e5; }
-.intern-card.c-press { border-top-color: #0f172a; }
-
-.intern-card-head {
+.intern-down-arrow {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: center;
+  height: 18px;
+  line-height: 0;
 }
+
+.intern-cycle-group {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: stretch;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 14px 10px 8px 8px;
+  box-sizing: border-box;
+}
+
+.intern-cycle-badge {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.28em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.intern-cycle-rail {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.intern-cycle-rail svg {
+  width: 30px;
+  height: 100%;
+  overflow: visible;
+}
+
+.intern-cycle-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+
+.intern-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid #0284c7;
+  border-radius: 10px;
+  padding: 9px 16px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  display: grid;
+  grid-template-columns: 335px 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.intern-card.c-obj   { border-left-color: #0d9488; }
+.intern-card.c-plan  { border-left-color: #0284c7; }
+.intern-card.c-env   { border-left-color: #d97706; }
+.intern-card.c-press { border-left-color: #0f172a; }
 
 .intern-card-title-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .intern-icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -787,36 +828,34 @@ $code-color: #0369a1;
 
 .c-obj .intern-icon   { background: #f0fdfa; color: #0f766e; }
 .c-plan .intern-icon  { background: #e0f2fe; color: #0369a1; }
-.c-bench .intern-icon { background: #fef3c7; color: #b45309; }
-.c-tools .intern-icon { background: #eef2ff; color: #4338ca; }
+.c-env .intern-icon   { background: #fef3c7; color: #b45309; }
 .c-press .intern-icon { background: #e2e8f0; color: #0f172a; }
 
 .intern-card-title {
-  font-size: 0.43em;
+  font-size: 0.48em;
   font-weight: 700;
   color: #0f172a;
   line-height: 1.15;
 }
 
 .intern-tag {
-  font-size: 0.27em;
+  font-size: 0.32em;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 2px 8px;
+  padding: 4px 11px;
   border-radius: 999px;
   white-space: nowrap;
 }
 
 .c-obj .intern-tag   { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
 .c-plan .intern-tag  { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-.c-bench .intern-tag { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-.c-tools .intern-tag { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+.c-env .intern-tag   { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
 .c-press .intern-tag { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
 
 .intern-card-body {
-  font-size: 0.37em;
-  line-height: 1.35;
+  font-size: 0.45em;
+  line-height: 1.34;
   color: #334155;
 }
 
@@ -825,7 +864,7 @@ $code-color: #0369a1;
   color: #f8fafc;
   border-radius: 10px;
   padding: 11px 22px;
-  font-size: 0.46em;
+  font-size: 0.50em;
   font-weight: 600;
   text-align: center;
   box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
@@ -834,6 +873,180 @@ $code-color: #0369a1;
 .intern-takeaway em {
   color: #5eead4;
   font-style: italic;
+}
+
+/* Academic Lab PI <-> Intern Visual Infographic Slide */
+.lab-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.lab-split {
+  display: grid;
+  grid-template-columns: 1fr 3.15fr;
+  gap: 16px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.lab-cycle-panel {
+  position: relative;
+  background: #f8fafc;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 12px;
+  padding: 14px 10px 6px 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lab-cycle-badge {
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.27em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.lab-cycle-row {
+  display: grid;
+  grid-template-columns: 1fr 18px 1fr 18px 1fr;
+  align-items: stretch;
+  width: 100%;
+  flex: 1;
+}
+
+.lab-cycle-return {
+  position: relative;
+  width: 100%;
+  height: 30px;
+}
+
+.lab-cycle-return svg {
+  width: 100%;
+  height: 30px;
+  display: block;
+  overflow: visible;
+}
+
+.lab-cycle-return-label {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  transform: translateX(-50%);
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f766e;
+  font-size: 0.27em;
+  font-weight: 700;
+  padding: 1px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.lab-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lab-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 4px solid #0d9488;
+  border-radius: 11px;
+  padding: 9px 10px 10px 10px;
+  box-sizing: border-box;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lab-card.c-obj   { border-top-color: #0d9488; }
+.lab-card.c-plan  { border-top-color: #0284c7; }
+.lab-card.c-env   { border-top-color: #d97706; }
+.lab-card.c-press { border-top-color: #0f172a; }
+
+.lab-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.lab-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  font-size: 0.34em;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.c-obj .lab-step-num   { background: #0d9488; }
+.c-plan .lab-step-num  { background: #0284c7; }
+.c-env .lab-step-num   { background: #d97706; }
+.c-press .lab-step-num { background: #0f172a; }
+
+.lab-img-frame {
+  width: 100%;
+  height: 152px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.lab-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  margin: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.lab-card-title {
+  font-size: 0.41em;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.lab-card-body {
+  font-size: 0.34em;
+  line-height: 1.35;
+  color: #334155;
+}
+
+.lab-prereq-foot {
+  margin-top: auto;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 0.28em;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 /* Is This Achievable? — Four Pillars Slide */
