@@ -470,3 +470,694 @@ $code-color: #0369a1;
   color: #0f766e;
   font-style: italic;
 }
+
+/* Scientist Learning Trajectory Process Diagram */
+.traj-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.traj-stage {
+  display: grid;
+  grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr 28px 1fr;
+  align-items: start;
+  width: 100%;
+}
+
+.traj-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 4px solid #475569;
+  border-radius: 10px;
+  padding: 14px 12px 12px 12px;
+  min-height: 162px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.07);
+}
+
+.traj-step-1 { margin-top: 52px; border-top-color: #475569; }
+.traj-step-2 {
+  margin-top: 39px;
+  background: #f5f3ff;
+  border: 2px dashed #6366f1;
+  border-top: 4px solid #4f46e5;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+}
+.traj-step-3 { margin-top: 26px; border-top-color: #0284c7; }
+.traj-step-4 { margin-top: 13px; border-top-color: #0891b2; }
+.traj-step-5 { margin-top: 0px;  border-top-color: #0d9488; }
+
+.traj-bottleneck-pill {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #fef3c7;
+  border: 1.5px solid #d97706;
+  color: #92400e;
+  font-size: 0.30em;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 4px rgba(217, 119, 6, 0.12);
+}
+
+.traj-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  margin: 0 auto 6px auto;
+  font-size: 0.36em;
+  font-weight: 800;
+  color: #ffffff;
+  background: #475569;
+}
+
+.traj-step-2 .traj-num { background: #4f46e5; }
+.traj-step-3 .traj-num { background: #0284c7; }
+.traj-step-4 .traj-num { background: #0891b2; }
+.traj-step-5 .traj-num { background: #0d9488; }
+
+.traj-q {
+  font-size: 0.43em;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+  margin: 2px 0 8px 0;
+}
+
+.traj-role {
+  font-size: 0.32em;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.traj-step-2 .traj-role {
+  color: #4338ca;
+}
+
+.traj-ai-pill {
+  display: inline-block;
+  margin: 6px auto 0 auto;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 0.28em;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.traj-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.traj-a1 { margin-top: 112px; }
+.traj-a2 { margin-top: 99px; }
+.traj-a3 { margin-top: 86px; }
+.traj-a4 { margin-top: 73px; }
+
+.traj-cycle {
+  position: relative;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.traj-cycle-svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.traj-cycle-label {
+  position: absolute;
+  left: 50%;
+  top: 26px;
+  transform: translateX(-50%);
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #475569;
+  font-size: 0.34em;
+  font-weight: 700;
+  padding: 3px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.traj-insights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  width: 100%;
+  margin-top: 22px;
+}
+
+.traj-insight {
+  border-radius: 10px;
+  padding: 14px 18px;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.traj-insight.barrier {
+  background: #eef2ff;
+  border: 1.5px solid #c7d2fe;
+  border-left: 5px solid #4f46e5;
+}
+
+.traj-insight.competency {
+  background: #f0fdfa;
+  border: 1.5px solid #99f6e4;
+  border-left: 5px solid #0d9488;
+}
+
+.traj-insight-title {
+  font-size: 0.44em;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.traj-insight.barrier .traj-insight-title {
+  color: #312e81;
+}
+
+.traj-insight.competency .traj-insight-title {
+  color: #0f766e;
+}
+
+.traj-insight-body {
+  font-size: 0.39em;
+  line-height: 1.35;
+  color: #1e293b;
+}
+
+/* High-Functioning Intern Mental Model Slide */
+.intern-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.intern-lead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 18px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.intern-persona {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.intern-persona.ai {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.persona-badge {
+  font-size: 0.36em;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.persona-badge.mentor {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.persona-badge.agent {
+  background: #eef2ff;
+  border: 1.5px dashed #6366f1;
+  color: #312e81;
+}
+
+.persona-desc {
+  font-size: 0.36em;
+  color: #475569;
+  line-height: 1.25;
+}
+
+.intern-vs {
+  font-size: 0.55em;
+  font-weight: 700;
+  color: #6366f1;
+}
+
+.intern-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  width: 100%;
+}
+
+.intern-card {
+  grid-column: span 2;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 4px solid #0284c7;
+  border-radius: 10px;
+  padding: 13px 15px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.intern-card.wide {
+  grid-column: span 3;
+}
+
+.intern-card.c-obj   { border-top-color: #0d9488; }
+.intern-card.c-plan  { border-top-color: #0284c7; }
+.intern-card.c-bench { border-top-color: #d97706; }
+.intern-card.c-tools { border-top-color: #4f46e5; }
+.intern-card.c-press { border-top-color: #0f172a; }
+
+.intern-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.intern-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intern-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.c-obj .intern-icon   { background: #f0fdfa; color: #0f766e; }
+.c-plan .intern-icon  { background: #e0f2fe; color: #0369a1; }
+.c-bench .intern-icon { background: #fef3c7; color: #b45309; }
+.c-tools .intern-icon { background: #eef2ff; color: #4338ca; }
+.c-press .intern-icon { background: #e2e8f0; color: #0f172a; }
+
+.intern-card-title {
+  font-size: 0.43em;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.15;
+}
+
+.intern-tag {
+  font-size: 0.27em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.c-obj .intern-tag   { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+.c-plan .intern-tag  { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+.c-bench .intern-tag { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.c-tools .intern-tag { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+.c-press .intern-tag { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+.intern-card-body {
+  font-size: 0.37em;
+  line-height: 1.35;
+  color: #334155;
+}
+
+.intern-takeaway {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-size: 0.46em;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+
+.intern-takeaway em {
+  color: #5eead4;
+  font-style: italic;
+}
+
+/* Is This Achievable? — Four Pillars Slide */
+.pillar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.pillar-lead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #eef2ff;
+  border: 1.5px solid #c7d2fe;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.44em;
+  font-weight: 600;
+  color: #312e81;
+  align-self: center;
+}
+
+.pillar-lead .lead-yes {
+  background: #4f46e5;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 2px 11px;
+  border-radius: 999px;
+  font-size: 0.92em;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.pillar-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid #0f172a;
+  border-radius: 10px;
+  padding: 14px 18px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pillar-card.p-org   { border-left-color: #1e3a5f; }
+.pillar-card.p-sys   { border-left-color: #4f46e5; }
+.pillar-card.p-rigor { border-left-color: #0d9488; }
+.pillar-card.p-adapt { border-left-color: #0284c7; }
+
+.pillar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pillar-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pillar-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.p-org .pillar-icon   { background: #e2e8f0; color: #1e3a5f; }
+.p-sys .pillar-icon   { background: #eef2ff; color: #4f46e5; }
+.p-rigor .pillar-icon { background: #f0fdfa; color: #0f766e; }
+.p-adapt .pillar-icon { background: #e0f2fe; color: #0369a1; }
+
+.pillar-title {
+  font-size: 0.48em;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.15;
+}
+
+.pillar-tag {
+  font-size: 0.28em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.p-org .pillar-tag   { background: #f1f5f9; color: #1e3a5f; border: 1px solid #cbd5e1; }
+.p-sys .pillar-tag   { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+.p-rigor .pillar-tag { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+.p-adapt .pillar-tag { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+
+.pillar-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.38em;
+  line-height: 1.38;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pillar-list li {
+  margin: 0;
+}
+
+.pillar-chip {
+  display: inline-block;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 0.94em;
+}
+
+.pillar-takeaway {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-size: 0.44em;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+
+.pillar-takeaway em {
+  color: #5eead4;
+  font-style: italic;
+}
+
+/* The New Reality for Scientists Slide */
+.reality-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  margin-top: 28px;
+}
+
+.reality-flow {
+  display: grid;
+  grid-template-columns: 1fr 38px 1fr 38px 1fr;
+  align-items: center;
+  width: 100%;
+}
+
+.reality-step {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 5px solid #4f46e5;
+  border-radius: 12px;
+  padding: 22px 22px;
+  min-height: 220px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reality-step.r-expect { border-top-color: #4f46e5; }
+.reality-step.r-adapt  { border-top-color: #0284c7; }
+.reality-step.r-fulfill { border-top-color: #0d9488; }
+
+.reality-step-kicker {
+  font-size: 0.34em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.r-expect .reality-step-kicker  { color: #4f46e5; }
+.r-adapt .reality-step-kicker   { color: #0284c7; }
+.r-fulfill .reality-step-kicker { color: #0d9488; }
+
+.reality-step-title {
+  font-size: 0.52em;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.reality-step-body {
+  font-size: 0.42em;
+  line-height: 1.42;
+  color: #334155;
+}
+
+.reality-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reality-takeaway {
+  background: #0f172a;
+  color: #f8fafc;
+  border-left: 6px solid #5eead4;
+  border-radius: 12px;
+  padding: 18px 28px;
+  font-size: 0.52em;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+.reality-takeaway em {
+  color: #5eead4;
+  font-style: italic;
+}
+
+/* Vision Slide (Stylized Quote + Dark Blue Emphasis Box) */
+.vision-quote-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.vision-quote-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-left: 6px solid #0d9488;
+  border-radius: 14px;
+  padding: 28px 52px 28px 52px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.vision-quote-mark {
+  position: absolute;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.3em;
+  line-height: 1;
+  color: #99f6e4;
+  user-select: none;
+  pointer-events: none;
+}
+
+.vision-quote-mark.open {
+  top: 6px;
+  left: 16px;
+}
+
+.vision-quote-mark.close {
+  bottom: -14px;
+  right: 18px;
+}
+
+.vision-quote-text {
+  position: relative;
+  font-size: 0.58em;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.vision-quote-text p {
+  margin: 0;
+}
+
+.vision-quote-text strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.vision-quote-text em {
+  color: #0f766e;
+  font-style: italic;
+}
+
+.vision-emphasis-box {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  color: #f8fafc;
+  border-left: 6px solid #5eead4;
+  border-radius: 14px;
+  padding: 24px 36px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+  font-size: 0.58em;
+  line-height: 1.48;
+  box-sizing: border-box;
+}
+
+.vision-emphasis-box p {
+  margin: 0;
+}
+
+.vision-emphasis-box strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.vision-emphasis-box em {
+  color: #bae6fd;
+  font-style: italic;
+}
+
+.vision-emphasis-box strong em,
+.vision-emphasis-box em strong {
+  color: #5eead4;
+  font-weight: 700;
+  font-style: italic;
+}

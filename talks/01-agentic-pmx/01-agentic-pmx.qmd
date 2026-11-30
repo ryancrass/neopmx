@@ -1,6 +1,6 @@
 ---
-title: "Pharmacometrics in the Era of Agentic AI"
-subtitle: "From hand-coded control streams to scientist-in-the-loop modeling"
+title: "Pharmacometrics + AI"
+subtitle: "Scientists will thrive while technicians struggle to survive."
 author: "Ryan L. Crass"
 date: "2026-11-25"
 categories: [Agentic Workflows, R, PK/PD]
@@ -27,7 +27,187 @@ execute:
 source("../../R/helpers.R")
 ```
 
-## Current Pharmacometrics Team Structure {auto-animate="true"}
+## Vision for Pharmacometrics + AI
+
+```{=html}
+<div class="vision-quote-wrap">
+  <div class="vision-quote-card">
+    <div class="vision-quote-mark open" aria-hidden="true">“</div>
+    <div class="vision-quote-text">
+      <p>
+        The increasing capability of agentic AI represents an <strong>inflection point</strong> for the science of pharmacometrics. Pharmacometrics has historically benefited from a <em>technical moat</em> due to programming requirements for modeling and simulation. Large language models (LLMs) are capable of bridging this technical barrier, making <strong>programmatic execution of analyses no longer the bedrock skill in the field</strong>. This new tool <strong>maximizes human time spent on the science of pharmacometrics</strong> rather than the technical aspects of analysis execution.
+      </p>
+    </div>
+    <div class="vision-quote-mark close" aria-hidden="true">”</div>
+  </div>
+
+  <div class="vision-emphasis-box">
+    <p>
+      The successful pharmacometricians of the future will be those who are able to build a career around <strong><em>scientific thinking</em></strong> — from planning analysis methodology to critically evaluating and interpreting results — rather than those focused on <em>technical execution</em>.
+    </p>
+  </div>
+</div>
+```
+
+---
+
+## The Scientist Learning Trajectory
+
+```{=html}
+<div class="traj-wrap">
+  <div class="traj-stage">
+    <!-- Step 1 -->
+    <div class="traj-card traj-step-1">
+      <div class="traj-num">1</div>
+      <div class="traj-q">What do I need to do?</div>
+      <div class="traj-role">Task Scope</div>
+    </div>
+
+    <div class="traj-arrow traj-a1">
+      <svg viewBox="0 0 28 24" width="26" height="22">
+        <line x1="2" y1="15" x2="18" y2="10" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="16,5 26,8 19,15" fill="#94a3b8"/>
+      </svg>
+    </div>
+
+    <!-- Step 2: Bottleneck & AI Shift -->
+    <div class="traj-card traj-step-2">
+      <div class="traj-bottleneck-pill">Traditional Bottleneck</div>
+      <div class="traj-num">2</div>
+      <div class="traj-q">How do I do it?</div>
+      <div>
+        <div class="traj-role">Technical Skills</div>
+        <div class="traj-ai-pill">AI-Accelerated</div>
+      </div>
+    </div>
+
+    <div class="traj-arrow traj-a2">
+      <svg viewBox="0 0 28 24" width="26" height="22">
+        <line x1="2" y1="15" x2="18" y2="10" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="16,5 26,8 19,15" fill="#6366f1"/>
+      </svg>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="traj-card traj-step-3">
+      <div class="traj-num">3</div>
+      <div class="traj-q">Why am I doing it?</div>
+      <div class="traj-role">Scientific Rationale</div>
+    </div>
+
+    <div class="traj-arrow traj-a3">
+      <svg viewBox="0 0 28 24" width="26" height="22">
+        <line x1="2" y1="15" x2="18" y2="10" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="16,5 26,8 19,15" fill="#0284c7"/>
+      </svg>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="traj-card traj-step-4">
+      <div class="traj-num">4</div>
+      <div class="traj-q">What does it mean?</div>
+      <div class="traj-role">Interpretation</div>
+    </div>
+
+    <div class="traj-arrow traj-a4">
+      <svg viewBox="0 0 28 24" width="26" height="22">
+        <line x1="2" y1="15" x2="18" y2="10" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="16,5 26,8 19,15" fill="#0d9488"/>
+      </svg>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="traj-card traj-step-5">
+      <div class="traj-num">5</div>
+      <div class="traj-q">How do I explain it to others?</div>
+      <div class="traj-role">Communication</div>
+    </div>
+  </div>
+
+  <!-- Cycle Return Path -->
+  <div class="traj-cycle">
+    <svg class="traj-cycle-svg" viewBox="0 0 1160 54" height="54">
+      <path d="M1056,-44 L1056,28 Q1056,40 1044,40 L116,40 Q104,40 104,28 L104,16"
+            fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="6 5"/>
+      <polygon points="97,18 111,18 104,6" fill="#94a3b8"/>
+    </svg>
+    <div class="traj-cycle-label">Sequential learning cycle — repeated for each new task</div>
+  </div>
+
+  <!-- Two-Part Takeaway -->
+  <div class="traj-insights">
+    <div class="traj-insight barrier">
+      <div class="traj-insight-title">AI Removes the Technical Barrier</div>
+      <div class="traj-insight-body">
+        Mastering <em>"how to do it"</em> (technical execution) has long been the primary bottleneck to scientific growth. AI compresses this step and accelerates progression.
+      </div>
+    </div>
+    <div class="traj-insight competency">
+      <div class="traj-insight-title">...and Redefines Career Competency</div>
+      <div class="traj-insight-body">
+        Removing technical skills as a barrier also removes them as a career-defining differentiator—shifting lasting value to <strong>rationale, interpretation, and communication</strong>.
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+---
+
+## The New Reality for Pharmacometrician Scientists
+
+```{=html}
+<div class="reality-wrap">
+  <!-- 3-Step Cause -> Effect Flow -->
+  <div class="reality-flow">
+    <div class="reality-step r-expect">
+      <div class="reality-step-kicker">01 · Expectations</div>
+      <div class="reality-step-title">Increased Productivity</div>
+      <div class="reality-step-body">
+        Organizational investment in AI comes with an expectation of <strong>measurable gains in team productivity</strong>.
+      </div>
+    </div>
+
+    <div class="reality-arrow">
+      <svg viewBox="0 0 30 24" width="28" height="22">
+        <line x1="2" y1="12" x2="20" y2="12" stroke="#6366f1" stroke-width="2.6" stroke-linecap="round"/>
+        <polygon points="18,6 28,12 18,18" fill="#6366f1"/>
+      </svg>
+    </div>
+
+    <div class="reality-step r-adapt">
+      <div class="reality-step-kicker">02 · Adaptation</div>
+      <div class="reality-step-title">Working with AI</div>
+      <div class="reality-step-body">
+        Scientists must adapt <strong>how they work</strong> — moving from manual execution to directing, reviewing, and validating AI outputs.
+      </div>
+    </div>
+
+    <div class="reality-arrow">
+      <svg viewBox="0 0 30 24" width="28" height="22">
+        <line x1="2" y1="12" x2="20" y2="12" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+        <polygon points="18,6 28,12 18,18" fill="#0284c7"/>
+      </svg>
+    </div>
+
+    <div class="reality-step r-fulfill">
+      <div class="reality-step-kicker">03 · Fulfillment</div>
+      <div class="reality-step-title">Achieving Job Satisfaction</div>
+      <div class="reality-step-body">
+        Lasting satisfaction must come from <strong>scientific thinking and impact</strong> rather than the craft of technical execution.
+      </div>
+    </div>
+  </div>
+
+  <div class="reality-takeaway">
+    Job satisfaction in the AI era comes from <em>thinking like a scientist</em>, not executing like a technician.
+  </div>
+</div>
+```
+
+---
+
+## Example Pharmacometrics Team {auto-animate="true"}
 
 ```{=html}
 <div class="org-wrap">
@@ -202,7 +382,7 @@ source("../../R/helpers.R")
 
 ---
 
-## Pharmacometrics Team Structure with Agentic AI {auto-animate="true"}
+## Example Pharmacometrics Team + Agentic AI {auto-animate="true"}
 
 ```{=html}
 <div class="org-wrap compact">
@@ -503,24 +683,209 @@ source("../../R/helpers.R")
 
 ---
 
-## Scientist-in-the-Loop Modeling Cycle
+## Mental Model: AI as a High-Functioning Intern
 
-```{mermaid}
-%%| echo: false
-%%| fig-width: 11
-flowchart LR
-    A["1. Scientist Spec<br/>(Objective, Priors, Guardrails)"] --> B["2. Agent: Data QC & EDA<br/>(Flags, NCA, Plots)"]
-    B --> C{"Scientist<br/>Review Gate"}
-    C -->|Revise| B
-    C -->|Approve| D["3. Agent: Model Runs<br/>(Base → Covariates → VPC)"]
-    D --> E["4. Agent: Diagnostics<br/>(GOF, Tables, Summary)"]
-    E --> F{"Scientist<br/>Decision Gate"}
-    F -->|Iterate| D
-    F -->|Sign-off| G["5. Reproducible Report<br/>(Quarto + Audit Trail)"]
+```{=html}
+<div class="intern-wrap">
+  <!-- Framing Header -->
+  <div class="intern-lead">
+    <div class="intern-persona">
+      <span class="persona-badge mentor">Scientist (Mentor)</span>
+      <span class="persona-desc">Sets objectives and accountable for results</span>
+    </div>
+    <div class="intern-vs">⇄</div>
+    <div class="intern-persona ai">
+      <span class="persona-desc">Executes within clear bounds</span>
+      <span class="persona-badge agent">AI Agent (Intern)</span>
+    </div>
+  </div>
 
-    style C fill:#fef3c7,stroke:#d97706,color:#0f172a
-    style F fill:#fef3c7,stroke:#d97706,color:#0f172a
-    style G fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  <!-- 5 Supervision Principles -->
+  <div class="intern-grid">
+    <!-- 1. Objectives -->
+    <div class="intern-card c-obj">
+      <div class="intern-card-head">
+        <div class="intern-card-title-group">
+          <span class="intern-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="intern-card-title">1. You Define Objectives</span>
+        </div>
+        <span class="intern-tag">Direction</span>
+      </div>
+      <div class="intern-card-body">
+        You do not trust the intern to set analysis goals — <strong>you provide the scientific objectives</strong>, scope, and decision criteria.
+      </div>
+    </div>
+
+    <!-- 2. Methodology -->
+    <div class="intern-card c-plan">
+      <div class="intern-card-head">
+        <div class="intern-card-title-group">
+          <span class="intern-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </span>
+          <span class="intern-card-title">2. Verify the Plan</span>
+        </div>
+        <span class="intern-tag">Audit</span>
+      </div>
+      <div class="intern-card-body">
+        Never accept proposed methodology blindly — <strong>verify every step of the analysis plan</strong>. It is your name on the final document.
+      </div>
+    </div>
+
+    <!-- 3. Narrow Bench -->
+    <div class="intern-card c-bench">
+      <div class="intern-card-head">
+        <div class="intern-card-title-group">
+          <span class="intern-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/>
+            </svg>
+          </span>
+          <span class="intern-card-title">3. Narrow Bench Space</span>
+        </div>
+        <span class="intern-tag">Sandbox</span>
+      </div>
+      <div class="intern-card-body">
+        Protect the rest of the lab — grant access only to a <strong>narrow, isolated workspace</strong> so mistakes cannot cause collateral damage.
+      </div>
+    </div>
+
+    <!-- 4. Approved Equipment -->
+    <div class="intern-card wide c-tools">
+      <div class="intern-card-head">
+        <div class="intern-card-title-group">
+          <span class="intern-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </span>
+          <span class="intern-card-title">4. Approved Equipment Only</span>
+        </div>
+        <span class="intern-tag">Least Privilege</span>
+      </div>
+      <div class="intern-card-body">
+        Provide access <strong>only to the laboratory equipment, data, and tools</strong> required for the planned and approved experiments — nothing extraneous.
+      </div>
+    </div>
+
+    <!-- 5. Interrogate Results -->
+    <div class="intern-card wide c-press">
+      <div class="intern-card-head">
+        <div class="intern-card-title-group">
+          <span class="intern-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </span>
+          <span class="intern-card-title">5. Press &amp; Verify Results</span>
+        </div>
+        <span class="intern-tag">Scientific Review</span>
+      </div>
+      <div class="intern-card-body">
+        When results come back, <strong>ask hard questions and press the intern</strong> to validate outputs, diagnostics, and scientific interpretation.
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Accountability Banner -->
+  <div class="intern-takeaway">
+    Delegate execution, never judgment — it is always <em>your name</em> on the final document.
+  </div>
+</div>
 ```
 
 ---
+
+## Organizational Requirements for Success
+
+```{=html}
+<div class="pillar-wrap">
+  <div class="pillar-grid">
+    <!-- Pillar 1: Organizational Support -->
+    <div class="pillar-card p-org">
+      <div class="pillar-head">
+        <div class="pillar-title-group">
+          <span class="pillar-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <span class="pillar-title">Organizational Support</span>
+        </div>
+        <span class="pillar-tag">Culture &amp; Workflows</span>
+      </div>
+      <ul class="pillar-list">
+        <li>Culture of AI as a <strong>tool to support scientific work</strong>, not a replacement for scientists.</li>
+        <li>Success will require <strong>redesign of workflows</strong> with AI, not forced addition of AI into existing processes.</li>
+      </ul>
+    </div>
+
+    <!-- Pillar 2: Infrastructure Investment -->
+    <div class="pillar-card p-sys">
+      <div class="pillar-head">
+        <div class="pillar-title-group">
+          <span class="pillar-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
+            </svg>
+          </span>
+          <span class="pillar-title">Infrastructure Investment</span>
+        </div>
+        <span class="pillar-tag">Systems &amp; IT</span>
+      </div>
+      <ul class="pillar-list">
+        <li>Technology systems designed for <strong>agentic workflows</strong> leveraging <strong>existing tools</strong>.</li>
+        <li><strong>IT support for scientific staff</strong> during transition.</li>
+      </ul>
+    </div>
+
+    <!-- Pillar 3: Scientific Rigor -->
+    <div class="pillar-card p-rigor">
+      <div class="pillar-head">
+        <div class="pillar-title-group">
+          <span class="pillar-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="pillar-title">Scientific Rigor</span>
+        </div>
+        <span class="pillar-tag">Quality &amp; Validation</span>
+      </div>
+      <ul class="pillar-list">
+        <li>Scientists focus on <strong>analysis planning and interpretation</strong> and supervised agentic execution.</li>
+        <li>Agentic outputs are <strong>reproducible, submission-ready programs</strong> easily interpreted by a human scientist.</li>
+      </ul>
+    </div>
+
+    <!-- Pillar 4: Adaptability -->
+    <div class="pillar-card p-adapt">
+      <div class="pillar-head">
+        <div class="pillar-title-group">
+          <span class="pillar-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+          </span>
+          <span class="pillar-title">Adaptability</span>
+        </div>
+        <span class="pillar-tag">Change Management</span>
+      </div>
+      <ul class="pillar-list">
+        <li>The frontier of AI capability and implementation is <strong>continuously moving</strong>.</li>
+        <li>Systems must be built to <strong>evolve rapidly</strong> as AI technology evolves.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar-takeaway">
+    Technology alone does not equal increased productivity — lasting impact requires an alignment across <em>culture, tools, scientific processes, and adaptability</em>.
+  </div>
+</div>
+```
