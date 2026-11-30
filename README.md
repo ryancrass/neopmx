@@ -4,8 +4,7 @@
 # NeoPMx
 
 Interactive Quarto Reveal.js presentations, workflow diagrams, and
-worked examples for future-looking pharmacometrics with AI agentic
-workflows.
+worked examples for pharmacometrics + AI.
 
 ## Quick Start
 
@@ -13,12 +12,6 @@ workflows.
 
 ``` bash
 rv sync
-```
-
-Add new packages anytime (e.g., `mrgsolve`, `rxode2`, `plotly`):
-
-``` bash
-rv add mrgsolve plotly
 ```
 
 ### 2. Preview or render slides
@@ -44,22 +37,20 @@ quarto render
 
 ### 3. Add a new presentation
 
-1.  Copy `talks/01-agentic-pmx/` to `talks/02-your-topic/` and rename
+1.  Copy `talks/01-agentic-pmx/` to `talks/NN-your-topic/` and rename
     the `.qmd` file to match (e.g., `02-your-topic.qmd`).
 2.  Update the YAML frontmatter (`title`, `subtitle`, `date`,
     `categories`) and slides.
 3.  `index.qmd` at the repo root automatically picks up the new deck.
 
-### 4. Publish to GitHub Pages
+### 4. Publishing to GitHub Pages
 
-``` bash
-quarto publish gh-pages
-```
+The site is automatically rendered and deployed to GitHub Pages via
+GitHub Actions (`.github/workflows/publish.yml`) on every push to
+`main`.
 
-### 5. Regenerating `README.md`
+- **Live site:** <https://ryancrass.github.io/neopmx/>
 
-Edit `README.Rmd` and knit it in RStudio (or run in R):
-
-``` r
-rmarkdown::render("README.Rmd")
-```
+New R packages added to the `rproject.toml` used during rendering are
+also added to the `Install R dependencies` step in
+`.github/workflows/publish.yml`.
