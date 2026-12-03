@@ -970,7 +970,7 @@ dat &lt;- bind_rows(doses, obs) %&gt;% arrange(ID, NTIME, EVID)</pre>
         <span class="tpl-chip">CLI Agent</span>
       </div>
       <div class="tpl-prompt-box">
-        <div>“Perform comprehensive standard exploratory data analysis of the <code>study101_pk.csv</code> analysis-ready dataset for Study 101.”</div>
+        <div>“Perform comprehensive standard PK exploratory data analysis of the <code>study101_pk.csv</code> population PK analysis-ready dataset for Study 101. Code should be in a qmd and rendered html.”</div>
       </div>
     </div>
 
@@ -1050,8 +1050,8 @@ plot_dvtime(data = pkdat, dv_var = <span class="s">"ODV"</span>, col_var = <span
     </div>
     <div class="tpl-bar-tools">
       <a class="wf-pkg a2" href="https://github.com/A2-ai/hyperion" target="_blank" rel="noopener">hyperion</a>
+      <a class="wf-pkg regular" href="https://github.com/ryancrass/pmxhelpr" target="_blank" rel="noopener">pmxhelpr</a>
       <span class="wf-pkg prop">NONMEM</span>
-      <span class="wf-pkg prop">Monolix</span>
     </div>
   </div>
 
@@ -1063,7 +1063,7 @@ plot_dvtime(data = pkdat, dv_var = <span class="s">"ODV"</span>, col_var = <span
         <span class="tpl-chip">CLI Agent</span>
       </div>
       <div class="tpl-prompt-box">
-        <div>“Branch <code>run004</code> from <code>run003</code> in NONMEM via <code>hyperion</code> to add food effects on K<sub>a</sub> and F<sub>1</sub> (Study 101 <code>CMT</code> 1–2), verify convergence and precision, and update the run log.”</div>
+        <div>“Fit 1- and 2-compartment linear models with first-order absorption with and without a lag-time starting as <code>run001</code> via <code>hyperion</code>, verify successful minimization and covariance steps, generate standard PK model diagnostics following the template, and update the run summary table including condition number.”</div>
       </div>
     </div>
 
@@ -1075,22 +1075,21 @@ plot_dvtime(data = pkdat, dv_var = <span class="s">"ODV"</span>, col_var = <span
     <div class="tpl-card t-code">
       <div class="tpl-head">
         <span class="tpl-title">Generated R Code</span>
-        <span class="tpl-chip">scripts/04_run004_food_effect.R</span>
+        <span class="tpl-chip">scripts/pk/mod/study101-pk-mod.qmd</span>
       </div>
-      <pre class="tpl-pre"><span class="k">library</span>(hyperion)
-
-mod004 &lt;- copy_model(
-  <span class="s">"model/pk/run003"</span>,
-  <span class="s">"model/pk/run004"</span>
-) |&gt;
-  update_model_desc(
-    <span class="s">"2-CMT transit + WT + FOOD on Ka &amp; F1"</span>
-  )
-
-submit_model(mod004, engine = <span class="s">"nonmem"</span>)
-run_tbl &lt;- summarize_runs(
-  c(<span class="s">"run001"</span>, <span class="s">"run002"</span>, <span class="s">"run003"</span>, <span class="s">"run004"</span>)
-)</pre>
+      <pre class="tpl-pre"><span class="k">library</span>(hyperion); <span class="k">library</span>(quarto)
+runs &lt;- paste0(<span class="s">"model/pk/run00"</span>, 1:4, <span class="s">".mod"</span>)
+<span class="c"># 1. Validate &amp; submit base 1-CMT model (run001)</span>
+check_model(runs[1])
+run001 &lt;- read_model(runs[1])
+submit_model_to_slurm(run001, ncpu = 4)
+<span class="c"># 2. Branch run002-004 (+ALAG, 2-CMT, 2-CMT +ALAG)</span>
+copy_model(run001, runs[2], update = <span class="s">"all"</span>,
+  description = <span class="s">"1-CMT + ALAG"</span>)  <span class="c"># edit .mod, check &amp; submit</span>
+submit_model_to_slurm(runs[2:4], ncpu = 4)
+<span class="c"># 3. Verify min/cov heuristics &amp; render template diagnostics</span>
+info &lt;- lapply(runs, get_run_info)
+quarto_render(<span class="s">"pk-diag.qmd"</span>, execute_params = list(run = <span class="s">"run004"</span>))</pre>
     </div>
 
     <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
@@ -1101,19 +1100,19 @@ run_tbl &lt;- summarize_runs(
     <div class="tpl-card t-output">
       <div class="tpl-head">
         <span class="tpl-title">Rendered Output</span>
-        <span class="tpl-chip">Hyperion Run Log</span>
+        <span class="tpl-chip">PK Run Summary Table</span>
       </div>
       <div class="tpl-out-body">
         <table class="tpl-mini-table compact">
-          <thead><tr><th>Run</th><th>Model (Study 101 PK)</th><th>OFV (ΔOFV)</th><th>RSE</th></tr></thead>
+          <thead><tr><th>Run</th><th>Description</th><th>OFV (ΔOFV)</th><th>Cond. No.</th><th>Min / Cov</th></tr></thead>
           <tbody>
-            <tr><td>run001</td><td>1-CMT Linear Base</td><td>3842.6 (—)</td><td>22.4%</td></tr>
-            <tr><td>run002</td><td>2-CMT + Transit Abs.</td><td>3691.4 (−151.2)</td><td>16.8%</td></tr>
-            <tr><td>run003</td><td>+ WT Allom. &amp; Dose F1</td><td>3668.9 (−22.5)</td><td>15.1%</td></tr>
-            <tr class="hl"><td>run004</td><td>+ Food on Ka &amp; F1</td><td>3627.1 (−41.8)</td><td>12.4%</td></tr>
+            <tr><td>run001</td><td style="white-space: normal;">1-CMT Linear Elim with First-Order Abs.</td><td>3842.6 (—)</td><td>18.4</td><td><span class="tpl-badge-ok">OK / OK</span></td></tr>
+            <tr><td>run002</td><td style="white-space: normal;">1-CMT Linear Elim with First-Order Abs. + ALAG</td><td>3814.2 (−28.4)</td><td>34.2</td><td><span class="tpl-badge-ok">OK / OK</span></td></tr>
+            <tr><td>run003</td><td style="white-space: normal;">2-CMT Linear Elim with First-Order Abs.</td><td>3708.5 (−134.1)</td><td>52.6</td><td><span class="tpl-badge-ok">OK / OK</span></td></tr>
+            <tr class="hl"><td>run004</td><td style="white-space: normal;">2-CMT Linear Elim with First-Order Abs. + ALAG</td><td>3671.8 (−36.7)</td><td>68.1</td><td><span class="tpl-badge-ok">OK / OK</span></td></tr>
           </tbody>
         </table>
-        <div class="tpl-out-note"><span>n = 36 · 515 PK obs · Cov OK</span><span>Selected ✓</span></div>
+        <div class="tpl-out-note"><span>4/4 Min/Cov OK · Cond. No. &lt; 1000</span><span>run004 selected ✓</span></div>
       </div>
     </div>
 
@@ -1133,9 +1132,11 @@ run_tbl &lt;- summarize_runs(
         <span class="tpl-title">SKILL.md Excerpt</span>
         <span class="tpl-chip">.agent/skills/model-dev/SKILL.md</span>
       </div>
-      <pre class="tpl-pre"><span class="k">name:</span> model-development  <span class="c"># Rules &amp; Guardrails</span>
-- Increment run IDs sequentially via <span class="s">hyperion</span>; never overwrite parent NONMEM / Monolix runs
-- Check minimization, covariance step, RSE &amp; shrinkage; log ΔOFV &amp; rationale before next iteration</pre>
+      <pre class="tpl-pre"><span class="k">name:</span> model-development-pk
+- Validate control streams with <span class="s">check_model()</span> and submit sequentially (<span class="s">run001</span>, <span class="s">run002</span>, ...) via <span class="s">hyperion</span>; branch with <span class="s">copy_model()</span>
+- Verify successful minimization, covariance step, condition number (&lt; 1000), parameter RSE, and η-shrinkage using <span class="s">get_run_info()</span> and <span class="s">summary()</span>
+- Generate standard PK model diagnostics (GOF, residuals, parameter tables) by rendering <span class="s">templates/pk-diag.qmd</span>
+- Track lineage via <span class="s">get_model_lineage()</span> and update the run summary table with OFV, ΔOFV, status, and selection rationale</pre>
     </div>
   </div>
 </div>
@@ -1154,6 +1155,7 @@ run_tbl &lt;- summarize_runs(
     <div class="tpl-bar-tools">
       <a class="wf-pkg a2" href="https://github.com/A2-ai/hyperion" target="_blank" rel="noopener">hyperion</a>
       <a class="wf-pkg regular" href="https://github.com/ryancrass/pmxhelpr" target="_blank" rel="noopener">pmxhelpr</a>
+      <a class="wf-pkg regular" href="https://mrgsolve.org/" target="_blank" rel="noopener">mrgsolve</a>
     </div>
   </div>
 
@@ -1165,7 +1167,7 @@ run_tbl &lt;- summarize_runs(
         <span class="tpl-chip">CLI Agent</span>
       </div>
       <div class="tpl-prompt-box">
-        <div>“Evaluate final Study 101 PK model <code>run004</code> (<code>CMT</code> 1–2) using <code>hyperion</code> and <code>pmxhelpr</code>: produce overlay GOF plots by food status, a 100-rep pcVPC, and parameter precision checks.”</div>
+        <div>“Evaluate final Study 101 PK model <code>run004</code> using <code>hyperion</code> and <code>pmxhelpr</code>: run a 500-replicate prediction-corrected VPC and generate pcVPC plots facetted by food status on a semi-log scale.”</div>
       </div>
     </div>
 
@@ -1177,22 +1179,21 @@ run_tbl &lt;- summarize_runs(
     <div class="tpl-card t-code">
       <div class="tpl-head">
         <span class="tpl-title">Generated R Code</span>
-        <span class="tpl-chip">scripts/05_eval_run004.R</span>
+        <span class="tpl-chip">scripts/pk/eval/study101-pk-vpc.qmd</span>
       </div>
-      <pre class="tpl-pre"><span class="k">library</span>(hyperion); <span class="k">library</span>(pmxhelpr)
+      <pre class="tpl-pre"><span class="k">library</span>(tidyverse); <span class="k">library</span>(pmxhelpr); <span class="k">library</span>(mrgsolve)
 
 pkfit &lt;- data_sad_pkfit %&gt;%
   mutate(Food = ifelse(FOOD == 1, <span class="s">"Fed"</span>, <span class="s">"Fasted"</span>))
-
-p_gof &lt;- plot_gof(pkfit, dv_var = <span class="s">"ODV"</span>, log_y = TRUE) +
-  facet_wrap(~Food)
-
 mod &lt;- model_mread_load(<span class="s">"pkmodel"</span>)
+
 sim &lt;- df_mrgsim_replicate(
-  data = pkfit, model = mod, replicates = 100,
-  dv_var = <span class="s">"ODV"</span>, recover = <span class="s">"Food"</span>)
-p_vpc &lt;- plot_vpc_cont(
-  sim, strat_var = <span class="s">"Food"</span>, pcvpc = TRUE)</pre>
+  data = pkfit, model = mod, replicates = 500,
+  dv_var = <span class="s">"ODV"</span>, recover = <span class="s">"Food"</span>, carry_out = <span class="s">"LLOQ"</span>)
+
+plot_vpc_cont(sim %&gt;% filter(EVID == 0),
+  strat_var = <span class="s">"Food"</span>, pcvpc = TRUE) + scale_y_log10() +
+  labs(x = <span class="s">"Time (h)"</span>, y = <span class="s">"Pred-corrected Conc. (ng/mL)"</span>)</pre>
     </div>
 
     <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
@@ -1203,11 +1204,11 @@ p_vpc &lt;- plot_vpc_cont(
     <div class="tpl-card t-output">
       <div class="tpl-head">
         <span class="tpl-title">Rendered Output</span>
-        <span class="tpl-chip">Study 101 GOF Diagnostics</span>
+        <span class="tpl-chip">Study 101 Semi-Log pcVPC</span>
       </div>
       <div class="tpl-out-body">
-        <img class="tpl-out-img" src="images/wf-05-eval-gof.png" alt="pmxhelpr plot_gof overlay goodness-of-fit plot faceted by Fasted vs Fed"/>
-        <div class="tpl-out-note"><span>515 PK obs · R² = 0.94 (IPRED)</span><span>run004 qualified</span></div>
+        <img class="tpl-out-img" src="images/wf-05-eval-pcvpc.png" alt="pmxhelpr plot_vpc_cont semi-log prediction-corrected VPC faceted by Food (Fasted vs Fed)"/>
+        <div class="tpl-out-note"><span>500 replicates · 5th / 50th / 95th PI (90% CI)</span><span>run004 qualified</span></div>
       </div>
     </div>
 
@@ -1228,8 +1229,8 @@ p_vpc &lt;- plot_vpc_cont(
         <span class="tpl-chip">.agent/skills/model-eval/SKILL.md</span>
       </div>
       <pre class="tpl-pre"><span class="k">name:</span> model-evaluation  <span class="c"># Rules &amp; Guardrails</span>
-- Extract diagnostics via <span class="s">hyperion</span>; build overlay GOF &amp; pcVPC plots with <span class="s">pmxhelpr::plot_gof()</span> &amp; <span class="s">plot_vpc_cont()</span>
-- Verify model fit across Study 101 fasted &amp; fed cohorts (10–400 mg) with parameter RSE &amp; η-shrinkage checks</pre>
+- Simulate ≥ 500 replicates via <span class="s">pmxhelpr::df_mrgsim_replicate()</span> with an explicit seed and LLOQ handling
+- Plot semi-log pcVPCs via <span class="s">plot_vpc_cont(..., pcvpc = TRUE)</span> facetted by key covariates (e.g., <span class="s">Food</span>) with standard axis labels</pre>
     </div>
   </div>
 </div>
@@ -1247,6 +1248,7 @@ p_vpc &lt;- plot_vpc_cont(
     </div>
     <div class="tpl-bar-tools">
       <a class="wf-pkg regular" href="https://mrgsolve.org/" target="_blank" rel="noopener">mrgsolve</a>
+      <a class="wf-pkg regular" href="https://github.com/ryancrass/pmxhelpr" target="_blank" rel="noopener">pmxhelpr</a>
     </div>
   </div>
 
@@ -1258,7 +1260,7 @@ p_vpc &lt;- plot_vpc_cont(
         <span class="tpl-chip">CLI Agent</span>
       </div>
       <div class="tpl-prompt-box">
-        <div>“Simulate steady-state PK for 100 mg QD fasted vs. fed (n = 1,000) in <code>mrgsolve</code> using Study 101 <code>pkmodel</code> estimates, plot medians &amp; 90% PIs against the therapeutic window, and report % target attainment.”</div>
+        <div>“Simulate steady-state average exposure (C<sub>avg,ss</sub>) across food status and body weight scenarios (500 uncertainty replicates) in <code>mrgsolve</code> using Study 101 <code>pkmodel</code>, and generate a forest plot with <code>plot_forest()</code> against 0.80–1.25 equivalence bounds.”</div>
       </div>
     </div>
 
@@ -1270,21 +1272,21 @@ p_vpc &lt;- plot_vpc_cont(
     <div class="tpl-card t-code">
       <div class="tpl-head">
         <span class="tpl-title">Generated R Code</span>
-        <span class="tpl-chip">scripts/06_sim_food_effect.R</span>
+        <span class="tpl-chip">scripts/pk/sim/study101-pk-forest.qmd</span>
       </div>
       <pre class="tpl-pre"><span class="k">library</span>(mrgsolve); <span class="k">library</span>(pmxhelpr); <span class="k">library</span>(dplyr)
+mod &lt;- model_mread_load(<span class="s">"pkmodel"</span>) |&gt; zero_re()
+sim &lt;- mrgsim_df(mod, data = scn_200mg_ss, idata = theta_draws,
+  tgrid = tgrid(0, 24, 0.1), obsonly = TRUE) |&gt;
+  group_by(ID, SIM, WTBL, FOOD) |&gt;
+  summarise(CAVG = pk.calc.auc.last(IPRED, TIME) / 24)
 
-set.seed(20261129)
-mod &lt;- model_mread_load(<span class="s">"pkmodel"</span>)
-
-sim_ss &lt;- <span class="k">function</span>(food) {
-  mod |&gt; ev(amt = 100, ii = 24, ss = 1, FOOD = food) |&gt;
-    mrgsim(nid = 1000, end = 24, delta = 0.5) |&gt;
-    as_tibble()
-}
-
-out_fast &lt;- sim_ss(food = 0)
-out_fed  &lt;- sim_ss(food = 1)</pre>
+draws &lt;- df_forest_preprocess(sim, metric_vars = <span class="s">"CAVG"</span>,
+  cov_vars = c(<span class="s">"FOOD"</span>, <span class="s">"WTBL"</span>), cov_val_ref = c(FOOD = 0, WTBL = 70),
+  cov_labels = list(FOOD = c(<span class="s">"0"</span> = <span class="s">"Fasted"</span>, <span class="s">"1"</span> = <span class="s">"Fed"</span>),
+                    WTBL = \(x) paste(x, <span class="s">"kg"</span>)))
+plot_forest(draws, metric = <span class="s">"CAVGRATIO"</span>, ref_band = c(0.8, 1.25),
+  cov_level_ref = attr(draws, <span class="s">"cov_level_ref"</span>))</pre>
     </div>
 
     <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
@@ -1295,11 +1297,11 @@ out_fed  &lt;- sim_ss(food = 1)</pre>
     <div class="tpl-card t-output">
       <div class="tpl-head">
         <span class="tpl-title">Rendered Output</span>
-        <span class="tpl-chip">100 mg QD Steady State</span>
+        <span class="tpl-chip">Steady-State Cavg,ss Forest Plot</span>
       </div>
       <div class="tpl-out-body">
-        <img class="tpl-out-img" src="images/wf-06-sim-ss.png" alt="mrgsolve steady-state 100 mg QD Fasted vs Fed simulation with 90% PI"/>
-        <div class="tpl-out-note"><span>Fasted: <strong>85%</strong> · Fed: <strong>88%</strong> in window</span><span>n = 1,000 · 90% PI</span></div>
+        <img class="tpl-out-img" src="images/wf-06-sim-forest.png" alt="pmxhelpr plot_forest covariate impact on steady-state average exposure Cavg,ss relative to reference"/>
+        <div class="tpl-out-note"><span>Ref: 70 kg, Fasted · 200 mg QD SS</span><span>500 draws · 0.80–1.25 band</span></div>
       </div>
     </div>
 
@@ -1320,8 +1322,8 @@ out_fed  &lt;- sim_ss(food = 1)</pre>
         <span class="tpl-chip">.agent/skills/model-sim/SKILL.md</span>
       </div>
       <pre class="tpl-pre"><span class="k">name:</span> model-application  <span class="c"># Rules &amp; Guardrails</span>
-- Verify <span class="s">mrgsolve</span> <span class="s">pkmodel</span> matches NONMEM <span class="s">run004</span>; set explicit seed &amp; simulate n ≥ 1,000 fasted vs. fed subjects
-- Summarize median &amp; 90% PI against efficacy/safety thresholds with % target attainment &amp; dosing guidance</pre>
+- Verify <span class="s">mrgsolve</span> <span class="s">pkmodel</span> matches final NONMEM <span class="s">run004</span>; zero IIV &amp; draw ≥ 500 parameter-uncertainty replicates
+- Summarize covariate ratios via <span class="s">df_forest_preprocess()</span> and visualize with <span class="s">plot_forest(..., ref_band = c(0.8, 1.25))</span></pre>
     </div>
   </div>
 </div>
