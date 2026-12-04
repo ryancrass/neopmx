@@ -660,7 +660,7 @@ source("../../R/helpers.R")
 
 ```{=html}
 <div class="ai-tl-wrap">
-  <!-- Horizontal Progression Track + "We Are Here" Pin -->
+  <!-- Non-Linear Progression Curve + "We Are Here" Pin -->
   <div class="ai-tl-stage">
     <div class="ai-tl-here">
       <div class="ai-tl-here-pill">
@@ -670,14 +670,55 @@ source("../../R/helpers.R")
       <div class="ai-tl-here-stem"></div>
     </div>
 
-    <div class="ai-tl-track" aria-hidden="true">
-      <div class="ai-tl-line-past"></div>
-      <div class="ai-tl-line-future"></div>
-      <div class="ai-tl-node n1"></div>
-      <div class="ai-tl-node n2"></div>
-      <div class="ai-tl-beacon"></div>
-      <div class="ai-tl-node n3"></div>
-      <div class="ai-tl-node n4"></div>
+    <div class="ai-tl-track-wrap">
+      <svg class="ai-tl-track-svg" viewBox="0 0 1160 62" aria-hidden="true">
+        <defs>
+          <linearGradient id="aiPastGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="65%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#0d9488"/>
+          </linearGradient>
+          <linearGradient id="aiFanGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22"/>
+            <stop offset="65%" stop-color="#6366f1" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02"/>
+          </linearGradient>
+          <linearGradient id="aiFutureLine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0d9488"/>
+            <stop offset="35%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#475569" stop-opacity="0.45"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Branching Uncertainty Cone beyond "We Are Here" -->
+        <path d="M565,34 C650,24 790,9 1125,2 L1125,46 C840,42 660,39 565,34 Z" fill="url(#aiFanGrad)"/>
+        <path d="M565,34 C650,24 790,9 1125,2" fill="none" stroke="#818cf8" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.55"/>
+        <path d="M565,34 C660,39 840,42 1125,46" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.55"/>
+
+        <!-- Solid Non-Linear Progression up to "We Are Here" -->
+        <path d="M145,54 C260,52 355,46 435,41 C485,38 525,36 565,34" fill="none" stroke="url(#aiPastGrad)" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Dashed Accelerating Future Curve (AGI -> ASI) -->
+        <path d="M565,34 C625,31 670,27 725,23 C835,16 930,11 1015,8 C1055,6.5 1090,5.5 1125,5" fill="none" stroke="url(#aiFutureLine)" stroke-width="3.4" stroke-dasharray="7 5" stroke-linecap="round"/>
+
+        <!-- Scale Break (//) Signaling Non-Uniform / Unknown Horizon -->
+        <rect x="625" y="19" width="18" height="20" fill="#f8fafc" rx="3"/>
+        <line x1="628" y1="36" x2="635" y2="21" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="635" y1="36" x2="642" y2="21" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/>
+
+        <!-- Stage Nodes aligned with 4 Cards -->
+        <circle cx="145" cy="54" r="7.5" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+        <circle cx="435" cy="41" r="11" fill="rgba(2,132,199,0.16)"/>
+        <circle cx="435" cy="41" r="7.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5"/>
+
+        <!-- "We Are Here" Beacon -->
+        <circle cx="565" cy="34" r="14" fill="rgba(13,148,136,0.22)"/>
+        <circle cx="565" cy="34" r="8.5" fill="#0d9488" stroke="#ffffff" stroke-width="3"/>
+
+        <!-- Theoretical Future Nodes -->
+        <circle cx="725" cy="23" r="8" fill="#fafafe" stroke="#6366f1" stroke-width="2.6" stroke-dasharray="3.5 2.5"/>
+        <circle cx="1015" cy="8" r="8" fill="#f8fafc" stroke="#475569" stroke-width="2.6" stroke-dasharray="3.5 2.5"/>
+      </svg>
     </div>
 
     <!-- 4 Timeline Milestone Cards -->
@@ -693,6 +734,18 @@ source("../../R/helpers.R")
         <div class="ai-tl-card-body">
           Rule-based programs and narrow pattern matching limited to <strong>small scope tasks</strong>.
         </div>
+        <div class="ai-tl-meters">
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Breadth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill" style="width: 16%;"></div></div>
+            <span class="ai-tl-meter-val">Narrow</span>
+          </div>
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Depth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill" style="width: 18%;"></div><span class="ai-tl-expert-tick"></span></div>
+            <span class="ai-tl-meter-val">Scripted</span>
+          </div>
+        </div>
       </div>
 
       <div class="ai-tl-card s-llm">
@@ -705,6 +758,18 @@ source("../../R/helpers.R")
         <div class="ai-tl-card-title">LLMs &amp; Agentic AI</div>
         <div class="ai-tl-card-body">
           <strong>Broad general capability</strong> across coding, reasoning, writing, and multi-step tool execution.
+        </div>
+        <div class="ai-tl-meters">
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Breadth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-broad" style="width: 82%;"></div></div>
+            <span class="ai-tl-meter-val v-broad">Broad</span>
+          </div>
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Depth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-depth" style="width: 54%;"></div><span class="ai-tl-expert-tick"></span></div>
+            <span class="ai-tl-meter-val v-gap">&lt; Expert</span>
+          </div>
         </div>
       </div>
 
@@ -719,6 +784,18 @@ source("../../R/helpers.R")
         <div class="ai-tl-card-body">
           <strong>Human expert-level mastery</strong>, judgment, and autonomy across every domain.
         </div>
+        <div class="ai-tl-meters">
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Breadth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-future" style="width: 96%;"></div></div>
+            <span class="ai-tl-meter-val">Universal</span>
+          </div>
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Depth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-future" style="width: 80%;"></div><span class="ai-tl-expert-tick"></span></div>
+            <span class="ai-tl-meter-val">Expert</span>
+          </div>
+        </div>
       </div>
 
       <div class="ai-tl-card s-asi">
@@ -726,11 +803,23 @@ source("../../R/helpers.R")
           <span class="ai-tl-stage-tag">Theoretical</span>
         </div>
         <div class="ai-tl-img-frame">
-          <img src="images/ai-tl-04-asi.jpg" alt="Luminous geometric neural-constellation sphere symbolizing Artificial Super Intelligence"/>
+          <img src="images/ai-tl-04-asi.jpg" alt="Luminous geometric neural-constellation sphere symbolizing Artificial Superintelligence"/>
         </div>
-        <div class="ai-tl-card-title">Artificial Super Intelligence (ASI)</div>
+        <div class="ai-tl-card-title">Artificial Superintelligence (ASI)</div>
         <div class="ai-tl-card-body">
           Capability <strong>far surpassing</strong> collective human expertise across every domain.
+        </div>
+        <div class="ai-tl-meters">
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Breadth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-super" style="width: 100%;"></div></div>
+            <span class="ai-tl-meter-val">Universal</span>
+          </div>
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Depth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-super" style="width: 100%;"></div><span class="ai-tl-expert-tick"></span></div>
+            <span class="ai-tl-meter-val">≫ Expert</span>
+          </div>
         </div>
       </div>
     </div>
@@ -758,6 +847,136 @@ source("../../R/helpers.R")
         <li>AI lacks <strong>scientific context and judgment</strong> and regulatory accountability.</li>
         <li>AI is a transformative tool which still requires the <strong>hand of an SME</strong> to wield to its full potential.</li>
       </ul>
+    </div>
+  </div>
+</div>
+```
+
+---
+
+## AI-assisted Workflows in a Regulated Industry
+
+```{=html}
+<div class="bb-wrap">
+  <!-- Row 1: The Regulated-Industry Concern -->
+  <div class="bb-row concern">
+    <div class="bb-row-head">
+      <span class="bb-row-pill">The Regulatory Concern · Analysis Black Box</span>
+      <span class="bb-row-sub">Stochastic and Invisible — Not Reproducible by Regulators</span>
+    </div>
+
+    <div class="bb-concern-flow">
+      <div class="bb-node">
+        <div class="bb-node-title">Scientist Prompt</div>
+        <div class="bb-node-body">“Fit 1- and 2-compartment linear models with first-order absorption with and without a lag-time and generate comprehensive standard diagnostics.”</div>
+      </div>
+
+      <div class="bb-arrow" aria-hidden="true">
+        <svg viewBox="0 0 28 20" width="26" height="18"><line x1="2" y1="10" x2="18" y2="10" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/><polygon points="16,4 26,10 16,16" fill="#94a3b8"/></svg>
+      </div>
+
+      <div class="bb-node n-blackbox">
+        <span class="bb-node-title">AI</span>
+        <span class="bb-node-tag">Probabilistic</span>
+      </div>
+
+      <div class="bb-arrow" aria-hidden="true">
+        <svg viewBox="0 0 28 20" width="26" height="18"><line x1="2" y1="10" x2="18" y2="10" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/><polygon points="16,4 26,10 16,16" fill="#dc2626"/></svg>
+      </div>
+
+      <div class="bb-node n-bad">
+        <div class="bb-node-head">
+          <span class="bb-node-title">Output</span>
+          <span class="bb-node-tag">Not Reproducible</span>
+        </div>
+        <div class="bb-node-body">Parameter table and diagnostic artifacts for the AI-selected model.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Center Transition -->
+  <div class="bb-bridge-sep">
+    <span class="bb-bridge-line"></span>
+    <span class="bb-bridge-pill">↓ Require AI Outputs as Deterministic Code</span>
+    <span class="bb-bridge-line"></span>
+  </div>
+
+  <!-- Row 2: The Deterministic Code Solution -->
+  <div class="bb-row solution">
+    <div class="bb-row-head">
+      <span class="bb-row-pill">Regulated Agentic Workflow · Code-Mediated Execution</span>
+      <span class="bb-row-sub">Outputs are reproducible scripts and rendered artifacts</span>
+    </div>
+
+    <div class="bb-sol-zones">
+      <!-- Zone A: Probabilistic Authoring -->
+      <div class="bb-zone z-prob">
+        <div class="bb-zone-label">
+          <span>Probabilistic Layer</span>
+          <span>Authoring Only</span>
+        </div>
+        <div class="bb-zone-flow-2">
+          <div class="bb-node">
+            <div class="bb-node-title">Prompt + Skills</div>
+            <div class="bb-node-body">Scientific scope &amp; coding standards.</div>
+          </div>
+
+          <div class="bb-arrow" aria-hidden="true">
+            <svg viewBox="0 0 20 18" width="18" height="16"><line x1="1" y1="9" x2="11" y2="9" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/><polygon points="10,4 19,9 10,14" fill="#6366f1"/></svg>
+          </div>
+
+          <div class="bb-node n-agent">
+            <div class="bb-node-title">AI Agent</div>
+            <div class="bb-node-body">Generates scripted analysis code.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cross-Boundary Arrow -->
+      <div class="bb-arrow" aria-hidden="true">
+        <svg viewBox="0 0 28 22" width="26" height="20"><line x1="2" y1="11" x2="17" y2="11" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><polygon points="15,4 27,11 15,18" fill="#0d9488"/></svg>
+      </div>
+
+      <!-- Zone B: Deterministic & Auditable Execution -->
+      <div class="bb-zone z-det">
+        <div class="bb-zone-label">
+          <span>Deterministic &amp; Auditable Layer</span>
+          <span>Human-Inspectable · Version-Controlled</span>
+        </div>
+        <div class="bb-zone-flow-3">
+          <div class="bb-node n-code">
+            <div class="bb-node-title">Deterministic Code</div>
+            <div class="bb-code-chips">
+              <span class="bb-code-chip">*.R</span>
+              <span class="bb-code-chip">*.qmd</span>
+              <span class="bb-code-chip">*.mod</span>
+              <span class="bb-code-chip">*.cpp</span>
+            </div>
+            <div class="bb-node-body">Readable, editable &amp; Git-tracked.</div>
+          </div>
+
+          <div class="bb-arrow" aria-hidden="true">
+            <svg viewBox="0 0 22 18" width="20" height="16"><line x1="1" y1="9" x2="13" y2="9" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/><polygon points="12,4 21,9 12,14" fill="#0d9488"/></svg>
+          </div>
+
+          <div class="bb-node n-engine">
+            <div class="bb-node-title">Validated Engines</div>
+            <div class="bb-node-body"><strong>R · NONMEM · mrgsolve</strong> execute identically every run.</div>
+          </div>
+
+          <div class="bb-arrow" aria-hidden="true">
+            <svg viewBox="0 0 22 18" width="20" height="16"><line x1="1" y1="9" x2="13" y2="9" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/><polygon points="12,4 21,9 12,14" fill="#0d9488"/></svg>
+          </div>
+
+          <div class="bb-node n-good">
+            <div class="bb-node-head">
+              <span class="bb-node-title">Verified Output</span>
+              <span class="bb-node-tag">Audit-Ready ✓</span>
+            </div>
+            <div class="bb-node-body">Reproducible tables, plots &amp; reports with full lineage.</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
