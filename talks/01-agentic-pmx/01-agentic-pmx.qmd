@@ -1077,19 +1077,21 @@ plot_dvtime(data = pkdat, dv_var = <span class="s">"ODV"</span>, col_var = <span
         <span class="tpl-title">Generated R Code</span>
         <span class="tpl-chip">scripts/pk/mod/study101-pk-mod.qmd</span>
       </div>
-      <pre class="tpl-pre"><span class="k">library</span>(hyperion); <span class="k">library</span>(quarto)
-runs &lt;- paste0(<span class="s">"model/pk/run00"</span>, 1:4, <span class="s">".mod"</span>)
-<span class="c"># 1. Validate &amp; submit base 1-CMT model (run001)</span>
-check_model(runs[1])
-run001 &lt;- read_model(runs[1])
+      <pre class="tpl-pre"><span class="k">library</span>(hyperion); <span class="k">library</span>(here)
+path_nm_pk &lt;- here(<span class="s">"model/nonmem/pk"</span>) <span class="c"># Model directory</span>
+<span class="c"># 1-CMT linear models with first-order absorption</span>
+run001 &lt;- read_model(file.path(path_nm_pk, <span class="s">"run001"</span>)) <span class="c"># No ALAG</span>
+run002 &lt;- read_model(file.path(path_nm_pk, <span class="s">"run002"</span>)) <span class="c"># ALAG</span>
 submit_model_to_slurm(run001, ncpu = 4)
-<span class="c"># 2. Branch run002-004 (+ALAG, 2-CMT, 2-CMT +ALAG)</span>
-copy_model(run001, runs[2], update = <span class="s">"all"</span>,
-  description = <span class="s">"1-CMT + ALAG"</span>)  <span class="c"># edit .mod, check &amp; submit</span>
-submit_model_to_slurm(runs[2:4], ncpu = 4)
-<span class="c"># 3. Verify min/cov heuristics &amp; render template diagnostics</span>
-info &lt;- lapply(runs, get_run_info)
-quarto_render(<span class="s">"pk-diag.qmd"</span>, execute_params = list(run = <span class="s">"run004"</span>))</pre>
+submit_model_to_slurm(run002, ncpu = 4)
+<span class="c"># 2-CMT linear models with first-order absorption</span>
+run003 &lt;- read_model(file.path(path_nm_pk, <span class="s">"run003"</span>)) <span class="c"># No ALAG</span>
+run004 &lt;- read_model(file.path(path_nm_pk, <span class="s">"run004"</span>)) <span class="c"># ALAG</span>
+submit_model_to_slurm(run003, ncpu = 4)
+submit_model_to_slurm(run004, ncpu = 4)
+<span class="c"># Run summary information</span>
+run_info &lt;- lapply(list(run001, run002, run003, run004), get_run_info)
+summary(run004) <span class="c"># Selected Model</span></pre>
     </div>
 
     <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
@@ -1130,13 +1132,16 @@ quarto_render(<span class="s">"pk-diag.qmd"</span>, execute_params = list(run = 
     <div class="tpl-card t-skill">
       <div class="tpl-head">
         <span class="tpl-title">SKILL.md Excerpt</span>
-        <span class="tpl-chip">.agent/skills/model-dev/SKILL.md</span>
+        <span class="tpl-chip">.agent/skills/model-dev-pk/SKILL.md</span>
       </div>
-      <pre class="tpl-pre"><span class="k">name:</span> model-development-pk
-- Validate control streams with <span class="s">check_model()</span> and submit sequentially (<span class="s">run001</span>, <span class="s">run002</span>, ...) via <span class="s">hyperion</span>; branch with <span class="s">copy_model()</span>
-- Verify successful minimization, covariance step, condition number (&lt; 1000), parameter RSE, and η-shrinkage using <span class="s">get_run_info()</span> and <span class="s">summary()</span>
-- Generate standard PK model diagnostics (GOF, residuals, parameter tables) by rendering <span class="s">templates/pk-diag.qmd</span>
-- Track lineage via <span class="s">get_model_lineage()</span> and update the run summary table with OFV, ΔOFV, status, and selection rationale</pre>
+      <pre class="tpl-pre" style="font-size: 0.21em !important; line-height: 1.22 !important;"><span class="k">name:</span> model-development-pk
+- The reading and writing of model text files should be performed using <span class="s">hyperion</span>
+- Validate control streams with <span class="s">check_model()</span> and read with <span class="s">read_model()</span>
+- Submit models for estimation to the compute cluster using SLURM with <span class="s">submit_model_to_slurm()</span>
+- Check run information using <span class="s">get_run_info()</span> and store key run parameters with run number
+- Verify successful minimization, covariance, condition number (&lt; 1000), parameter RSE (&lt; 50%), and η-shrinkage (&lt; 30%) using <span class="s">get_run_info()</span> and <span class="s">summary()</span>
+- Generate standard PK model diagnostics (parameter estimate summary with precision and condition number, linear and log concordance, residuals versus PRED and TIME plots, residual Q-Q, residual histograms, ETA histograms, ETA scatter vs continuous covariates with LOESS fit, ETA boxplots by categories of categorical covariates, overlay GOF plots with <span class="s">plot_gof()</span> from <span class="s">pmxhelpr</span>) from template
+- Run summary table with OFV, ΔOFV, and status</pre>
     </div>
   </div>
 </div>
@@ -1167,7 +1172,7 @@ quarto_render(<span class="s">"pk-diag.qmd"</span>, execute_params = list(run = 
         <span class="tpl-chip">CLI Agent</span>
       </div>
       <div class="tpl-prompt-box">
-        <div>“Evaluate final Study 101 PK model <code>run004</code> using <code>hyperion</code> and <code>pmxhelpr</code>: run a 500-replicate prediction-corrected VPC and generate pcVPC plots facetted by food status on a semi-log scale.”</div>
+        <div>“Evaluate population PK model <code>run004</code> using VPCs with <code>pmxhelpr</code>. Run a 500 replicate simulation. Plot VPCs on linear and semi-log scales faceted by <code>Regimen</code> accounting for censoring at LLOQ and prediction-corrected VPCs on linear and semi-log scales faceted by <code>Food</code>.”</div>
       </div>
     </div>
 
@@ -1179,20 +1184,20 @@ quarto_render(<span class="s">"pk-diag.qmd"</span>, execute_params = list(run = 
     <div class="tpl-card t-code">
       <div class="tpl-head">
         <span class="tpl-title">Generated R Code</span>
-        <span class="tpl-chip">scripts/pk/eval/study101-pk-vpc.qmd</span>
+        <span class="tpl-chip">scripts/pk/mod/study101-pk-mod-vpc.qmd</span>
       </div>
       <pre class="tpl-pre"><span class="k">library</span>(tidyverse); <span class="k">library</span>(pmxhelpr); <span class="k">library</span>(mrgsolve)
-
-pkfit &lt;- data_sad_pkfit %&gt;%
-  mutate(Food = ifelse(FOOD == 1, <span class="s">"Fed"</span>, <span class="s">"Fasted"</span>))
-mod &lt;- model_mread_load(<span class="s">"pkmodel"</span>)
+path_mrg_pk &lt;- here(<span class="s">"model/mrgsolve/pk"</span>) <span class="c"># Model directory</span>
+run004_hyp &lt;- read_model(file.path(path_nm_pk, <span class="s">"run004"</span>))
+run004_mrg &lt;- mread(file.path(path_mrg_pk, <span class="s">"run004"</span>))
 
 sim &lt;- df_mrgsim_replicate(
-  data = pkfit, model = mod, replicates = 500,
-  dv_var = <span class="s">"ODV"</span>, recover = <span class="s">"Food"</span>, carry_out = <span class="s">"LLOQ"</span>)
+  data = pkdat, model = run004_mrg, replicates = 500,
+  dv_var = <span class="s">"ODV"</span>, recover = c(<span class="s">"Food"</span>, <span class="s">"Regimen"</span>), carry_out = <span class="s">"LLOQ"</span>)
 
 plot_vpc_cont(sim %&gt;% filter(EVID == 0),
-  strat_var = <span class="s">"Food"</span>, pcvpc = TRUE) + scale_y_log10() +
+  strat_var = <span class="s">"Food"</span>, pcvpc = TRUE) +
+  scale_y_log10(guide = <span class="s">"axis_logticks"</span>) +
   labs(x = <span class="s">"Time (h)"</span>, y = <span class="s">"Pred-corrected Conc. (ng/mL)"</span>)</pre>
     </div>
 
@@ -1208,7 +1213,7 @@ plot_vpc_cont(sim %&gt;% filter(EVID == 0),
       </div>
       <div class="tpl-out-body">
         <img class="tpl-out-img" src="images/wf-05-eval-pcvpc.png" alt="pmxhelpr plot_vpc_cont semi-log prediction-corrected VPC faceted by Food (Fasted vs Fed)"/>
-        <div class="tpl-out-note"><span>500 replicates · 5th / 50th / 95th PI (90% CI)</span><span>run004 qualified</span></div>
+        <div class="tpl-out-note"><span>500 replicates · 5th / 50th / 95th %tiles (90% CI)</span><span>run004</span></div>
       </div>
     </div>
 
@@ -1226,11 +1231,12 @@ plot_vpc_cont(sim %&gt;% filter(EVID == 0),
     <div class="tpl-card t-skill">
       <div class="tpl-head">
         <span class="tpl-title">SKILL.md Excerpt</span>
-        <span class="tpl-chip">.agent/skills/model-eval/SKILL.md</span>
+        <span class="tpl-chip">.agent/skills/model-eval-pk/SKILL.md</span>
       </div>
-      <pre class="tpl-pre"><span class="k">name:</span> model-evaluation  <span class="c"># Rules &amp; Guardrails</span>
-- Simulate ≥ 500 replicates via <span class="s">pmxhelpr::df_mrgsim_replicate()</span> with an explicit seed and LLOQ handling
-- Plot semi-log pcVPCs via <span class="s">plot_vpc_cont(..., pcvpc = TRUE)</span> facetted by key covariates (e.g., <span class="s">Food</span>) with standard axis labels</pre>
+      <pre class="tpl-pre"><span class="k">name:</span> model-evaluation-pk
+- Simulation can be performed externally to R or using <span class="s">mrgsolve::mrgsim()</span> or the <span class="s">pmxhelpr</span> wrapper <span class="s">df_mrgsim_replicate()</span>. <span class="s">df_mrgsim_replicate()</span> is preferred to ensure formatting alignment with recommended summary and plotting functions
+- Visual predictive check (VPC) summary statistics can be obtained using <span class="s">pmxhelpr</span> function <span class="s">df_vpcstats()</span>
+- VPC plots should be generated stratified by unique dose and dosing condition (e.g., study, frequency, fed status, etc.) on linear and semi-log scales with censoring of observed quantiles based on LLOQ. Prediction-corrected VPCs (pcVPCs) should be generated pooled across dose and stratified by unique dosing condition (e.g., study, frequency, fed status, etc.) with censoring of both observed and simulated data at the LLOQ</pre>
     </div>
   </div>
 </div>
@@ -1260,7 +1266,7 @@ plot_vpc_cont(sim %&gt;% filter(EVID == 0),
         <span class="tpl-chip">CLI Agent</span>
       </div>
       <div class="tpl-prompt-box">
-        <div>“Simulate steady-state average exposure (C<sub>avg,ss</sub>) across food status and body weight scenarios (500 uncertainty replicates) in <code>mrgsolve</code> using Study 101 <code>pkmodel</code>, and generate a forest plot with <code>plot_forest()</code> against 0.80–1.25 equivalence bounds.”</div>
+        <div>“Simulate steady-state average exposure (C<sub>avg,ss</sub>) with and without food (reference <code>FOOD = 0</code>) and across a 50 to 90 kg range of body weight (reference <code>WTBL = 70</code>) in 10 kg increments. The simulation should be performed for 500 iterations and annotate on the plot "500 replicates" or the like. Generate a ratio forest plot using <code>plot_forest()</code> from <code>pmxhelpr</code> against 0.80–1.25 equivalence bounds on a log x-axis.”</div>
       </div>
     </div>
 
@@ -1286,7 +1292,8 @@ draws &lt;- df_forest_preprocess(sim, metric_vars = <span class="s">"CAVG"</span
   cov_labels = list(FOOD = c(<span class="s">"0"</span> = <span class="s">"Fasted"</span>, <span class="s">"1"</span> = <span class="s">"Fed"</span>),
                     WTBL = \(x) paste(x, <span class="s">"kg"</span>)))
 plot_forest(draws, metric = <span class="s">"CAVGRATIO"</span>, ref_band = c(0.8, 1.25),
-  cov_level_ref = attr(draws, <span class="s">"cov_level_ref"</span>))</pre>
+  cov_level_ref = attr(draws, <span class="s">"cov_level_ref"</span>),
+  show_rep = TRUE, style = style_forest(logx = TRUE))</pre>
     </div>
 
     <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
@@ -1319,7 +1326,7 @@ plot_forest(draws, metric = <span class="s">"CAVGRATIO"</span>, ref_band = c(0.8
     <div class="tpl-card t-skill">
       <div class="tpl-head">
         <span class="tpl-title">SKILL.md Excerpt</span>
-        <span class="tpl-chip">.agent/skills/model-sim/SKILL.md</span>
+        <span class="tpl-chip">.agent/skills/model-sim-forest/SKILL.md</span>
       </div>
       <pre class="tpl-pre"><span class="k">name:</span> model-application  <span class="c"># Rules &amp; Guardrails</span>
 - Verify <span class="s">mrgsolve</span> <span class="s">pkmodel</span> matches final NONMEM <span class="s">run004</span>; zero IIV &amp; draw ≥ 500 parameter-uncertainty replicates
