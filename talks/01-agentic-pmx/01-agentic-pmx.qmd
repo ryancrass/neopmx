@@ -994,6 +994,7 @@ pkdat &lt;- src %&gt;% filter(CMT == 2) %&gt;%
 
 plot_dvtime(data = pkdat, dv_var = <span class="s">"ODV"</span>, col_var = <span class="s">"Regimen"</span>,
   cent = <span class="s">"mean_sdl"</span>, log_y = TRUE) +
+  facet_wrap(~PART) +
   labs(y = <span class="s">"Conc. (ng/mL)"</span>, x = <span class="s">"Time (h)"</span>)</pre>
     </div>
 
@@ -1280,20 +1281,20 @@ plot_vpc_cont(sim %&gt;% filter(EVID == 0),
         <span class="tpl-title">Generated R Code</span>
         <span class="tpl-chip">scripts/pk/sim/study101-pk-forest.qmd</span>
       </div>
-      <pre class="tpl-pre"><span class="k">library</span>(mrgsolve); <span class="k">library</span>(pmxhelpr); <span class="k">library</span>(dplyr)
-mod &lt;- model_mread_load(<span class="s">"pkmodel"</span>) |&gt; zero_re()
-sim &lt;- mrgsim_df(mod, data = scn_200mg_ss, idata = theta_draws,
-  tgrid = tgrid(0, 24, 0.1), obsonly = TRUE) |&gt;
-  group_by(ID, SIM, WTBL, FOOD) |&gt;
-  summarise(CAVG = pk.calc.auc.last(IPRED, TIME) / 24)
-
-draws &lt;- df_forest_preprocess(sim, metric_vars = <span class="s">"CAVG"</span>,
+      <pre class="tpl-pre"><span class="k">library</span>(mrgsolve); <span class="k">library</span>(pmxhelpr); <span class="k">library</span>(tidyverse)
+<span class="c"># Pre-process simulation output data</span>
+simdata_forest &lt;- df_forest_preprocess(sim,
+  metric_vars = c(<span class="s">"CMAX"</span>, <span class="s">"CMIN"</span>, <span class="s">"AUC"</span>, <span class="s">"CAVG"</span>),
   cov_vars = c(<span class="s">"FOOD"</span>, <span class="s">"WTBL"</span>), cov_val_ref = c(FOOD = 0, WTBL = 70),
   cov_labels = list(FOOD = c(<span class="s">"0"</span> = <span class="s">"Fasted"</span>, <span class="s">"1"</span> = <span class="s">"Fed"</span>),
-                    WTBL = \(x) paste(x, <span class="s">"kg"</span>)))
-plot_forest(draws, metric = <span class="s">"CAVGRATIO"</span>, ref_band = c(0.8, 1.25),
-  cov_level_ref = attr(draws, <span class="s">"cov_level_ref"</span>),
-  show_rep = TRUE, style = style_forest(logx = TRUE))</pre>
+                    WTBL = <span class="k">function</span>(x) paste(x, <span class="s">"kg"</span>)))
+<span class="c"># Calculate stats</span>
+forest_stats &lt;- df_forest(simdata_forest,
+  cov_level_ref = attr(simdata_forest, <span class="s">"cov_level_ref"</span>))
+<span class="c"># Make forest plot</span>
+plot_forest(forest_stats, metric = <span class="s">"CAVGRATIO"</span>,
+  ref_band = c(0.8, 1.25), show_rep = TRUE,
+  style = style_forest(logx = TRUE))</pre>
     </div>
 
     <div class="tpl-pipe-arrow" style="grid-column: 4;" aria-hidden="true">
@@ -1304,11 +1305,11 @@ plot_forest(draws, metric = <span class="s">"CAVGRATIO"</span>, ref_band = c(0.8
     <div class="tpl-card t-output">
       <div class="tpl-head">
         <span class="tpl-title">Rendered Output</span>
-        <span class="tpl-chip">Steady-State Cavg,ss Forest Plot</span>
+        <span class="tpl-chip">Cavg,ss Forest Plot</span>
       </div>
       <div class="tpl-out-body">
         <img class="tpl-out-img" src="images/wf-06-sim-forest.png" alt="pmxhelpr plot_forest covariate impact on steady-state average exposure Cavg,ss relative to reference"/>
-        <div class="tpl-out-note"><span>Ref: 70 kg, Fasted · 200 mg QD SS</span><span>500 draws · 0.80–1.25 band</span></div>
+        <div class="tpl-out-note"><span>Ref: 70 kg, Fasted · 200 mg QD</span><span>500 replicates · 0.80–1.25 reference range</span></div>
       </div>
     </div>
 
@@ -1326,11 +1327,11 @@ plot_forest(draws, metric = <span class="s">"CAVGRATIO"</span>, ref_band = c(0.8
     <div class="tpl-card t-skill">
       <div class="tpl-head">
         <span class="tpl-title">SKILL.md Excerpt</span>
-        <span class="tpl-chip">.agent/skills/model-sim-forest/SKILL.md</span>
+        <span class="tpl-chip">.agent/skills/sim-forest-pk/SKILL.md</span>
       </div>
-      <pre class="tpl-pre"><span class="k">name:</span> model-application  <span class="c"># Rules &amp; Guardrails</span>
-- Verify <span class="s">mrgsolve</span> <span class="s">pkmodel</span> matches final NONMEM <span class="s">run004</span>; zero IIV &amp; draw ≥ 500 parameter-uncertainty replicates
-- Summarize covariate ratios via <span class="s">df_forest_preprocess()</span> and visualize with <span class="s">plot_forest(..., ref_band = c(0.8, 1.25))</span></pre>
+      <pre class="tpl-pre"><span class="k">name:</span> model-application-pk
+- Generate forest plots using <span class="s">pmxhelpr</span> functions <span class="s">df_forest_preprocess()</span>, <span class="s">df_forest()</span>, and <span class="s">plot_forest()</span>
+- Use reference band of <span class="s">c(0.8, 1.25)</span> and log-scale x-axis for ratio forest plots</pre>
     </div>
   </div>
 </div>
