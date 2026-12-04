@@ -656,6 +656,115 @@ source("../../R/helpers.R")
 
 ---
 
+## AI Capability Timeline
+
+```{=html}
+<div class="ai-tl-wrap">
+  <!-- Horizontal Progression Track + "We Are Here" Pin -->
+  <div class="ai-tl-stage">
+    <div class="ai-tl-here">
+      <div class="ai-tl-here-pill">
+        <span>We Are Here</span>
+        <span class="ai-tl-here-sub">Agentic Frontier · Not Yet AGI</span>
+      </div>
+      <div class="ai-tl-here-stem"></div>
+    </div>
+
+    <div class="ai-tl-track" aria-hidden="true">
+      <div class="ai-tl-line-past"></div>
+      <div class="ai-tl-line-future"></div>
+      <div class="ai-tl-node n1"></div>
+      <div class="ai-tl-node n2"></div>
+      <div class="ai-tl-beacon"></div>
+      <div class="ai-tl-node n3"></div>
+      <div class="ai-tl-node n4"></div>
+    </div>
+
+    <!-- 4 Timeline Milestone Cards -->
+    <div class="ai-tl-cards">
+      <div class="ai-tl-card s-chat">
+        <div class="ai-tl-card-head">
+          <span class="ai-tl-stage-tag">Narrow AI</span>
+        </div>
+        <div class="ai-tl-img-frame">
+          <img src="images/ai-tl-01-chatbot.jpg" alt="Simple boxy retro chatbot terminal with a fixed decision tree"/>
+        </div>
+        <div class="ai-tl-card-title">Simple Chatbots</div>
+        <div class="ai-tl-card-body">
+          Rule-based programs and narrow pattern matching limited to <strong>small scope tasks</strong>.
+        </div>
+      </div>
+
+      <div class="ai-tl-card s-llm">
+        <div class="ai-tl-card-head">
+          <span class="ai-tl-stage-tag">Current Era</span>
+        </div>
+        <div class="ai-tl-img-frame">
+          <img src="images/intern-03-environment.jpg" alt="AI Intern agent working inside bounded workspace with approved tools"/>
+        </div>
+        <div class="ai-tl-card-title">LLMs &amp; Agentic AI</div>
+        <div class="ai-tl-card-body">
+          <strong>Broad general capability</strong> across coding, reasoning, writing, and multi-step tool execution.
+        </div>
+      </div>
+
+      <div class="ai-tl-card s-agi">
+        <div class="ai-tl-card-head">
+          <span class="ai-tl-stage-tag">Future Horizon</span>
+        </div>
+        <div class="ai-tl-img-frame">
+          <img src="images/ai-tl-03-agi.jpg" alt="Autonomous AGI scientist robot orchestrating multi-domain research panels"/>
+        </div>
+        <div class="ai-tl-card-title">Artificial General Intelligence (AGI)</div>
+        <div class="ai-tl-card-body">
+          <strong>Human expert-level mastery</strong>, judgment, and autonomy across every domain.
+        </div>
+      </div>
+
+      <div class="ai-tl-card s-asi">
+        <div class="ai-tl-card-head">
+          <span class="ai-tl-stage-tag">Theoretical</span>
+        </div>
+        <div class="ai-tl-img-frame">
+          <img src="images/ai-tl-04-asi.jpg" alt="Luminous geometric neural-constellation sphere symbolizing Artificial Super Intelligence"/>
+        </div>
+        <div class="ai-tl-card-title">Artificial Super Intelligence (ASI)</div>
+        <div class="ai-tl-card-body">
+          Capability <strong>far surpassing</strong> collective human expertise across every domain.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reality Check: Broad Generalist vs. Domain Expert -->
+  <div class="ai-tl-reality">
+    <div class="ai-tl-box b-now">
+      <div class="ai-tl-box-head">
+        <span class="ai-tl-box-title">Wide General Capability Set</span>
+        <span class="ai-tl-box-pill">Strengths Today</span>
+      </div>
+      <ul class="ai-tl-list">
+        <li>Rapid execution of <strong>programmatic tasks</strong>.</li>
+        <li>Ability to identify and synthesize literature, write code, and iterate across workflows with <strong>broad cross-domain fluency</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="ai-tl-box b-gap">
+      <div class="ai-tl-box-head">
+        <span class="ai-tl-box-title">Not a Replacement for Human Subject Matter Expertise</span>
+        <span class="ai-tl-box-pill">The Expert Gap</span>
+      </div>
+      <ul class="ai-tl-list">
+        <li>AI lacks <strong>scientific context and judgment</strong> and regulatory accountability.</li>
+        <li>AI is a transformative tool which still requires the <strong>hand of an SME</strong> to wield to its full potential.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+```
+
+---
+
 ## Pharmacometrics Workflow + AI
 
 ```{=html}

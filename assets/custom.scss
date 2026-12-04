@@ -2386,3 +2386,301 @@ $code-color: #0369a1;
   background: #ffffff;
   border-radius: 4px;
 }
+
+/* AI Development Timeline ("We Are Here") Slide */
+.ai-tl-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.ai-tl-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px;
+}
+
+.ai-tl-here {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.ai-tl-here-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #0d9488;
+  color: #ffffff;
+  font-size: 0.36em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.30);
+  white-space: nowrap;
+}
+
+.ai-tl-here-sub {
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #ccfbf1;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  padding-left: 8px;
+}
+
+.ai-tl-here-stem {
+  width: 2.5px;
+  height: 12px;
+  background: #0d9488;
+}
+
+.ai-tl-track {
+  position: relative;
+  height: 24px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.ai-tl-line-past {
+  position: absolute;
+  top: 50%;
+  left: 12.5%;
+  width: 37.5%;
+  height: 5px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, #94a3b8 0%, #0284c7 60%, #0d9488 100%);
+  border-radius: 999px;
+}
+
+.ai-tl-line-future {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 37.5%;
+  height: 0;
+  transform: translateY(-50%);
+  border-top: 4px dashed #cbd5e1;
+}
+
+.ai-tl-node {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3.5px solid #94a3b8;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.ai-tl-node.n1 { left: 12.5%; border-color: #64748b; background: #e2e8f0; }
+.ai-tl-node.n2 { left: 37.5%; border-color: #0284c7; background: #0284c7; box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.18); }
+.ai-tl-node.n3 { left: 62.5%; border-color: #6366f1; border-style: dashed; background: #f8fafc; }
+.ai-tl-node.n4 { left: 87.5%; border-color: #475569; border-style: dashed; background: #f8fafc; }
+
+.ai-tl-beacon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0d9488;
+  border: 3.5px solid #ffffff;
+  box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.25), 0 2px 6px rgba(15, 23, 42, 0.2);
+  z-index: 4;
+}
+
+.ai-tl-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  width: 100%;
+}
+
+.ai-tl-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 4px solid #64748b;
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ai-tl-img-frame {
+  width: 100%;
+  height: 124px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #f4f8fc;
+  flex-shrink: 0;
+}
+
+.ai-tl-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  margin: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.ai-tl-card.s-chat { border-top-color: #64748b; }
+.ai-tl-card.s-llm  { border-top-color: #0284c7; background: #f0f9ff; border-color: #7dd3fc; }
+.ai-tl-card.s-agi  { border-top-color: #6366f1; border-style: dashed; border-top-style: solid; background: #fafafe; }
+.ai-tl-card.s-asi  { border-top-color: #334155; border-style: dashed; border-top-style: solid; background: #f8fafc; opacity: 0.88; }
+
+.ai-tl-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ai-tl-stage-tag {
+  font-size: 0.27em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.s-llm .ai-tl-stage-tag { background: #e0f2fe; color: #0369a1; }
+.s-agi .ai-tl-stage-tag { background: #eef2ff; color: #4338ca; }
+.s-asi .ai-tl-stage-tag { background: #e2e8f0; color: #334155; }
+
+.ai-tl-card-title {
+  font-size: 0.44em;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.ai-tl-card-body {
+  font-size: 0.34em;
+  line-height: 1.36;
+  color: #475569;
+}
+
+.ai-tl-card-body strong {
+  color: #0f172a;
+}
+
+/* Bottom 2-Column Capability vs. Expert Gap Panel */
+.ai-tl-reality {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.ai-tl-box {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid #0d9488;
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ai-tl-box.b-gap {
+  border-left-color: #6366f1;
+  background: #fdfcff;
+}
+
+.ai-tl-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-tl-box-title {
+  font-size: 0.44em;
+  font-weight: 800;
+  color: #0f766e;
+}
+
+.ai-tl-box.b-gap .ai-tl-box-title {
+  color: #4338ca;
+}
+
+.ai-tl-box-pill {
+  font-size: 0.27em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+.ai-tl-box.b-gap .ai-tl-box-pill {
+  background: #eef2ff;
+  color: #4338ca;
+  border-color: #c7d2fe;
+}
+
+.ai-tl-list {
+  margin: 0 !important;
+  padding-left: 16px !important;
+  font-size: 0.36em;
+  line-height: 1.38;
+  color: #334155;
+}
+
+.ai-tl-list li {
+  margin-bottom: 4px;
+}
+
+.ai-tl-list li:last-child {
+  margin-bottom: 0;
+}
+
+.ai-tl-list strong {
+  color: #0f172a;
+}
+
+.ai-tl-takeaway {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-size: 0.48em;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+
+.ai-tl-takeaway em {
+  color: #5eead4;
+  font-style: italic;
+}
