@@ -11,7 +11,7 @@ format:
     transition: fade
     code-fold: false
     highlight-style: github
-    footer: "NeoPMx — Agentic Pharmacometrics"
+    footer: "NeoPMx — Automate the Code. Free Your Mind."
     width: 1280
     height: 720
 execute:

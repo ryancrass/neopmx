@@ -1,6 +1,6 @@
 ---
 title: "NeoPMx"
-subtitle: "Future-looking pharmacometrics with AI agentic workflows"
+subtitle: "Automate the Code. Free Your Mind."
 listing:
   contents: talks/*/*.qmd
   sort: "date desc"
