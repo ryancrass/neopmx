@@ -3035,3 +3035,936 @@ $code-color: #0369a1;
   color: #5eead4;
   font-style: italic;
 }
+
+/* Inside the AI Agent Layer (System Architecture + Org Skill Governance) Slide */
+.sys-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* Top: Full-Width Layered GxP AWS Architecture */
+.sys-env {
+  background: #f1f5f9;
+  border: 2px dashed #64748b;
+  border-radius: 12px;
+  padding: 8px 12px 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sys-layer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sys-env-pill {
+  font-size: 0.28em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2.5px 10px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.sys-env-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sys-meta-chip {
+  font-size: 0.24em;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+.sys-harness {
+  background: #eef2ff;
+  border: 1.8px solid #818cf8;
+  border-radius: 10px;
+  padding: 8px 11px 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sys-harness-pill {
+  font-size: 0.28em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #4338ca;
+  color: #ffffff;
+}
+
+.sys-harness-sub {
+  font-size: 0.26em;
+  font-weight: 600;
+  color: #4338ca;
+}
+
+.sys-llm {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: 1.5px solid #334155;
+  border-top: 3px solid #0284c7;
+  border-radius: 8px;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+.sys-llm-title {
+  font-size: 0.38em;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.sys-llm-sub {
+  font-size: 0.27em;
+  color: #cbd5e1;
+  margin-top: 1px;
+}
+
+.sys-llm-badge {
+  font-size: 0.24em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.16);
+  color: #5eead4;
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  white-space: nowrap;
+}
+
+/* Concrete Harness Controls Strip: Context | Hooks | Permissions */
+.sys-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sys-ctrl {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #c7d2fe;
+  border-left: 3.5px solid #4f46e5;
+  border-radius: 6px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sys-ctrl-title {
+  font-size: 0.27em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #3730a3;
+}
+
+.sys-ctrl-body {
+  font-size: 0.27em;
+  line-height: 1.32;
+  color: #334155;
+}
+
+.sys-ctrl-body code {
+  font-size: 0.92em;
+  background: #f1f5f9;
+  color: #0369a1;
+  padding: 0 3.5px;
+  border-radius: 3px;
+}
+
+.sys-ctrl-body strong {
+  color: #0f172a;
+}
+
+.sys-conn-row {
+  width: 100%;
+  height: 12px;
+  display: block;
+}
+
+.sys-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sys-pillar {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 3px solid #0284c7;
+  border-radius: 8px;
+  padding: 7px 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+.sys-pillar.p-skills {
+  border-top-color: #0d9488;
+  border-color: #5eead4;
+  background: #f0fdfa;
+}
+
+.sys-pillar.p-mcp {
+  border-top-color: #6366f1;
+}
+
+.sys-pillar-title {
+  font-size: 0.35em;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.15;
+}
+
+.p-skills .sys-pillar-title { color: #0f766e; }
+.p-mcp .sys-pillar-title    { color: #4338ca; }
+
+.sys-pillar-body {
+  font-size: 0.28em;
+  line-height: 1.30;
+  color: #475569;
+}
+
+.sys-pillar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 3px;
+}
+
+.sys-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.23em;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.p-skills .sys-chip {
+  background: #ccfbf1;
+  color: #0f766e;
+  border-color: #99f6e4;
+}
+
+.p-mcp .sys-chip {
+  background: #eef2ff;
+  color: #4338ca;
+  border-color: #c7d2fe;
+}
+
+/* Bottom AWS Data & Compute Strip inside GxP AWS VPC */
+.sys-infra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sys-infra-box {
+  background: #ffffff;
+  border: 1.2px solid #cbd5e1;
+  border-left: 4px solid #0284c7;
+  border-radius: 7px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sys-infra-box.i-slurm {
+  border-left-color: #0d9488;
+}
+
+.sys-infra-title {
+  font-size: 0.27em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0369a1;
+}
+
+.sys-infra-box.i-slurm .sys-infra-title {
+  color: #0f766e;
+}
+
+.sys-infra-body {
+  font-size: 0.265em;
+  line-height: 1.30;
+  color: #334155;
+}
+
+.sys-infra-body code {
+  font-size: 0.92em;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0 3.5px;
+  border-radius: 3px;
+}
+
+/* Bottom: 2-Column Equal-Width Governance Row */
+.sys-gov {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.sys-gov-head {
+  font-size: 0.30em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.sys-gov-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.sys-gov-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid #0d9488;
+  border-radius: 10px;
+  padding: 8px 13px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.sys-gov-card.good {
+  background: #f4fbfa;
+  border-color: #99f6e4;
+  border-left-color: #0d9488;
+}
+
+.sys-gov-card.bad {
+  background: #fff8f8;
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+}
+
+.sys-gov-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sys-gov-card-title {
+  font-size: 0.36em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.good .sys-gov-card-title { color: #0f766e; }
+.bad  .sys-gov-card-title { color: #b91c1c; }
+
+.sys-gov-badge {
+  font-size: 0.23em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.good .sys-gov-badge { background: #ccfbf1; color: #0f766e; }
+.bad  .sys-gov-badge { background: #fee2e2; color: #b91c1c; }
+
+.sys-gov-list {
+  margin: 0 !important;
+  padding-left: 15px !important;
+  font-size: 0.295em;
+  line-height: 1.34;
+  color: #334155;
+}
+
+.sys-gov-list li {
+  margin-bottom: 3px;
+}
+
+.sys-gov-list li:last-child {
+  margin-bottom: 0;
+}
+
+.sys-gov-list strong {
+  color: #0f172a;
+}
+
+.sys-gov-note {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 0.33em;
+  font-weight: 600;
+  line-height: 1.32;
+  text-align: center;
+}
+
+.sys-gov-note em {
+  color: #5eead4;
+  font-style: italic;
+}
+
+/* Training Scientists for AI (Skill Atrophy & Automation Bias) Slide */
+.trn-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.trn-traps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.trn-trap {
+  background: #fff8f8;
+  border: 1.5px solid #fecaca;
+  border-left: 6px solid #dc2626;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+}
+
+.trn-trap.t-atrophy {
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #d97706;
+}
+
+.trn-trap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.trn-trap-title {
+  font-size: 0.50em;
+  font-weight: 800;
+  color: #b91c1c;
+}
+
+.t-atrophy .trn-trap-title {
+  color: #b45309;
+}
+
+.trn-trap-pill {
+  font-size: 0.30em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  white-space: nowrap;
+}
+
+.t-atrophy .trn-trap-pill {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.trn-trap-body {
+  font-size: 0.40em;
+  line-height: 1.42;
+  color: #334155;
+}
+
+.trn-trap-body strong { color: #0f172a; }
+.trn-trap-body code {
+  font-size: 0.92em;
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.trn-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.trn-divider-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+}
+
+.trn-divider-pill {
+  background: #0f172a;
+  color: #5eead4;
+  font-size: 0.36em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.trn-practices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.trn-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 5px solid #0284c7;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+}
+
+.trn-card.p2 { border-top-color: #0d9488; }
+.trn-card.p3 { border-top-color: #6366f1; }
+.trn-card.p4 { border-top-color: #0f172a; }
+
+.trn-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trn-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.36em;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.p2 .trn-num { background: #ccfbf1; color: #0f766e; }
+.p3 .trn-num { background: #eef2ff; color: #4338ca; }
+.p4 .trn-num { background: #e2e8f0; color: #0f172a; }
+
+.trn-tag {
+  font-size: 0.29em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.trn-card-title {
+  font-size: 0.48em;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.trn-card-body {
+  font-size: 0.38em;
+  line-height: 1.44;
+  color: #475569;
+}
+
+.trn-card-body strong { color: #0f172a; }
+
+.trn-takeaway {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: 0.46em;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+
+.trn-takeaway em {
+  color: #5eead4;
+  font-style: italic;
+}
+
+/* GxP Assurance (Risk Tiering, Independent QC & Skill Validation) Slide */
+.gxp-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.gxp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.gxp-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 4.5px solid #0284c7;
+  border-radius: 11px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.gxp-card.g-qc   { border-top-color: #0d9488; }
+.gxp-card.g-eval { border-top-color: #6366f1; }
+
+.gxp-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gxp-badge {
+  align-self: flex-start;
+  font-size: 0.25em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.g-qc .gxp-badge   { background: #ccfbf1; color: #0f766e; }
+.g-eval .gxp-badge { background: #eef2ff; color: #4338ca; }
+
+.gxp-title {
+  font-size: 0.44em;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.18;
+}
+
+.gxp-list {
+  margin: 0 !important;
+  padding-left: 16px !important;
+  font-size: 0.325em;
+  line-height: 1.38;
+  color: #334155;
+}
+
+.gxp-list li {
+  margin-bottom: 6px;
+}
+
+.gxp-list li:last-child {
+  margin-bottom: 0;
+}
+
+.gxp-list strong { color: #0f172a; }
+.gxp-list code {
+  font-size: 0.92em;
+  background: #f1f5f9;
+  color: #0369a1;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.gxp-tiers {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.gxp-tier {
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 0.28em;
+  line-height: 1.30;
+}
+
+.gxp-tier.low {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #0f766e;
+}
+
+.gxp-tier.high {
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  color: #475569;
+}
+
+.gxp-tier strong { display: block; font-size: 1.03em; margin-bottom: 1px; }
+
+.gxp-callout {
+  margin-top: auto;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid #0d9488;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 0.285em;
+  line-height: 1.32;
+  color: #1e293b;
+}
+
+.g-eval .gxp-callout {
+  border-left-color: #6366f1;
+  background: #f5f3ff;
+}
+
+.gxp-takeaway {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: 0.45em;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+
+.gxp-takeaway em {
+  color: #5eead4;
+  font-style: italic;
+}
+
+/* Phased Implementation Roadmap & Key Takeaways Slide */
+.rm-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.rm-phases {
+  display: grid;
+  grid-template-columns: 1fr 28px 1fr 28px 1fr;
+  align-items: stretch;
+  width: 100%;
+}
+
+.rm-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rm-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 5px solid #0284c7;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+}
+
+.rm-card.ph2 { border-top-color: #6366f1; }
+.rm-card.ph3 { border-top-color: #0d9488; background: #f4fbfa; border-color: #99f6e4; }
+
+.rm-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rm-phase-pill {
+  font-size: 0.30em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.ph2 .rm-phase-pill { background: #eef2ff; color: #4338ca; }
+.ph3 .rm-phase-pill { background: #ccfbf1; color: #0f766e; }
+
+.rm-nist {
+  font-size: 0.27em;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rm-title {
+  font-size: 0.47em;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.18;
+}
+
+.rm-list {
+  margin: 0 !important;
+  padding-left: 17px !important;
+  font-size: 0.36em;
+  line-height: 1.40;
+  color: #334155;
+}
+
+.rm-list li {
+  margin-bottom: 6px;
+}
+
+.rm-list li:last-child {
+  margin-bottom: 0;
+}
+
+.rm-list strong { color: #0f172a; }
+.rm-list code {
+  font-size: 0.92em;
+  background: #f1f5f9;
+  color: #0369a1;
+  padding: 0 3.5px;
+  border-radius: 3px;
+}
+
+.rm-metrics-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.rm-metrics-head {
+  font-size: 0.34em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.rm-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.rm-kpi {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid #0284c7;
+  border-radius: 9px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.rm-kpi.k2 { border-left-color: #0d9488; }
+.rm-kpi.k3 { border-left-color: #6366f1; }
+.rm-kpi.k4 { border-left-color: #0f172a; }
+
+.rm-kpi-lbl {
+  font-size: 0.31em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0369a1;
+}
+
+.rm-kpi.k2 .rm-kpi-lbl { color: #0f766e; }
+.rm-kpi.k3 .rm-kpi-lbl { color: #4338ca; }
+.rm-kpi.k4 .rm-kpi-lbl { color: #0f172a; }
+
+.rm-kpi-val {
+  font-size: 0.33em;
+  line-height: 1.35;
+  color: #334155;
+}
+
+.rm-takeaway {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-size: 0.45em;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
+}
+
+.rm-takeaway em {
+  color: #5eead4;
+  font-style: italic;
+}
