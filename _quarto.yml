@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - "assets/logo.png"
+    - "assets/logo.svg"
   render:
     - "*.qmd"
     - "talks/**/*.qmd"
@@ -12,7 +15,10 @@ execute:
 website:
   title: "NeoPMx"
   description: "Interactive presentations and workflows for agentic pharmacometrics"
+  favicon: assets/logo.png
   navbar:
+    logo: assets/logo.png
+    logo-alt: "NeoPMx hex sticker logo"
     background: "#0f172a"
     foreground: "#f8fafc"
     left:

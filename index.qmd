@@ -10,6 +10,10 @@ listing:
 page-layout: full
 ---
 
+![](assets/logo.png){fig-alt="NeoPMx hex sticker logo" style="float: right; width: 152px; margin: -92px 0 16px 28px; filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.2));"}
+
 Welcome to **NeoPMx** — a collection of interactive Quarto slide decks, workflow diagrams, and worked examples exploring AI-assisted, scientist-in-the-loop pharmacometrics.
+
+<div style="clear: both;"></div>
 
 ## Presentations

@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1156" width="1000" height="1156">
+  <defs>
+    <!-- Interior clip polygon -->
+    <clipPath id="hexInnerClip">
+      <polygon points="500.00,99.00 914.83,338.50 914.83,817.50 500.00,1057.00 85.17,817.50 85.17,338.50" />
+    </clipPath>
+
+    <!-- Deep obsidian-emerald interior gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#010803" />
+      <stop offset="58%" stop-color="#021107" />
+      <stop offset="86%" stop-color="#052910" />
+      <stop offset="100%" stop-color="#0a441b" />
+    </radialGradient>
+
+    <!-- Soft dark center vignette behind PK curve & title -->
+    <radialGradient id="centerHalo" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#010803" stop-opacity="0.72" />
+      <stop offset="65%" stop-color="#010803" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#010803" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Bottom vignette behind NeoPMx wordmark -->
+    <radialGradient id="textHalo" cx="50%" cy="74%" r="32%">
+      <stop offset="0%" stop-color="#010702" stop-opacity="0.88" />
+      <stop offset="65%" stop-color="#010702" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#010702" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Neon Matrix border glow -->
+    <filter id="borderGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b2" />
+      <feMerge>
+        <feMergeNode in="b1" />
+        <feMergeNode in="b2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Phosphor curve outer bloom -->
+    <filter id="curveBloom" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="b2" />
+      <feMerge>
+        <feMergeNode in="b1" />
+        <feMergeNode in="b2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Soft green glow for axes & rain -->
+    <filter id="softGreenGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Bright white-green tip glow for Matrix rain lead glyphs -->
+    <filter id="tipGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1" />
+      <feColorMatrix in="b1" type="matrix"
+        values="0 0 0 0 0.10
+                0 0 0 0 1.00
+                0 0 0 0 0.35
+                0 0 0 1.2 0" result="g1" />
+      <feMerge>
+        <feMergeNode in="g1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Wordmark glow -->
+    <filter id="textGlow" x="-18%" y="-28%" width="136%" height="156%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b1" />
+      <feColorMatrix in="b1" type="matrix"
+        values="0 0 0 0 0.05
+                0 0 0 0 0.95
+                0 0 0 0 0.32
+                0 0 0 0.95 0" result="g1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b2" />
+      <feMerge>
+        <feMergeNode in="g1" />
+        <feMergeNode in="b2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. Outer Dark Obsidian Hex Base (transparent outside) -->
+  <polygon points="500.00,26.00 978.05,302.00 978.05,854.00 500.00,1130.00 21.95,854.00 21.95,302.00" fill="#020b04" stroke="#06220d" stroke-width="4" stroke-linejoin="miter" />
+
+  <!-- 2. Interior Background + Matrix Theta/Eta Digital Rain (clipped inside inner hex) -->
+  <g clip-path="url(#hexInnerClip)">
+    <rect x="0" y="0" width="1000" height="1156.0" fill="url(#bgGrad)" />
+
+    <!-- Pure lowercase Greek theta (θ) and eta (η) Matrix waterfall -->
+    <g font-family="'Menlo', 'SF Mono', 'DejaVu Sans Mono', 'Courier New', monospace"
+       font-size="24" text-anchor="middle">
+    <text x="92.0" y="122.0" fill="#16a34a" fill-opacity="0.57">η</text>
+    <text x="92.0" y="244.0" fill="#0f6e32" fill-opacity="0.56">η</text>
+    <text x="92.0" y="305.0" fill="#16a34a" fill-opacity="0.47">θ</text>
+    <text x="92.0" y="335.5" fill="#0f6e32" fill-opacity="0.24">θ</text>
+    <text x="92.0" y="396.5" fill="#22c55e" fill-opacity="0.57">θ</text>
+    <text x="92.0" y="488.0" fill="#22c55e" fill-opacity="0.32">θ</text>
+    <text x="92.0" y="518.5" fill="#22c55e" fill-opacity="0.42">θ</text>
+    <text x="92.0" y="549.0" fill="#0f6e32" fill-opacity="0.33">η</text>
+    <text x="92.0" y="579.5" fill="#16a34a" fill-opacity="0.38">η</text>
+    <text x="92.0" y="610.0" fill="#0f6e32" fill-opacity="0.45">η</text>
+    <text x="92.0" y="640.5" fill="#0f6e32" fill-opacity="0.42">η</text>
+    <text x="92.0" y="671.0" fill="#15803d" fill-opacity="0.32">η</text>
+    <text x="92.0" y="762.5" fill="#0f6e32" fill-opacity="0.29">η</text>
+    <text x="121.1" y="122.0" fill="#0f6e32" fill-opacity="0.54">θ</text>
+    <text x="121.1" y="183.0" fill="#16a34a" fill-opacity="0.56">θ</text>
+    <text x="121.1" y="213.5" fill="#0f6e32" fill-opacity="0.47">η</text>
+    <text x="121.1" y="305.0" fill="#0f6e32" fill-opacity="0.50">θ</text>
+    <text x="121.1" y="335.5" fill="#16a34a" fill-opacity="0.54">η</text>
+    <text x="121.1" y="396.5" fill="#22c55e" fill-opacity="0.24">η</text>
+    <text x="121.1" y="427.0" fill="#0f6e32" fill-opacity="0.50">η</text>
+    <text x="121.1" y="488.0" fill="#15803d" fill-opacity="0.31">η</text>
+    <text x="121.1" y="518.5" fill="#16a34a" fill-opacity="0.33">θ</text>
+    <text x="121.1" y="549.0" fill="#16a34a" fill-opacity="0.36">θ</text>
+    <text x="121.1" y="579.5" fill="#16a34a" fill-opacity="0.22">θ</text>
+    <text x="121.1" y="610.0" fill="#22c55e" fill-opacity="0.37">η</text>
+    <text x="121.1" y="640.5" fill="#0f6e32" fill-opacity="0.32">θ</text>
+    <text x="121.1" y="671.0" fill="#0f6e32" fill-opacity="0.29">η</text>
+    <text x="121.1" y="701.5" fill="#22c55e" fill-opacity="0.35">η</text>
+    <text x="121.1" y="732.0" fill="#22c55e" fill-opacity="0.33">η</text>
+    <text x="121.1" y="762.5" fill="#15803d" fill-opacity="0.15">θ</text>
+    <text x="121.1" y="823.5" fill="#22c55e" fill-opacity="0.24">θ</text>
+    <text x="121.1" y="1006.5" fill="#15803d" fill-opacity="0.08">θ</text>
+    <text x="150.2" y="122.0" fill="#15803d" fill-opacity="0.37">θ</text>
+    <text x="150.2" y="183.0" fill="#15803d" fill-opacity="0.31">θ</text>
+    <text x="150.2" y="213.5" fill="#0f6e32" fill-opacity="0.56">η</text>
+    <text x="150.2" y="305.0" fill="#15803d" fill-opacity="0.24">η</text>
+    <text x="150.2" y="366.0" fill="#15803d" fill-opacity="0.26">η</text>
+    <text x="150.2" y="396.5" fill="#16a34a" fill-opacity="0.32">θ</text>
+    <text x="150.2" y="427.0" fill="#0f6e32" fill-opacity="0.23">θ</text>
+    <text x="150.2" y="457.5" fill="#0f6e32" fill-opacity="0.30">η</text>
+    <text x="150.2" y="488.0" fill="#22c55e" fill-opacity="0.31">η</text>
+    <text x="150.2" y="579.5" fill="#22c55e" fill-opacity="0.41">η</text>
+    <text x="150.2" y="610.0" fill="#15803d" fill-opacity="0.38">η</text>
+    <text x="150.2" y="671.0" fill="#15803d" fill-opacity="0.27">θ</text>
+    <text x="150.2" y="701.5" fill="#15803d" fill-opacity="0.25">η</text>
+    <text x="150.2" y="732.0" fill="#15803d" fill-opacity="0.26">η</text>
+    <text x="150.2" y="762.5" fill="#15803d" fill-opacity="0.29">θ</text>
+    <text x="179.3" y="122.0" fill="#22c55e" fill-opacity="0.25">θ</text>
+    <text x="179.3" y="152.5" fill="#16a34a" fill-opacity="0.28">θ</text>
+    <text x="179.3" y="183.0" fill="#22c55e" fill-opacity="0.45">θ</text>
+    <text x="179.3" y="213.5" fill="#16a34a" fill-opacity="0.48">θ</text>
+    <text x="179.3" y="274.5" fill="#16a34a" fill-opacity="0.40">θ</text>
+    <text x="179.3" y="305.0" fill="#22c55e" fill-opacity="0.45">η</text>
+    <text x="179.3" y="335.5" fill="#0f6e32" fill-opacity="0.32">η</text>
+    <text x="179.3" y="366.0" fill="#16a34a" fill-opacity="0.29">θ</text>
+    <text x="179.3" y="396.5" fill="#16a34a" fill-opacity="0.35">θ</text>
+    <text x="179.3" y="427.0" fill="#16a34a" fill-opacity="0.31">θ</text>
+    <text x="179.3" y="457.5" fill="#22c55e" fill-opacity="0.16">θ</text>
+    <text x="179.3" y="488.0" fill="#0f6e32" fill-opacity="0.22">η</text>
+    <text x="179.3" y="518.5" fill="#15803d" fill-opacity="0.23">θ</text>
+    <text x="179.3" y="549.0" fill="#15803d" fill-opacity="0.32">η</text>
+    <text x="179.3" y="579.5" fill="#0f6e32" fill-opacity="0.35">η</text>
+    <text x="179.3" y="610.0" fill="#16a34a" fill-opacity="0.19">η</text>
+    <text x="179.3" y="640.5" fill="#22c55e" fill-opacity="0.19">θ</text>
+    <text x="179.3" y="671.0" fill="#15803d" fill-opacity="0.15">η</text>
+    <text x="179.3" y="701.5" fill="#22c55e" fill-opacity="0.31">η</text>
+    <text x="179.3" y="732.0" fill="#16a34a" fill-opacity="0.25">η</text>
+    <text x="179.3" y="762.5" fill="#0f6e32" fill-opacity="0.27">θ</text>
+    <text x="179.3" y="915.0" fill="#15803d" fill-opacity="0.09">η</text>
+    <text x="179.3" y="1006.5" fill="#0f6e32" fill-opacity="0.06">θ</text>
+    <text x="208.4" y="122.0" fill="#0f6e32" fill-opacity="0.30">θ</text>
+    <text x="208.4" y="152.5" fill="#0f6e32" fill-opacity="0.60">η</text>
+    <text x="208.4" y="183.0" fill="#15803d" fill-opacity="0.37" font-weight="500">η</text>
+    <text x="208.4" y="213.5" fill="#15803d" fill-opacity="0.44" font-weight="500">η</text>
+    <text x="208.4" y="244.0" fill="#22c55e" fill-opacity="0.52" font-weight="500">θ</text>
+    <text x="208.4" y="274.5" fill="#22c55e" fill-opacity="0.59" font-weight="500">θ</text>
+    <text x="208.4" y="305.0" fill="#22c55e" fill-opacity="0.66" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="208.4" y="335.5" fill="#4ade80" fill-opacity="0.73" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="208.4" y="366.0" fill="#4ade80" fill-opacity="0.81" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="208.4" y="396.5" fill="#e8fff0" fill-opacity="0.96" font-weight="600" filter="url(#tipGlow)">η</text>
+    <text x="208.4" y="457.5" fill="#22c55e" fill-opacity="0.29">θ</text>
+    <text x="208.4" y="488.0" fill="#15803d" fill-opacity="0.19">η</text>
+    <text x="208.4" y="549.0" fill="#22c55e" fill-opacity="0.18">θ</text>
+    <text x="208.4" y="579.5" fill="#15803d" fill-opacity="0.23">η</text>
+    <text x="208.4" y="610.0" fill="#22c55e" fill-opacity="0.20">θ</text>
+    <text x="208.4" y="640.5" fill="#16a34a" fill-opacity="0.28">θ</text>
+    <text x="208.4" y="671.0" fill="#22c55e" fill-opacity="0.27">η</text>
+    <text x="208.4" y="701.5" fill="#15803d" fill-opacity="0.28">η</text>
+    <text x="208.4" y="732.0" fill="#15803d" fill-opacity="0.16">θ</text>
+    <text x="208.4" y="762.5" fill="#16a34a" fill-opacity="0.17">η</text>
+    <text x="208.4" y="793.0" fill="#15803d" fill-opacity="0.15">θ</text>
+    <text x="208.4" y="854.0" fill="#0f6e32" fill-opacity="0.12">η</text>
+    <text x="237.5" y="122.0" fill="#22c55e" fill-opacity="0.55">θ</text>
+    <text x="237.5" y="152.5" fill="#0f6e32" fill-opacity="0.27">η</text>
+    <text x="237.5" y="213.5" fill="#0f6e32" fill-opacity="0.29">η</text>
+    <text x="237.5" y="244.0" fill="#0f6e32" fill-opacity="0.52">θ</text>
+    <text x="237.5" y="274.5" fill="#15803d" fill-opacity="0.46">θ</text>
+    <text x="237.5" y="366.0" fill="#0f6e32" fill-opacity="0.36">θ</text>
+    <text x="237.5" y="396.5" fill="#15803d" fill-opacity="0.25">θ</text>
+    <text x="237.5" y="427.0" fill="#22c55e" fill-opacity="0.13">θ</text>
+    <text x="237.5" y="488.0" fill="#15803d" fill-opacity="0.18">θ</text>
+    <text x="237.5" y="518.5" fill="#22c55e" fill-opacity="0.19">θ</text>
+    <text x="237.5" y="549.0" fill="#16a34a" fill-opacity="0.14">θ</text>
+    <text x="237.5" y="579.5" fill="#16a34a" fill-opacity="0.14">θ</text>
+    <text x="237.5" y="610.0" fill="#15803d" fill-opacity="0.20">η</text>
+    <text x="237.5" y="640.5" fill="#0f6e32" fill-opacity="0.09">η</text>
+    <text x="237.5" y="671.0" fill="#22c55e" fill-opacity="0.16">θ</text>
+    <text x="237.5" y="701.5" fill="#0f6e32" fill-opacity="0.18">η</text>
+    <text x="237.5" y="762.5" fill="#16a34a" fill-opacity="0.19">θ</text>
+    <text x="237.5" y="823.5" fill="#22c55e" fill-opacity="0.10">η</text>
+    <text x="266.6" y="152.5" fill="#16a34a" fill-opacity="0.51">η</text>
+    <text x="266.6" y="183.0" fill="#15803d" fill-opacity="0.47">η</text>
+    <text x="266.6" y="213.5" fill="#15803d" fill-opacity="0.35">θ</text>
+    <text x="266.6" y="244.0" fill="#0f6e32" fill-opacity="0.27">η</text>
+    <text x="266.6" y="274.5" fill="#0f6e32" fill-opacity="0.29">θ</text>
+    <text x="266.6" y="305.0" fill="#16a34a" fill-opacity="0.40">η</text>
+    <text x="266.6" y="335.5" fill="#22c55e" fill-opacity="0.28">θ</text>
+    <text x="266.6" y="366.0" fill="#22c55e" fill-opacity="0.17">η</text>
+    <text x="266.6" y="396.5" fill="#16a34a" fill-opacity="0.15">η</text>
+    <text x="266.6" y="427.0" fill="#22c55e" fill-opacity="0.18">η</text>
+    <text x="266.6" y="488.0" fill="#22c55e" fill-opacity="0.17">η</text>
+    <text x="266.6" y="518.5" fill="#16a34a" fill-opacity="0.10">η</text>
+    <text x="266.6" y="579.5" fill="#0f6e32" fill-opacity="0.09">θ</text>
+    <text x="266.6" y="610.0" fill="#16a34a" fill-opacity="0.16">η</text>
+    <text x="266.6" y="640.5" fill="#15803d" fill-opacity="0.12">θ</text>
+    <text x="266.6" y="671.0" fill="#0f6e32" fill-opacity="0.10">η</text>
+    <text x="266.6" y="701.5" fill="#22c55e" fill-opacity="0.17">η</text>
+    <text x="266.6" y="762.5" fill="#15803d" fill-opacity="0.12">η</text>
+    <text x="266.6" y="915.0" fill="#16a34a" fill-opacity="0.08">η</text>
+    <text x="266.6" y="1006.5" fill="#15803d" fill-opacity="0.05">η</text>
+    <text x="295.7" y="122.0" fill="#15803d" fill-opacity="0.31">θ</text>
+    <text x="295.7" y="152.5" fill="#16a34a" fill-opacity="0.55">η</text>
+    <text x="295.7" y="183.0" fill="#15803d" fill-opacity="0.40" font-weight="500">θ</text>
+    <text x="295.7" y="213.5" fill="#15803d" fill-opacity="0.49" font-weight="500">η</text>
+    <text x="295.7" y="244.0" fill="#22c55e" fill-opacity="0.59" font-weight="500">η</text>
+    <text x="295.7" y="274.5" fill="#4ade80" fill-opacity="0.69" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="295.7" y="305.0" fill="#4ade80" fill-opacity="0.78" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="295.7" y="335.5" fill="#e8fff0" fill-opacity="0.96" font-weight="600" filter="url(#tipGlow)">θ</text>
+    <text x="295.7" y="366.0" fill="#16a34a" fill-opacity="0.13">η</text>
+    <text x="295.7" y="396.5" fill="#22c55e" fill-opacity="0.13">θ</text>
+    <text x="295.7" y="427.0" fill="#16a34a" fill-opacity="0.11">θ</text>
+    <text x="295.7" y="457.5" fill="#15803d" fill-opacity="0.12">θ</text>
+    <text x="295.7" y="488.0" fill="#22c55e" fill-opacity="0.08">η</text>
+    <text x="295.7" y="518.5" fill="#0f6e32" fill-opacity="0.07">η</text>
+    <text x="295.7" y="549.0" fill="#22c55e" fill-opacity="0.06">θ</text>
+    <text x="295.7" y="579.5" fill="#0f6e32" fill-opacity="0.11">θ</text>
+    <text x="295.7" y="610.0" fill="#16a34a" fill-opacity="0.10">η</text>
+    <text x="295.7" y="671.0" fill="#16a34a" fill-opacity="0.11">η</text>
+    <text x="295.7" y="701.5" fill="#0f6e32" fill-opacity="0.07">η</text>
+    <text x="295.7" y="732.0" fill="#22c55e" fill-opacity="0.12">η</text>
+    <text x="324.8" y="122.0" fill="#16a34a" fill-opacity="0.51">θ</text>
+    <text x="324.8" y="152.5" fill="#16a34a" fill-opacity="0.24">θ</text>
+    <text x="324.8" y="183.0" fill="#0f6e32" fill-opacity="0.37">η</text>
+    <text x="324.8" y="213.5" fill="#0f6e32" fill-opacity="0.46">η</text>
+    <text x="324.8" y="244.0" fill="#16a34a" fill-opacity="0.26">θ</text>
+    <text x="324.8" y="274.5" fill="#22c55e" fill-opacity="0.29">θ</text>
+    <text x="324.8" y="305.0" fill="#16a34a" fill-opacity="0.36">θ</text>
+    <text x="324.8" y="335.5" fill="#15803d" fill-opacity="0.17">η</text>
+    <text x="324.8" y="366.0" fill="#0f6e32" fill-opacity="0.13">θ</text>
+    <text x="324.8" y="396.5" fill="#22c55e" fill-opacity="0.11">θ</text>
+    <text x="324.8" y="427.0" fill="#0f6e32" fill-opacity="0.09">θ</text>
+    <text x="324.8" y="457.5" fill="#0f6e32" fill-opacity="0.06">θ</text>
+    <text x="324.8" y="488.0" fill="#0f6e32" fill-opacity="0.08">θ</text>
+    <text x="324.8" y="518.5" fill="#22c55e" fill-opacity="0.06">η</text>
+    <text x="324.8" y="610.0" fill="#16a34a" fill-opacity="0.07">η</text>
+    <text x="324.8" y="640.5" fill="#15803d" fill-opacity="0.06">η</text>
+    <text x="324.8" y="671.0" fill="#0f6e32" fill-opacity="0.09">η</text>
+    <text x="324.8" y="701.5" fill="#22c55e" fill-opacity="0.06">θ</text>
+    <text x="324.8" y="732.0" fill="#22c55e" fill-opacity="0.06">θ</text>
+    <text x="324.8" y="762.5" fill="#15803d" fill-opacity="0.08">θ</text>
+    <text x="353.9" y="152.5" fill="#15803d" fill-opacity="0.48">θ</text>
+    <text x="353.9" y="183.0" fill="#16a34a" fill-opacity="0.19">η</text>
+    <text x="353.9" y="213.5" fill="#22c55e" fill-opacity="0.22">θ</text>
+    <text x="353.9" y="244.0" fill="#16a34a" fill-opacity="0.38">θ</text>
+    <text x="353.9" y="305.0" fill="#15803d" fill-opacity="0.24">θ</text>
+    <text x="353.9" y="335.5" fill="#0f6e32" fill-opacity="0.14">θ</text>
+    <text x="353.9" y="366.0" fill="#0f6e32" fill-opacity="0.07">θ</text>
+    <text x="353.9" y="396.5" fill="#15803d" fill-opacity="0.09">θ</text>
+    <text x="353.9" y="427.0" fill="#22c55e" fill-opacity="0.06">η</text>
+    <text x="353.9" y="701.5" fill="#16a34a" fill-opacity="0.07">θ</text>
+    <text x="383.0" y="122.0" fill="#15803d" fill-opacity="0.38" font-weight="500">θ</text>
+    <text x="383.0" y="152.5" fill="#15803d" fill-opacity="0.47" font-weight="500">η</text>
+    <text x="383.0" y="183.0" fill="#22c55e" fill-opacity="0.55" font-weight="500">η</text>
+    <text x="383.0" y="213.5" fill="#22c55e" fill-opacity="0.63" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="383.0" y="244.0" fill="#4ade80" fill-opacity="0.71" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="383.0" y="274.5" fill="#4ade80" fill-opacity="0.80" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="383.0" y="305.0" fill="#e8fff0" fill-opacity="0.96" font-weight="600" filter="url(#tipGlow)">θ</text>
+    <text x="383.0" y="335.5" fill="#15803d" fill-opacity="0.13">θ</text>
+    <text x="383.0" y="366.0" fill="#16a34a" fill-opacity="0.11">η</text>
+    <text x="383.0" y="396.5" fill="#15803d" fill-opacity="0.06">θ</text>
+    <text x="383.0" y="732.0" fill="#0f6e32" fill-opacity="0.05">η</text>
+    <text x="412.1" y="122.0" fill="#0f6e32" fill-opacity="0.45">θ</text>
+    <text x="412.1" y="152.5" fill="#22c55e" fill-opacity="0.36">η</text>
+    <text x="412.1" y="183.0" fill="#22c55e" fill-opacity="0.21">η</text>
+    <text x="412.1" y="213.5" fill="#22c55e" fill-opacity="0.27">η</text>
+    <text x="412.1" y="244.0" fill="#15803d" fill-opacity="0.20">θ</text>
+    <text x="412.1" y="274.5" fill="#22c55e" fill-opacity="0.18">η</text>
+    <text x="412.1" y="305.0" fill="#0f6e32" fill-opacity="0.16">η</text>
+    <text x="412.1" y="335.5" fill="#16a34a" fill-opacity="0.14">η</text>
+    <text x="412.1" y="366.0" fill="#0f6e32" fill-opacity="0.08">θ</text>
+    <text x="412.1" y="732.0" fill="#16a34a" fill-opacity="0.05">θ</text>
+    <text x="441.2" y="122.0" fill="#16a34a" fill-opacity="0.23">η</text>
+    <text x="441.2" y="152.5" fill="#22c55e" fill-opacity="0.35">θ</text>
+    <text x="441.2" y="183.0" fill="#15803d" fill-opacity="0.31">η</text>
+    <text x="441.2" y="213.5" fill="#16a34a" fill-opacity="0.20">η</text>
+    <text x="441.2" y="244.0" fill="#22c55e" fill-opacity="0.17">η</text>
+    <text x="441.2" y="274.5" fill="#0f6e32" fill-opacity="0.17">η</text>
+    <text x="441.2" y="305.0" fill="#0f6e32" fill-opacity="0.09">η</text>
+    <text x="441.2" y="335.5" fill="#15803d" fill-opacity="0.11">η</text>
+    <text x="441.2" y="366.0" fill="#15803d" fill-opacity="0.07">η</text>
+    <text x="441.2" y="396.5" fill="#22c55e" fill-opacity="0.06">η</text>
+    <text x="470.3" y="122.0" fill="#0f6e32" fill-opacity="0.18">θ</text>
+    <text x="470.3" y="152.5" fill="#16a34a" fill-opacity="0.15">η</text>
+    <text x="470.3" y="213.5" fill="#0f6e32" fill-opacity="0.23">η</text>
+    <text x="470.3" y="244.0" fill="#16a34a" fill-opacity="0.22">θ</text>
+    <text x="470.3" y="274.5" fill="#22c55e" fill-opacity="0.13">η</text>
+    <text x="470.3" y="305.0" fill="#16a34a" fill-opacity="0.09">η</text>
+    <text x="470.3" y="335.5" fill="#15803d" fill-opacity="0.09">θ</text>
+    <text x="499.4" y="122.0" fill="#15803d" fill-opacity="0.47" font-weight="500">η</text>
+    <text x="499.4" y="152.5" fill="#22c55e" fill-opacity="0.55" font-weight="500">θ</text>
+    <text x="499.4" y="183.0" fill="#22c55e" fill-opacity="0.63" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="499.4" y="213.5" fill="#4ade80" fill-opacity="0.71" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="499.4" y="244.0" fill="#4ade80" fill-opacity="0.80" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="499.4" y="274.5" fill="#e8fff0" fill-opacity="0.96" font-weight="600" filter="url(#tipGlow)">η</text>
+    <text x="499.4" y="305.0" fill="#22c55e" fill-opacity="0.06">η</text>
+    <text x="499.4" y="396.5" fill="#15803d" fill-opacity="0.05">η</text>
+    <text x="528.5" y="122.0" fill="#0f6e32" fill-opacity="0.16">η</text>
+    <text x="528.5" y="183.0" fill="#22c55e" fill-opacity="0.24">θ</text>
+    <text x="528.5" y="244.0" fill="#22c55e" fill-opacity="0.18">η</text>
+    <text x="528.5" y="274.5" fill="#16a34a" fill-opacity="0.17">η</text>
+    <text x="528.5" y="305.0" fill="#16a34a" fill-opacity="0.06">η</text>
+    <text x="528.5" y="335.5" fill="#16a34a" fill-opacity="0.08">η</text>
+    <text x="528.5" y="366.0" fill="#16a34a" fill-opacity="0.05">η</text>
+    <text x="557.6" y="122.0" fill="#22c55e" fill-opacity="0.19">θ</text>
+    <text x="557.6" y="152.5" fill="#15803d" fill-opacity="0.35">θ</text>
+    <text x="557.6" y="183.0" fill="#15803d" fill-opacity="0.36" font-weight="500">η</text>
+    <text x="557.6" y="213.5" fill="#15803d" fill-opacity="0.43" font-weight="500">η</text>
+    <text x="557.6" y="244.0" fill="#15803d" fill-opacity="0.49" font-weight="500">η</text>
+    <text x="557.6" y="274.5" fill="#22c55e" fill-opacity="0.56" font-weight="500">η</text>
+    <text x="557.6" y="305.0" fill="#22c55e" fill-opacity="0.62" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="557.6" y="335.5" fill="#4ade80" fill-opacity="0.69" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="557.6" y="366.0" fill="#4ade80" fill-opacity="0.75" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="557.6" y="396.5" fill="#4ade80" fill-opacity="0.82" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="557.6" y="427.0" fill="#e8fff0" fill-opacity="0.96" font-weight="600" filter="url(#tipGlow)">θ</text>
+    <text x="586.7" y="183.0" fill="#0f6e32" fill-opacity="0.18">θ</text>
+    <text x="586.7" y="213.5" fill="#16a34a" fill-opacity="0.14">θ</text>
+    <text x="586.7" y="244.0" fill="#22c55e" fill-opacity="0.13">θ</text>
+    <text x="586.7" y="274.5" fill="#22c55e" fill-opacity="0.28">θ</text>
+    <text x="586.7" y="305.0" fill="#16a34a" fill-opacity="0.14">θ</text>
+    <text x="586.7" y="366.0" fill="#15803d" fill-opacity="0.06">θ</text>
+    <text x="615.8" y="122.0" fill="#15803d" fill-opacity="0.49">θ</text>
+    <text x="615.8" y="152.5" fill="#0f6e32" fill-opacity="0.46">θ</text>
+    <text x="615.8" y="183.0" fill="#16a34a" fill-opacity="0.38">θ</text>
+    <text x="615.8" y="305.0" fill="#15803d" fill-opacity="0.24">η</text>
+    <text x="615.8" y="366.0" fill="#22c55e" fill-opacity="0.06">η</text>
+    <text x="615.8" y="427.0" fill="#22c55e" fill-opacity="0.05">η</text>
+    <text x="615.8" y="671.0" fill="#0f6e32" fill-opacity="0.05">η</text>
+    <text x="644.9" y="122.0" fill="#15803d" fill-opacity="0.36" font-weight="500">θ</text>
+    <text x="644.9" y="152.5" fill="#15803d" fill-opacity="0.43" font-weight="500">θ</text>
+    <text x="644.9" y="183.0" fill="#15803d" fill-opacity="0.49" font-weight="500">θ</text>
+    <text x="644.9" y="213.5" fill="#22c55e" fill-opacity="0.56" font-weight="500">η</text>
+    <text x="644.9" y="244.0" fill="#22c55e" fill-opacity="0.62" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="644.9" y="274.5" fill="#4ade80" fill-opacity="0.69" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="644.9" y="305.0" fill="#4ade80" fill-opacity="0.75" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="644.9" y="335.5" fill="#4ade80" fill-opacity="0.82" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="644.9" y="366.0" fill="#e8fff0" fill-opacity="0.96" font-weight="600" filter="url(#tipGlow)">η</text>
+    <text x="644.9" y="427.0" fill="#16a34a" fill-opacity="0.07">θ</text>
+    <text x="644.9" y="457.5" fill="#16a34a" fill-opacity="0.05">η</text>
+    <text x="674.0" y="122.0" fill="#0f6e32" fill-opacity="0.57">η</text>
+    <text x="674.0" y="183.0" fill="#16a34a" fill-opacity="0.44">θ</text>
+    <text x="674.0" y="244.0" fill="#0f6e32" fill-opacity="0.23">θ</text>
+    <text x="674.0" y="274.5" fill="#0f6e32" fill-opacity="0.39">η</text>
+    <text x="674.0" y="305.0" fill="#22c55e" fill-opacity="0.30">θ</text>
+    <text x="674.0" y="335.5" fill="#22c55e" fill-opacity="0.26">θ</text>
+    <text x="674.0" y="366.0" fill="#0f6e32" fill-opacity="0.11">θ</text>
+    <text x="674.0" y="396.5" fill="#15803d" fill-opacity="0.07">η</text>
+    <text x="674.0" y="518.5" fill="#0f6e32" fill-opacity="0.06">θ</text>
+    <text x="674.0" y="549.0" fill="#0f6e32" fill-opacity="0.07">θ</text>
+    <text x="674.0" y="671.0" fill="#16a34a" fill-opacity="0.08">θ</text>
+    <text x="674.0" y="701.5" fill="#15803d" fill-opacity="0.06">θ</text>
+    <text x="674.0" y="732.0" fill="#15803d" fill-opacity="0.11">η</text>
+    <text x="674.0" y="762.5" fill="#16a34a" fill-opacity="0.05">η</text>
+    <text x="703.1" y="122.0" fill="#0f6e32" fill-opacity="0.37">η</text>
+    <text x="703.1" y="183.0" fill="#16a34a" fill-opacity="0.38">θ</text>
+    <text x="703.1" y="213.5" fill="#15803d" fill-opacity="0.38">η</text>
+    <text x="703.1" y="244.0" fill="#15803d" fill-opacity="0.36" font-weight="500">η</text>
+    <text x="703.1" y="274.5" fill="#15803d" fill-opacity="0.42" font-weight="500">θ</text>
+    <text x="703.1" y="305.0" fill="#15803d" fill-opacity="0.47" font-weight="500">η</text>
+    <text x="703.1" y="335.5" fill="#22c55e" fill-opacity="0.53" font-weight="500">η</text>
+    <text x="703.1" y="366.0" fill="#22c55e" fill-opacity="0.59" font-weight="500">θ</text>
+    <text x="703.1" y="396.5" fill="#22c55e" fill-opacity="0.65" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="703.1" y="427.0" fill="#4ade80" fill-opacity="0.71" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="703.1" y="457.5" fill="#4ade80" fill-opacity="0.76" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="703.1" y="488.0" fill="#4ade80" fill-opacity="0.82" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="703.1" y="518.5" fill="#e8fff0" fill-opacity="0.96" font-weight="600" filter="url(#tipGlow)">θ</text>
+    <text x="703.1" y="549.0" fill="#0f6e32" fill-opacity="0.10">θ</text>
+    <text x="703.1" y="579.5" fill="#15803d" fill-opacity="0.06">θ</text>
+    <text x="703.1" y="610.0" fill="#16a34a" fill-opacity="0.08">θ</text>
+    <text x="703.1" y="640.5" fill="#15803d" fill-opacity="0.13">η</text>
+    <text x="703.1" y="701.5" fill="#15803d" fill-opacity="0.15">θ</text>
+    <text x="703.1" y="732.0" fill="#15803d" fill-opacity="0.16">θ</text>
+    <text x="703.1" y="762.5" fill="#0f6e32" fill-opacity="0.05">θ</text>
+    <text x="703.1" y="1006.5" fill="#22c55e" fill-opacity="0.05">η</text>
+    <text x="732.2" y="183.0" fill="#15803d" fill-opacity="0.35">θ</text>
+    <text x="732.2" y="213.5" fill="#15803d" fill-opacity="0.41">η</text>
+    <text x="732.2" y="244.0" fill="#0f6e32" fill-opacity="0.43">θ</text>
+    <text x="732.2" y="274.5" fill="#15803d" fill-opacity="0.23">η</text>
+    <text x="732.2" y="305.0" fill="#16a34a" fill-opacity="0.32">θ</text>
+    <text x="732.2" y="335.5" fill="#0f6e32" fill-opacity="0.35">η</text>
+    <text x="732.2" y="366.0" fill="#15803d" fill-opacity="0.32">η</text>
+    <text x="732.2" y="396.5" fill="#15803d" fill-opacity="0.17">η</text>
+    <text x="732.2" y="427.0" fill="#22c55e" fill-opacity="0.13">θ</text>
+    <text x="732.2" y="457.5" fill="#0f6e32" fill-opacity="0.13">η</text>
+    <text x="732.2" y="488.0" fill="#0f6e32" fill-opacity="0.11">θ</text>
+    <text x="732.2" y="549.0" fill="#22c55e" fill-opacity="0.14">θ</text>
+    <text x="732.2" y="579.5" fill="#22c55e" fill-opacity="0.07">η</text>
+    <text x="732.2" y="610.0" fill="#0f6e32" fill-opacity="0.11">η</text>
+    <text x="732.2" y="701.5" fill="#16a34a" fill-opacity="0.16">θ</text>
+    <text x="732.2" y="732.0" fill="#22c55e" fill-opacity="0.16">η</text>
+    <text x="732.2" y="762.5" fill="#16a34a" fill-opacity="0.08">θ</text>
+    <text x="732.2" y="823.5" fill="#22c55e" fill-opacity="0.05">η</text>
+    <text x="732.2" y="915.0" fill="#0f6e32" fill-opacity="0.07">θ</text>
+    <text x="732.2" y="976.0" fill="#22c55e" fill-opacity="0.07">θ</text>
+    <text x="761.3" y="152.5" fill="#22c55e" fill-opacity="0.28">θ</text>
+    <text x="761.3" y="213.5" fill="#15803d" fill-opacity="0.45">η</text>
+    <text x="761.3" y="244.0" fill="#22c55e" fill-opacity="0.27">θ</text>
+    <text x="761.3" y="274.5" fill="#15803d" fill-opacity="0.47">η</text>
+    <text x="761.3" y="335.5" fill="#16a34a" fill-opacity="0.31">η</text>
+    <text x="761.3" y="366.0" fill="#16a34a" fill-opacity="0.22">η</text>
+    <text x="761.3" y="396.5" fill="#15803d" fill-opacity="0.24">θ</text>
+    <text x="761.3" y="427.0" fill="#0f6e32" fill-opacity="0.21">θ</text>
+    <text x="761.3" y="457.5" fill="#22c55e" fill-opacity="0.12">η</text>
+    <text x="761.3" y="488.0" fill="#22c55e" fill-opacity="0.14">θ</text>
+    <text x="761.3" y="518.5" fill="#22c55e" fill-opacity="0.09">η</text>
+    <text x="761.3" y="579.5" fill="#22c55e" fill-opacity="0.14">η</text>
+    <text x="761.3" y="610.0" fill="#22c55e" fill-opacity="0.20">η</text>
+    <text x="761.3" y="640.5" fill="#0f6e32" fill-opacity="0.23">θ</text>
+    <text x="761.3" y="671.0" fill="#15803d" fill-opacity="0.23">η</text>
+    <text x="761.3" y="701.5" fill="#15803d" fill-opacity="0.15">η</text>
+    <text x="761.3" y="732.0" fill="#22c55e" fill-opacity="0.10">η</text>
+    <text x="761.3" y="762.5" fill="#16a34a" fill-opacity="0.17">η</text>
+    <text x="761.3" y="915.0" fill="#0f6e32" fill-opacity="0.10">θ</text>
+    <text x="790.4" y="122.0" fill="#16a34a" fill-opacity="0.39">η</text>
+    <text x="790.4" y="152.5" fill="#22c55e" fill-opacity="0.54">θ</text>
+    <text x="790.4" y="183.0" fill="#15803d" fill-opacity="0.37" font-weight="500">θ</text>
+    <text x="790.4" y="213.5" fill="#15803d" fill-opacity="0.44" font-weight="500">θ</text>
+    <text x="790.4" y="244.0" fill="#22c55e" fill-opacity="0.52" font-weight="500">θ</text>
+    <text x="790.4" y="274.5" fill="#22c55e" fill-opacity="0.59" font-weight="500">η</text>
+    <text x="790.4" y="305.0" fill="#22c55e" fill-opacity="0.66" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="790.4" y="335.5" fill="#4ade80" fill-opacity="0.73" font-weight="500" filter="url(#softGreenGlow)">η</text>
+    <text x="790.4" y="366.0" fill="#4ade80" fill-opacity="0.81" font-weight="500" filter="url(#softGreenGlow)">θ</text>
+    <text x="790.4" y="396.5" fill="#e8fff0" fill-opacity="0.96" font-weight="600" filter="url(#tipGlow)">η</text>
+    <text x="790.4" y="457.5" fill="#15803d" fill-opacity="0.22">η</text>
+    <text x="790.4" y="488.0" fill="#22c55e" fill-opacity="0.28">θ</text>
+    <text x="790.4" y="549.0" fill="#16a34a" fill-opacity="0.14">η</text>
+    <text x="790.4" y="579.5" fill="#0f6e32" fill-opacity="0.18">η</text>
+    <text x="790.4" y="610.0" fill="#22c55e" fill-opacity="0.14">η</text>
+    <text x="790.4" y="640.5" fill="#15803d" fill-opacity="0.13">θ</text>
+    <text x="790.4" y="732.0" fill="#22c55e" fill-opacity="0.15">η</text>
+    <text x="790.4" y="762.5" fill="#16a34a" fill-opacity="0.22">η</text>
+    <text x="790.4" y="793.0" fill="#0f6e32" fill-opacity="0.14">η</text>
+    <text x="790.4" y="854.0" fill="#0f6e32" fill-opacity="0.10">η</text>
+    <text x="790.4" y="884.5" fill="#22c55e" fill-opacity="0.11">η</text>
+    <text x="790.4" y="1006.5" fill="#15803d" fill-opacity="0.06">η</text>
+    <text x="819.5" y="122.0" fill="#0f6e32" fill-opacity="0.50">η</text>
+    <text x="819.5" y="152.5" fill="#22c55e" fill-opacity="0.51">η</text>
+    <text x="819.5" y="183.0" fill="#22c55e" fill-opacity="0.31">θ</text>
+    <text x="819.5" y="213.5" fill="#22c55e" fill-opacity="0.43">θ</text>
+    <text x="819.5" y="244.0" fill="#22c55e" fill-opacity="0.39">η</text>
+    <text x="819.5" y="274.5" fill="#16a34a" fill-opacity="0.24">θ</text>
+    <text x="819.5" y="305.0" fill="#15803d" fill-opacity="0.43">η</text>
+    <text x="819.5" y="335.5" fill="#16a34a" fill-opacity="0.21">θ</text>
+    <text x="819.5" y="366.0" fill="#22c55e" fill-opacity="0.35">θ</text>
+    <text x="819.5" y="396.5" fill="#16a34a" fill-opacity="0.34">θ</text>
+    <text x="819.5" y="427.0" fill="#15803d" fill-opacity="0.27">η</text>
+    <text x="819.5" y="488.0" fill="#15803d" fill-opacity="0.28">η</text>
+    <text x="819.5" y="518.5" fill="#22c55e" fill-opacity="0.36">η</text>
+    <text x="819.5" y="549.0" fill="#15803d" fill-opacity="0.32">θ</text>
+    <text x="819.5" y="579.5" fill="#15803d" fill-opacity="0.22">θ</text>
+    <text x="819.5" y="610.0" fill="#0f6e32" fill-opacity="0.18">η</text>
+    <text x="819.5" y="640.5" fill="#22c55e" fill-opacity="0.29">η</text>
+    <text x="819.5" y="671.0" fill="#15803d" fill-opacity="0.23">θ</text>
+    <text x="819.5" y="701.5" fill="#22c55e" fill-opacity="0.27">θ</text>
+    <text x="819.5" y="732.0" fill="#0f6e32" fill-opacity="0.25">η</text>
+    <text x="819.5" y="762.5" fill="#22c55e" fill-opacity="0.23">θ</text>
+    <text x="819.5" y="823.5" fill="#0f6e32" fill-opacity="0.09">θ</text>
+    <text x="819.5" y="945.5" fill="#15803d" fill-opacity="0.13">η</text>
+    <text x="848.6" y="122.0" fill="#16a34a" fill-opacity="0.59">η</text>
+    <text x="848.6" y="152.5" fill="#0f6e32" fill-opacity="0.61">η</text>
+    <text x="848.6" y="183.0" fill="#22c55e" fill-opacity="0.35">η</text>
+    <text x="848.6" y="244.0" fill="#16a34a" fill-opacity="0.49">θ</text>
+    <text x="848.6" y="305.0" fill="#22c55e" fill-opacity="0.24">η</text>
+    <text x="848.6" y="335.5" fill="#16a34a" fill-opacity="0.53">θ</text>
+    <text x="848.6" y="366.0" fill="#0f6e32" fill-opacity="0.50">η</text>
+    <text x="848.6" y="396.5" fill="#22c55e" fill-opacity="0.38">η</text>
+    <text x="848.6" y="427.0" fill="#16a34a" fill-opacity="0.45">θ</text>
+    <text x="848.6" y="457.5" fill="#22c55e" fill-opacity="0.19">η</text>
+    <text x="848.6" y="488.0" fill="#22c55e" fill-opacity="0.29">η</text>
+    <text x="848.6" y="518.5" fill="#15803d" fill-opacity="0.21">θ</text>
+    <text x="848.6" y="549.0" fill="#0f6e32" fill-opacity="0.36">η</text>
+    <text x="848.6" y="579.5" fill="#22c55e" fill-opacity="0.26">η</text>
+    <text x="848.6" y="640.5" fill="#22c55e" fill-opacity="0.19">θ</text>
+    <text x="848.6" y="671.0" fill="#15803d" fill-opacity="0.20">η</text>
+    <text x="848.6" y="701.5" fill="#16a34a" fill-opacity="0.19">η</text>
+    <text x="848.6" y="732.0" fill="#22c55e" fill-opacity="0.17">η</text>
+    <text x="848.6" y="762.5" fill="#16a34a" fill-opacity="0.18">η</text>
+    <text x="848.6" y="976.0" fill="#22c55e" fill-opacity="0.10">η</text>
+    <text x="877.7" y="122.0" fill="#22c55e" fill-opacity="0.58">η</text>
+    <text x="877.7" y="244.0" fill="#15803d" fill-opacity="0.47">θ</text>
+    <text x="877.7" y="274.5" fill="#0f6e32" fill-opacity="0.45">η</text>
+    <text x="877.7" y="305.0" fill="#16a34a" fill-opacity="0.51">η</text>
+    <text x="877.7" y="335.5" fill="#16a34a" fill-opacity="0.40">η</text>
+    <text x="877.7" y="366.0" fill="#0f6e32" fill-opacity="0.27">θ</text>
+    <text x="877.7" y="396.5" fill="#0f6e32" fill-opacity="0.38">θ</text>
+    <text x="877.7" y="427.0" fill="#15803d" fill-opacity="0.23">η</text>
+    <text x="877.7" y="518.5" fill="#15803d" fill-opacity="0.30">θ</text>
+    <text x="877.7" y="579.5" fill="#0f6e32" fill-opacity="0.32">η</text>
+    <text x="877.7" y="610.0" fill="#0f6e32" fill-opacity="0.34">η</text>
+    <text x="877.7" y="671.0" fill="#22c55e" fill-opacity="0.26">θ</text>
+    <text x="877.7" y="701.5" fill="#0f6e32" fill-opacity="0.37">θ</text>
+    <text x="877.7" y="732.0" fill="#16a34a" fill-opacity="0.19">η</text>
+    <text x="877.7" y="762.5" fill="#15803d" fill-opacity="0.14">η</text>
+    <text x="877.7" y="915.0" fill="#0f6e32" fill-opacity="0.17">θ</text>
+    <text x="877.7" y="945.5" fill="#22c55e" fill-opacity="0.13">θ</text>
+    <text x="906.8" y="183.0" fill="#15803d" fill-opacity="0.52">η</text>
+    <text x="906.8" y="213.5" fill="#16a34a" fill-opacity="0.46">η</text>
+    <text x="906.8" y="274.5" fill="#16a34a" fill-opacity="0.28">θ</text>
+    <text x="906.8" y="305.0" fill="#0f6e32" fill-opacity="0.60">θ</text>
+    <text x="906.8" y="335.5" fill="#0f6e32" fill-opacity="0.38">θ</text>
+    <text x="906.8" y="396.5" fill="#0f6e32" fill-opacity="0.38">θ</text>
+    <text x="906.8" y="457.5" fill="#16a34a" fill-opacity="0.40">θ</text>
+    <text x="906.8" y="488.0" fill="#16a34a" fill-opacity="0.35">θ</text>
+    <text x="906.8" y="518.5" fill="#0f6e32" fill-opacity="0.25">θ</text>
+    <text x="906.8" y="549.0" fill="#0f6e32" fill-opacity="0.35">η</text>
+    <text x="906.8" y="579.5" fill="#0f6e32" fill-opacity="0.38">θ</text>
+    <text x="906.8" y="610.0" fill="#22c55e" fill-opacity="0.27">η</text>
+    <text x="906.8" y="671.0" fill="#15803d" fill-opacity="0.23">η</text>
+    <text x="906.8" y="701.5" fill="#0f6e32" fill-opacity="0.34">η</text>
+    <text x="906.8" y="762.5" fill="#22c55e" fill-opacity="0.14">η</text>
+    <text x="906.8" y="854.0" fill="#15803d" fill-opacity="0.23">η</text>
+    <text x="906.8" y="945.5" fill="#22c55e" fill-opacity="0.14">θ</text>
+    </g>
+
+    <!-- Subtle dark halos to keep foreground razor sharp -->
+    <rect x="0" y="0" width="1000" height="1156.0" fill="url(#centerHalo)" />
+    <rect x="0" y="0" width="1000" height="1156.0" fill="url(#textHalo)" />
+  </g>
+
+  <!-- 3. Double-Line Glowing Matrix-Green Hex Border -->
+  <g fill="none" stroke-linejoin="miter">
+    <!-- Glow halo pass -->
+    <polygon points="500.00,58.00 950.33,318.00 950.33,838.00 500.00,1098.00 49.67,838.00 49.67,318.00" stroke="#00e64d" stroke-width="10" opacity="0.65" filter="url(#borderGlow)" />
+    <polygon points="500.00,88.00 924.35,333.00 924.35,823.00 500.00,1068.00 75.65,823.00 75.65,333.00" stroke="#00e64d" stroke-width="8" opacity="0.65" filter="url(#borderGlow)" />
+    <!-- Crisp bright phosphor strokes -->
+    <polygon points="500.00,58.00 950.33,318.00 950.33,838.00 500.00,1098.00 49.67,838.00 49.67,318.00" stroke="#22f564" stroke-width="7.5" />
+    <polygon points="500.00,58.00 950.33,318.00 950.33,838.00 500.00,1098.00 49.67,838.00 49.67,318.00" stroke="#a7ffbf" stroke-width="2.0" opacity="0.85" />
+    <polygon points="500.00,88.00 924.35,333.00 924.35,823.00 500.00,1068.00 75.65,823.00 75.65,333.00" stroke="#22f564" stroke-width="6.5" />
+    <polygon points="500.00,88.00 924.35,333.00 924.35,823.00 500.00,1068.00 75.65,823.00 75.65,333.00" stroke="#a7ffbf" stroke-width="1.8" opacity="0.80" />
+  </g>
+
+  <!-- 4. Crisp 90-Degree L-Shaped Cartesian Axes (Zero Overshoot) -->
+  <polyline points="230.0,350.0 230.0,720.0 770.0,720.0"
+            fill="none" stroke="#22c55e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="miter"
+            opacity="0.90" filter="url(#softGreenGlow)" />
+  <polyline points="230.0,350.0 230.0,720.0 770.0,720.0"
+            fill="none" stroke="#86efac" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="miter"
+            opacity="0.75" />
+
+  <!-- 5. Luminous Single 2-Compartment Oral PK Concentration-Time Curve -->
+  <path d="M 235.00 716.00 L 237.38 681.59 L 239.77 649.83 L 242.15 620.56 L 244.53 593.60 L 246.92 568.82 L 249.30 546.07 L 251.68 525.21 L 254.07 506.13 L 256.45 488.70 L 258.84 472.83 L 261.22 458.39 L 263.60 445.31 L 265.99 433.49 L 268.37 422.84 L 270.75 413.28 L 273.14 404.74 L 275.52 397.15 L 277.90 390.45 L 280.29 384.57 L 282.67 379.46 L 285.05 375.05 L 287.44 371.31 L 289.82 368.18 L 292.21 365.62 L 294.59 363.59 L 296.97 362.05 L 299.36 360.96 L 301.74 360.29 L 304.12 360.00 L 306.51 360.07 L 308.89 360.47 L 311.27 361.17 L 313.66 362.15 L 316.04 363.39 L 318.42 364.85 L 320.81 366.54 L 323.19 368.42 L 325.58 370.47 L 327.96 372.69 L 330.34 375.06 L 332.73 377.55 L 335.11 380.17 L 337.49 382.89 L 339.88 385.71 L 342.26 388.62 L 344.64 391.60 L 347.03 394.65 L 349.41 397.75 L 351.79 400.91 L 354.18 404.10 L 356.56 407.34 L 358.95 410.60 L 361.33 413.88 L 363.71 417.19 L 366.10 420.50 L 368.48 423.83 L 370.86 427.15 L 373.25 430.48 L 375.63 433.81 L 378.01 437.13 L 380.40 440.43 L 382.78 443.73 L 385.16 447.01 L 387.55 450.27 L 389.93 453.52 L 392.32 456.74 L 394.70 459.94 L 397.08 463.11 L 399.47 466.26 L 401.85 469.38 L 404.23 472.47 L 406.62 475.53 L 409.00 478.56 L 411.38 481.55 L 413.77 484.52 L 416.15 487.45 L 418.53 490.35 L 420.92 493.22 L 423.30 496.05 L 425.68 498.85 L 428.07 501.61 L 430.45 504.34 L 432.84 507.03 L 435.22 509.69 L 437.60 512.32 L 439.99 514.90 L 442.37 517.46 L 444.75 519.98 L 447.14 522.46 L 449.52 524.91 L 451.90 527.33 L 454.29 529.71 L 456.67 532.06 L 459.05 534.37 L 461.44 536.66 L 463.82 538.90 L 466.21 541.12 L 468.59 543.31 L 470.97 545.46 L 473.36 547.58 L 475.74 549.67 L 478.12 551.73 L 480.51 553.76 L 482.89 555.76 L 485.27 557.73 L 487.66 559.67 L 490.04 561.58 L 492.42 563.46 L 494.81 565.32 L 497.19 567.14 L 499.58 568.94 L 501.96 570.72 L 504.34 572.47 L 506.73 574.19 L 509.11 575.88 L 511.49 577.55 L 513.88 579.20 L 516.26 580.82 L 518.64 582.42 L 521.03 583.99 L 523.41 585.54 L 525.79 587.07 L 528.18 588.57 L 530.56 590.06 L 532.95 591.52 L 535.33 592.96 L 537.71 594.38 L 540.10 595.78 L 542.48 597.15 L 544.86 598.51 L 547.25 599.85 L 549.63 601.17 L 552.01 602.47 L 554.40 603.75 L 556.78 605.01 L 559.16 606.26 L 561.55 607.48 L 563.93 608.69 L 566.32 609.89 L 568.70 611.06 L 571.08 612.22 L 573.47 613.36 L 575.85 614.49 L 578.23 615.60 L 580.62 616.70 L 583.00 617.78 L 585.38 618.84 L 587.77 619.89 L 590.15 620.93 L 592.53 621.95 L 594.92 622.96 L 597.30 623.95 L 599.68 624.93 L 602.07 625.90 L 604.45 626.86 L 606.84 627.80 L 609.22 628.73 L 611.60 629.65 L 613.99 630.55 L 616.37 631.44 L 618.75 632.32 L 621.14 633.19 L 623.52 634.05 L 625.90 634.90 L 628.29 635.74 L 630.67 636.56 L 633.05 637.38 L 635.44 638.18 L 637.82 638.97 L 640.21 639.76 L 642.59 640.53 L 644.97 641.30 L 647.36 642.05 L 649.74 642.80 L 652.12 643.53 L 654.51 644.26 L 656.89 644.98 L 659.27 645.69 L 661.66 646.39 L 664.04 647.08 L 666.42 647.76 L 668.81 648.44 L 671.19 649.10 L 673.58 649.76 L 675.96 650.41 L 678.34 651.05 L 680.73 651.69 L 683.11 652.32 L 685.49 652.94 L 687.88 653.55 L 690.26 654.16 L 692.64 654.75 L 695.03 655.35 L 697.41 655.93 L 699.79 656.51 L 702.18 657.08 L 704.56 657.64 L 706.95 658.20 L 709.33 658.75 L 711.71 659.30 L 714.10 659.84 L 716.48 660.37 L 718.86 660.90 L 721.25 661.42 L 723.63 661.93 L 726.01 662.44 L 728.40 662.95 L 730.78 663.45 L 733.16 663.94 L 735.55 664.43 L 737.93 664.91 L 740.32 665.38 L 742.70 665.86 L 745.08 666.32 L 747.47 666.78 L 749.85 667.24 L 752.23 667.69 L 754.62 668.14 L 757.00 668.58" fill="none" stroke="#00ff41" stroke-width="18" stroke-linecap="round"
+        opacity="0.45" filter="url(#curveBloom)" />
+  <path d="M 235.00 716.00 L 237.38 681.59 L 239.77 649.83 L 242.15 620.56 L 244.53 593.60 L 246.92 568.82 L 249.30 546.07 L 251.68 525.21 L 254.07 506.13 L 256.45 488.70 L 258.84 472.83 L 261.22 458.39 L 263.60 445.31 L 265.99 433.49 L 268.37 422.84 L 270.75 413.28 L 273.14 404.74 L 275.52 397.15 L 277.90 390.45 L 280.29 384.57 L 282.67 379.46 L 285.05 375.05 L 287.44 371.31 L 289.82 368.18 L 292.21 365.62 L 294.59 363.59 L 296.97 362.05 L 299.36 360.96 L 301.74 360.29 L 304.12 360.00 L 306.51 360.07 L 308.89 360.47 L 311.27 361.17 L 313.66 362.15 L 316.04 363.39 L 318.42 364.85 L 320.81 366.54 L 323.19 368.42 L 325.58 370.47 L 327.96 372.69 L 330.34 375.06 L 332.73 377.55 L 335.11 380.17 L 337.49 382.89 L 339.88 385.71 L 342.26 388.62 L 344.64 391.60 L 347.03 394.65 L 349.41 397.75 L 351.79 400.91 L 354.18 404.10 L 356.56 407.34 L 358.95 410.60 L 361.33 413.88 L 363.71 417.19 L 366.10 420.50 L 368.48 423.83 L 370.86 427.15 L 373.25 430.48 L 375.63 433.81 L 378.01 437.13 L 380.40 440.43 L 382.78 443.73 L 385.16 447.01 L 387.55 450.27 L 389.93 453.52 L 392.32 456.74 L 394.70 459.94 L 397.08 463.11 L 399.47 466.26 L 401.85 469.38 L 404.23 472.47 L 406.62 475.53 L 409.00 478.56 L 411.38 481.55 L 413.77 484.52 L 416.15 487.45 L 418.53 490.35 L 420.92 493.22 L 423.30 496.05 L 425.68 498.85 L 428.07 501.61 L 430.45 504.34 L 432.84 507.03 L 435.22 509.69 L 437.60 512.32 L 439.99 514.90 L 442.37 517.46 L 444.75 519.98 L 447.14 522.46 L 449.52 524.91 L 451.90 527.33 L 454.29 529.71 L 456.67 532.06 L 459.05 534.37 L 461.44 536.66 L 463.82 538.90 L 466.21 541.12 L 468.59 543.31 L 470.97 545.46 L 473.36 547.58 L 475.74 549.67 L 478.12 551.73 L 480.51 553.76 L 482.89 555.76 L 485.27 557.73 L 487.66 559.67 L 490.04 561.58 L 492.42 563.46 L 494.81 565.32 L 497.19 567.14 L 499.58 568.94 L 501.96 570.72 L 504.34 572.47 L 506.73 574.19 L 509.11 575.88 L 511.49 577.55 L 513.88 579.20 L 516.26 580.82 L 518.64 582.42 L 521.03 583.99 L 523.41 585.54 L 525.79 587.07 L 528.18 588.57 L 530.56 590.06 L 532.95 591.52 L 535.33 592.96 L 537.71 594.38 L 540.10 595.78 L 542.48 597.15 L 544.86 598.51 L 547.25 599.85 L 549.63 601.17 L 552.01 602.47 L 554.40 603.75 L 556.78 605.01 L 559.16 606.26 L 561.55 607.48 L 563.93 608.69 L 566.32 609.89 L 568.70 611.06 L 571.08 612.22 L 573.47 613.36 L 575.85 614.49 L 578.23 615.60 L 580.62 616.70 L 583.00 617.78 L 585.38 618.84 L 587.77 619.89 L 590.15 620.93 L 592.53 621.95 L 594.92 622.96 L 597.30 623.95 L 599.68 624.93 L 602.07 625.90 L 604.45 626.86 L 606.84 627.80 L 609.22 628.73 L 611.60 629.65 L 613.99 630.55 L 616.37 631.44 L 618.75 632.32 L 621.14 633.19 L 623.52 634.05 L 625.90 634.90 L 628.29 635.74 L 630.67 636.56 L 633.05 637.38 L 635.44 638.18 L 637.82 638.97 L 640.21 639.76 L 642.59 640.53 L 644.97 641.30 L 647.36 642.05 L 649.74 642.80 L 652.12 643.53 L 654.51 644.26 L 656.89 644.98 L 659.27 645.69 L 661.66 646.39 L 664.04 647.08 L 666.42 647.76 L 668.81 648.44 L 671.19 649.10 L 673.58 649.76 L 675.96 650.41 L 678.34 651.05 L 680.73 651.69 L 683.11 652.32 L 685.49 652.94 L 687.88 653.55 L 690.26 654.16 L 692.64 654.75 L 695.03 655.35 L 697.41 655.93 L 699.79 656.51 L 702.18 657.08 L 704.56 657.64 L 706.95 658.20 L 709.33 658.75 L 711.71 659.30 L 714.10 659.84 L 716.48 660.37 L 718.86 660.90 L 721.25 661.42 L 723.63 661.93 L 726.01 662.44 L 728.40 662.95 L 730.78 663.45 L 733.16 663.94 L 735.55 664.43 L 737.93 664.91 L 740.32 665.38 L 742.70 665.86 L 745.08 666.32 L 747.47 666.78 L 749.85 667.24 L 752.23 667.69 L 754.62 668.14 L 757.00 668.58" fill="none" stroke="#4ade80" stroke-width="12" stroke-linecap="round"
+        opacity="0.85" filter="url(#softGreenGlow)" />
+  <path d="M 235.00 716.00 L 237.38 681.59 L 239.77 649.83 L 242.15 620.56 L 244.53 593.60 L 246.92 568.82 L 249.30 546.07 L 251.68 525.21 L 254.07 506.13 L 256.45 488.70 L 258.84 472.83 L 261.22 458.39 L 263.60 445.31 L 265.99 433.49 L 268.37 422.84 L 270.75 413.28 L 273.14 404.74 L 275.52 397.15 L 277.90 390.45 L 280.29 384.57 L 282.67 379.46 L 285.05 375.05 L 287.44 371.31 L 289.82 368.18 L 292.21 365.62 L 294.59 363.59 L 296.97 362.05 L 299.36 360.96 L 301.74 360.29 L 304.12 360.00 L 306.51 360.07 L 308.89 360.47 L 311.27 361.17 L 313.66 362.15 L 316.04 363.39 L 318.42 364.85 L 320.81 366.54 L 323.19 368.42 L 325.58 370.47 L 327.96 372.69 L 330.34 375.06 L 332.73 377.55 L 335.11 380.17 L 337.49 382.89 L 339.88 385.71 L 342.26 388.62 L 344.64 391.60 L 347.03 394.65 L 349.41 397.75 L 351.79 400.91 L 354.18 404.10 L 356.56 407.34 L 358.95 410.60 L 361.33 413.88 L 363.71 417.19 L 366.10 420.50 L 368.48 423.83 L 370.86 427.15 L 373.25 430.48 L 375.63 433.81 L 378.01 437.13 L 380.40 440.43 L 382.78 443.73 L 385.16 447.01 L 387.55 450.27 L 389.93 453.52 L 392.32 456.74 L 394.70 459.94 L 397.08 463.11 L 399.47 466.26 L 401.85 469.38 L 404.23 472.47 L 406.62 475.53 L 409.00 478.56 L 411.38 481.55 L 413.77 484.52 L 416.15 487.45 L 418.53 490.35 L 420.92 493.22 L 423.30 496.05 L 425.68 498.85 L 428.07 501.61 L 430.45 504.34 L 432.84 507.03 L 435.22 509.69 L 437.60 512.32 L 439.99 514.90 L 442.37 517.46 L 444.75 519.98 L 447.14 522.46 L 449.52 524.91 L 451.90 527.33 L 454.29 529.71 L 456.67 532.06 L 459.05 534.37 L 461.44 536.66 L 463.82 538.90 L 466.21 541.12 L 468.59 543.31 L 470.97 545.46 L 473.36 547.58 L 475.74 549.67 L 478.12 551.73 L 480.51 553.76 L 482.89 555.76 L 485.27 557.73 L 487.66 559.67 L 490.04 561.58 L 492.42 563.46 L 494.81 565.32 L 497.19 567.14 L 499.58 568.94 L 501.96 570.72 L 504.34 572.47 L 506.73 574.19 L 509.11 575.88 L 511.49 577.55 L 513.88 579.20 L 516.26 580.82 L 518.64 582.42 L 521.03 583.99 L 523.41 585.54 L 525.79 587.07 L 528.18 588.57 L 530.56 590.06 L 532.95 591.52 L 535.33 592.96 L 537.71 594.38 L 540.10 595.78 L 542.48 597.15 L 544.86 598.51 L 547.25 599.85 L 549.63 601.17 L 552.01 602.47 L 554.40 603.75 L 556.78 605.01 L 559.16 606.26 L 561.55 607.48 L 563.93 608.69 L 566.32 609.89 L 568.70 611.06 L 571.08 612.22 L 573.47 613.36 L 575.85 614.49 L 578.23 615.60 L 580.62 616.70 L 583.00 617.78 L 585.38 618.84 L 587.77 619.89 L 590.15 620.93 L 592.53 621.95 L 594.92 622.96 L 597.30 623.95 L 599.68 624.93 L 602.07 625.90 L 604.45 626.86 L 606.84 627.80 L 609.22 628.73 L 611.60 629.65 L 613.99 630.55 L 616.37 631.44 L 618.75 632.32 L 621.14 633.19 L 623.52 634.05 L 625.90 634.90 L 628.29 635.74 L 630.67 636.56 L 633.05 637.38 L 635.44 638.18 L 637.82 638.97 L 640.21 639.76 L 642.59 640.53 L 644.97 641.30 L 647.36 642.05 L 649.74 642.80 L 652.12 643.53 L 654.51 644.26 L 656.89 644.98 L 659.27 645.69 L 661.66 646.39 L 664.04 647.08 L 666.42 647.76 L 668.81 648.44 L 671.19 649.10 L 673.58 649.76 L 675.96 650.41 L 678.34 651.05 L 680.73 651.69 L 683.11 652.32 L 685.49 652.94 L 687.88 653.55 L 690.26 654.16 L 692.64 654.75 L 695.03 655.35 L 697.41 655.93 L 699.79 656.51 L 702.18 657.08 L 704.56 657.64 L 706.95 658.20 L 709.33 658.75 L 711.71 659.30 L 714.10 659.84 L 716.48 660.37 L 718.86 660.90 L 721.25 661.42 L 723.63 661.93 L 726.01 662.44 L 728.40 662.95 L 730.78 663.45 L 733.16 663.94 L 735.55 664.43 L 737.93 664.91 L 740.32 665.38 L 742.70 665.86 L 745.08 666.32 L 747.47 666.78 L 749.85 667.24 L 752.23 667.69 L 754.62 668.14 L 757.00 668.58" fill="none" stroke="#f0fff4" stroke-width="7.5" stroke-linecap="round" />
+
+  <!-- 6. NeoPMx Wordmark -->
+  <text x="500.0" y="858" text-anchor="middle"
+        font-family="'SF Pro Display', 'Avenir Next', 'Helvetica Neue', 'Inter', sans-serif"
+        font-size="120" font-weight="600" letter-spacing="1.5"
+        fill="#ecfff2" filter="url(#textGlow)">NeoPMx</text>
+</svg>
