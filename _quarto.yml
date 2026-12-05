@@ -14,7 +14,7 @@ execute:
 
 website:
   title: "NeoPMx"
-  description: "Interactive presentations and workflows for agentic pharmacometrics"
+  description: "Automate the Code. Free Your Mind. Interactive presentations and workflows for agentic pharmacometrics."
   favicon: assets/logo.png
   navbar:
     logo: assets/logo.png
@@ -22,14 +22,20 @@ website:
     background: "#0f172a"
     foreground: "#f8fafc"
     left:
-      - text: "Talks"
+      - text: "Home"
         href: index.qmd
     right:
       - icon: github
         href: https://github.com/ryancrass/neopmx
         aria-label: GitHub
+  page-footer:
+    background: "#f1f5f9"
+    foreground: "#475569"
+    left: "NeoPMx — Automate the Code. Free Your Mind."
+    right: "Created by Ryan L. Crass · Built with Quarto"
 
 format:
   html:
     theme: cosmo
+    css: assets/site.css
     toc: false

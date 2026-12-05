@@ -1,7 +1,9 @@
 ---
 title: "NeoPMx"
 subtitle: "Automate the Code. Free Your Mind."
+body-classes: neopmx-home
 listing:
+  id: talks-listing
   contents: talks/*/*.qmd
   sort: "date desc"
   type: grid
@@ -10,10 +12,63 @@ listing:
 page-layout: full
 ---
 
-![](assets/logo.png){fig-alt="NeoPMx hex sticker logo" style="float: right; width: 152px; margin: -92px 0 16px 28px; filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.2));"}
+```{=html}
+<div class="neopmx-hero">
+  <div class="neopmx-hero-text">
+    <span class="neopmx-hero-eyebrow">Pharmacometrics + Agentic AI</span>
+    <h1>NeoPMx</h1>
+    <p class="neopmx-hero-tagline">Automate the Code. Free Your Mind.</p>
+    <p class="neopmx-hero-desc">
+      Open-source interactive slide decks, system architectures, and worked examples showing how
+      agentic AI transforms pharmacometrics — shifting effort from routine syntax and boilerplate
+      toward study design, modeling strategy, quantitative judgment, and scientific communication.
+    </p>
+    <div class="neopmx-hero-actions">
+      <a class="neopmx-btn-primary" href="talks/01-agentic-pmx/01-agentic-pmx.html">Launch Latest Talk &rarr;</a>
+      <a class="neopmx-btn-secondary" href="https://github.com/ryancrass/neopmx" target="_blank" rel="noopener">View Source on GitHub</a>
+    </div>
+  </div>
+  <img class="neopmx-hero-logo" src="assets/logo.png" alt="NeoPMx hex sticker logo" />
+</div>
 
-Welcome to **NeoPMx** — a collection of interactive Quarto slide decks, workflow diagrams, and worked examples exploring AI-assisted, scientist-in-the-loop pharmacometrics.
-
-<div style="clear: both;"></div>
+<div class="neopmx-pillars">
+  <div class="neopmx-pillar">
+    <h3 class="neopmx-pillar-title">Scientist-in-the-Loop Workflows</h3>
+    <p>
+      Treat AI agents as high-functioning interns operating inside governed environments — using
+      versioned <code>SKILL.md</code> standards, hooks, and permissions while scientists own objectives,
+      assumptions, and scientific interpretation.
+    </p>
+  </div>
+  <div class="neopmx-pillar p-blue">
+    <h3 class="neopmx-pillar-title">Deterministic &amp; Regulated Systems</h3>
+    <p>
+      Separate probabilistic code generation from deterministic execution: private VPC LLMs generate
+      transparent R and NONMEM scripts executed on validated engines for traceable, QC-ready outputs
+      aligned with FDA AI Guidance, ICH M15, and ALCOA+.
+    </p>
+  </div>
+  <div class="neopmx-pillar p-indigo">
+    <h3 class="neopmx-pillar-title">Open-Source PMx Toolchain</h3>
+    <p>
+      End-to-end worked examples spanning data assembly, EDA, population PK development, VPC evaluation,
+      and covariate forest simulations powered by <code>pmxhelpr</code>, <code>hyperion</code>,
+      <code>mrgsolve</code>, <code>yspec</code>, <code>pointblank</code>, and <code>rv</code>.
+    </p>
+  </div>
+</div>
+```
 
 ## Presentations
+
+::: {#talks-listing}
+:::
+
+```{=html}
+<div class="neopmx-about">
+  <strong>About NeoPMx:</strong> Created and maintained by <strong>Ryan L. Crass</strong>.
+  All presentations are authored in <a href="https://quarto.org/" target="_blank" rel="noopener">Quarto Reveal.js</a>
+  with reproducible R scripts and open source code hosted on
+  <a href="https://github.com/ryancrass/neopmx" target="_blank" rel="noopener">GitHub</a>.
+</div>
+```

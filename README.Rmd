@@ -1,5 +1,5 @@
 ---
-output: 
+output:
   github_document:
 ---
 
@@ -12,55 +12,23 @@ knitr::opts_chunk$set(
 )
 ```
 
-# NeoPMx
+# NeoPMx <a href="https://ryancrass.github.io/neopmx/"><img src="assets/logo.png" align="right" height="138" alt="NeoPMx hex sticker" /></a>
 
-Interactive Quarto Reveal.js presentations, workflow diagrams, and
-worked examples for pharmacometrics + AI.
+**Automate the Code. Free Your Mind.**
 
-## Quick Start
-
-### 1. Sync R packages with `rv`
-
-```bash
-rv sync
-```
-
-### 2. Preview or render slides
-
-If `quarto` is not already on your `PATH`, you can use RStudio's bundled 
-Quarto binary:
-
-```bash
-export PATH="/Applications/RStudio.app/Contents/Resources/app/quarto/bin:$PATH"
-```
-
-Preview locally:
-
-```bash
-quarto preview
-```
-
-Render the full site:
-
-```bash
-quarto render
-```
-
-### 3. Add a new presentation
-
-1. Copy `talks/01-agentic-pmx/` to `talks/NN-your-topic/` and rename the `.qmd` 
-file to match (e.g., `02-your-topic.qmd`).
-2. Update the YAML frontmatter (`title`, `subtitle`, `date`, `categories`) and 
-slides.
-3. `index.qmd` at the repo root automatically picks up the new deck.
-
-### 4. Publishing to GitHub Pages
-
-The site is automatically rendered and deployed to GitHub Pages via GitHub 
-Actions (`.github/workflows/publish.yml`) on every push to `main`.
+**NeoPMx** is an open-source collection of interactive Quarto Reveal.js presentations, architecture diagrams, and worked examples exploring **pharmacometrics + agentic AI**.
 
 - **Live site:** <https://ryancrass.github.io/neopmx/>
 
-New R packages added to the `rproject.toml` used during rendering are also added
-to the `Install R dependencies` step in `.github/workflows/publish.yml`.
+## Why NeoPMx?
+
+Agentic AI is an inflection point in pharmacometrics. Technical coding ability has historically been the bottleneck to entry — and the career-defining skill — in the field. As AI agents automate routine technical 
+aspects of modeling and simulation, scientist impact shifts toward analysis planning, modeling strategy, scientific judgment, and communication.
+
+## Presentations
+
+| Deck | Subtitle | Category | Links |
+| :--- | :--- | :--- | :--- |
+| **01 · Pharmacometrics + AI** | *Scientists thrive while technicians struggle to survive.* | Agentic Workflows | [Slides](https://ryancrass.github.io/neopmx/talks/01-agentic-pmx/01-agentic-pmx.html) · [Source](talks/01-agentic-pmx/01-agentic-pmx.qmd) |
+
 

@@ -2,7 +2,7 @@
 title: "Pharmacometrics + AI"
 subtitle: "Scientists thrive while technicians struggle to survive."
 author: "Ryan L. Crass"
-categories: [Agentic Workflows, R, PK/PD]
+categories: [Agentic Workflows]
 format:
   revealjs:
     theme: [default, ../../assets/custom.scss]

@@ -1,0 +1,8 @@
+format:
+  revealjs:
+    include-after-body:
+      - text: |
+          <a class="neopmx-home-link" href="../../index.html" title="Back to NeoPMx Home" aria-label="Back to NeoPMx Home">
+            <img src="../../assets/logo.png" alt="" class="neopmx-home-hex" />
+            <span>Home</span>
+          </a>
