@@ -17,7 +17,8 @@ body {
   display: none;
 }
 
-.neopmx-home #quarto-content.page-columns main.column-page-left {
+.neopmx-home #quarto-content.page-columns main#quarto-document-content {
+  display: block;
   grid-column: page-start / page-end;
 }
 

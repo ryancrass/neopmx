@@ -239,7 +239,7 @@ page-layout: full
 :::
 
 ```{=html}
-<aside id="neopmx-categories-slot" class="neopmx-cat-sidebar" aria-label="Presentation categories"></aside>
+<div id="neopmx-categories-slot" class="neopmx-cat-sidebar" role="complementary" aria-label="Presentation categories"></div>
 ```
 ::::
 
