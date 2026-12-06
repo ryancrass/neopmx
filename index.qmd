@@ -15,13 +15,21 @@ page-layout: full
 ```{=html}
 <div class="neopmx-hero">
   <div class="neopmx-hero-text">
-    <span class="neopmx-hero-eyebrow">Pharmacometrics + Agentic AI</span>
+    <span class="neopmx-hero-eyebrow">Pharmacometrics + AI</span>
     <h1>NeoPMx</h1>
     <p class="neopmx-hero-tagline">Automate the Code. Free Your Mind.</p>
     <p class="neopmx-hero-desc">
-      Open-source interactive slide decks, system architectures, and worked examples showing how
-      agentic AI transforms pharmacometrics — shifting effort from routine syntax and boilerplate
-      toward study design, modeling strategy, quantitative judgment, and scientific communication.
+      Open-source seminars on the science of pharmacometrics in the era of highly capable
+      large-language models (LLMs). These seminars cover shifting organizational expectations,
+      scientist mindsets, and system architectures, and include worked examples demonstrating key
+      concepts to evaluate at each stage of an AI-assisted modeling and simulation analysis. AI is
+      in some ways simply the next computational tool in the pharmacometrician's toolkit, yet in
+      other ways it has the potential to transform the field.
+    </p>
+    <p class="neopmx-hero-desc">
+      The success of pharmacometrics 2.0 relies on focusing human effort on scientific thinking and
+      communication while delegating coding, formatting/templating, and preliminary review work to
+      AI.
     </p>
     <div class="neopmx-hero-actions">
       <a class="neopmx-btn-primary" href="talks/01-agentic-pmx/01-agentic-pmx.html">Launch Latest Talk &rarr;</a>
@@ -31,30 +39,195 @@ page-layout: full
   <img class="neopmx-hero-logo" src="assets/logo.png" alt="NeoPMx hex sticker logo" />
 </div>
 
-<div class="neopmx-pillars">
-  <div class="neopmx-pillar">
-    <h3 class="neopmx-pillar-title">Scientist-in-the-Loop Workflows</h3>
-    <p>
-      Treat AI agents as high-functioning interns operating inside governed environments — using
-      versioned <code>SKILL.md</code> standards, hooks, and permissions while scientists own objectives,
-      assumptions, and scientific interpretation.
-    </p>
+<div class="ai-tl-wrap">
+  <!-- Non-Linear Progression Curve + "We Are Here" Pin -->
+  <div class="ai-tl-stage">
+    <div class="ai-tl-here">
+      <div class="ai-tl-here-pill">
+        <span>We Are Here</span>
+        <span class="ai-tl-here-sub">Agentic Frontier · Not Yet AGI</span>
+      </div>
+      <div class="ai-tl-here-stem"></div>
+    </div>
+
+    <div class="ai-tl-track-wrap">
+      <svg class="ai-tl-track-svg" viewBox="0 0 1160 62" aria-hidden="true">
+        <defs>
+          <linearGradient id="aiPastGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="65%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#0d9488"/>
+          </linearGradient>
+          <linearGradient id="aiFanGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22"/>
+            <stop offset="65%" stop-color="#6366f1" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02"/>
+          </linearGradient>
+          <linearGradient id="aiFutureLine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0d9488"/>
+            <stop offset="35%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#475569" stop-opacity="0.45"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Branching Uncertainty Cone beyond "We Are Here" -->
+        <path d="M565,34 C650,24 790,9 1125,2 L1125,46 C840,42 660,39 565,34 Z" fill="url(#aiFanGrad)"/>
+        <path d="M565,34 C650,24 790,9 1125,2" fill="none" stroke="#818cf8" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.55"/>
+        <path d="M565,34 C660,39 840,42 1125,46" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.55"/>
+
+        <!-- Solid Non-Linear Progression up to "We Are Here" -->
+        <path d="M145,54 C260,52 355,46 435,41 C485,38 525,36 565,34" fill="none" stroke="url(#aiPastGrad)" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Dashed Accelerating Future Curve (AGI -> ASI) -->
+        <path d="M565,34 C625,31 670,27 725,23 C835,16 930,11 1015,8 C1055,6.5 1090,5.5 1125,5" fill="none" stroke="url(#aiFutureLine)" stroke-width="3.4" stroke-dasharray="7 5" stroke-linecap="round"/>
+
+        <!-- Scale Break (//) Signaling Non-Uniform / Unknown Horizon -->
+        <rect x="625" y="19" width="18" height="20" fill="#f8fafc" rx="3"/>
+        <line x1="628" y1="36" x2="635" y2="21" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="635" y1="36" x2="642" y2="21" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/>
+
+        <!-- Stage Nodes aligned with 4 Cards -->
+        <circle cx="145" cy="54" r="7.5" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+        <circle cx="435" cy="41" r="11" fill="rgba(2,132,199,0.16)"/>
+        <circle cx="435" cy="41" r="7.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5"/>
+
+        <!-- "We Are Here" Beacon -->
+        <circle cx="565" cy="34" r="14" fill="rgba(13,148,136,0.22)"/>
+        <circle cx="565" cy="34" r="8.5" fill="#0d9488" stroke="#ffffff" stroke-width="3"/>
+
+        <!-- Theoretical Future Nodes -->
+        <circle cx="725" cy="23" r="8" fill="#fafafe" stroke="#6366f1" stroke-width="2.6" stroke-dasharray="3.5 2.5"/>
+        <circle cx="1015" cy="8" r="8" fill="#f8fafc" stroke="#475569" stroke-width="2.6" stroke-dasharray="3.5 2.5"/>
+      </svg>
+    </div>
+
+    <!-- 4 Timeline Milestone Cards -->
+    <div class="ai-tl-cards">
+      <div class="ai-tl-card s-chat">
+        <div class="ai-tl-card-head">
+          <span class="ai-tl-stage-tag">Narrow AI</span>
+        </div>
+        <div class="ai-tl-img-frame">
+          <img src="talks/01-agentic-pmx/images/ai-tl-01-chatbot.jpg" alt="Simple boxy retro chatbot terminal with a fixed decision tree"/>
+        </div>
+        <div class="ai-tl-card-title">Simple Chatbots</div>
+        <div class="ai-tl-card-body">
+          Rule-based programs and narrow pattern matching limited to <strong>small-scope tasks</strong>.
+        </div>
+        <div class="ai-tl-meters">
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Breadth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill" style="width: 16%;"></div></div>
+            <span class="ai-tl-meter-val">Narrow</span>
+          </div>
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Depth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill" style="width: 18%;"></div><span class="ai-tl-expert-tick"></span></div>
+            <span class="ai-tl-meter-val">Scripted</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-tl-card s-llm">
+        <div class="ai-tl-card-head">
+          <span class="ai-tl-stage-tag">Current Era</span>
+        </div>
+        <div class="ai-tl-img-frame">
+          <img src="talks/01-agentic-pmx/images/intern-03-environment.jpg" alt="AI Intern agent working inside bounded workspace with approved tools"/>
+        </div>
+        <div class="ai-tl-card-title">LLMs &amp; Agentic AI</div>
+        <div class="ai-tl-card-body">
+          <strong>Broad general capability</strong> across coding, reasoning, writing, and multi-step tool execution.
+        </div>
+        <div class="ai-tl-meters">
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Breadth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-broad" style="width: 82%;"></div></div>
+            <span class="ai-tl-meter-val v-broad">Broad</span>
+          </div>
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Depth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-depth" style="width: 54%;"></div><span class="ai-tl-expert-tick"></span></div>
+            <span class="ai-tl-meter-val v-gap">&lt; Expert</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-tl-card s-agi">
+        <div class="ai-tl-card-head">
+          <span class="ai-tl-stage-tag">Future Horizon</span>
+        </div>
+        <div class="ai-tl-img-frame">
+          <img src="talks/01-agentic-pmx/images/ai-tl-03-agi.jpg" alt="Autonomous AGI scientist robot orchestrating multi-domain research panels"/>
+        </div>
+        <div class="ai-tl-card-title">Artificial General Intelligence (AGI)</div>
+        <div class="ai-tl-card-body">
+          <strong>Human expert-level mastery</strong>, judgment, and autonomy across every domain.
+        </div>
+        <div class="ai-tl-meters">
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Breadth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-future" style="width: 96%;"></div></div>
+            <span class="ai-tl-meter-val">Universal</span>
+          </div>
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Depth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-future" style="width: 80%;"></div><span class="ai-tl-expert-tick"></span></div>
+            <span class="ai-tl-meter-val">Expert</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-tl-card s-asi">
+        <div class="ai-tl-card-head">
+          <span class="ai-tl-stage-tag">Theoretical</span>
+        </div>
+        <div class="ai-tl-img-frame">
+          <img src="talks/01-agentic-pmx/images/ai-tl-04-asi.jpg" alt="Luminous geometric neural-constellation sphere symbolizing Artificial Superintelligence"/>
+        </div>
+        <div class="ai-tl-card-title">Artificial Superintelligence (ASI)</div>
+        <div class="ai-tl-card-body">
+          Capability <strong>far surpassing</strong> collective human expertise across every domain.
+        </div>
+        <div class="ai-tl-meters">
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Breadth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-super" style="width: 100%;"></div></div>
+            <span class="ai-tl-meter-val">Universal</span>
+          </div>
+          <div class="ai-tl-meter-row">
+            <span class="ai-tl-meter-lbl">Depth</span>
+            <div class="ai-tl-meter-bar"><div class="ai-tl-meter-fill f-super" style="width: 100%;"></div><span class="ai-tl-expert-tick"></span></div>
+            <span class="ai-tl-meter-val">≫ Expert</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="neopmx-pillar p-blue">
-    <h3 class="neopmx-pillar-title">Deterministic &amp; Regulated Systems</h3>
-    <p>
-      Separate probabilistic code generation from deterministic execution: private VPC LLMs generate
-      transparent R and NONMEM scripts executed on validated engines for traceable, QC-ready outputs
-      aligned with FDA AI Guidance, ICH M15, and ALCOA+.
-    </p>
-  </div>
-  <div class="neopmx-pillar p-indigo">
-    <h3 class="neopmx-pillar-title">Open-Source PMx Toolchain</h3>
-    <p>
-      End-to-end worked examples spanning data assembly, EDA, population PK development, VPC evaluation,
-      and covariate forest simulations powered by <code>pmxhelpr</code>, <code>hyperion</code>,
-      <code>mrgsolve</code>, <code>yspec</code>, <code>pointblank</code>, and <code>rv</code>.
-    </p>
+
+  <!-- Reality Check: Broad Generalist vs. Domain Expert -->
+  <div class="ai-tl-reality">
+    <div class="ai-tl-box b-now">
+      <div class="ai-tl-box-head">
+        <span class="ai-tl-box-title">Wide General Capability Set</span>
+        <span class="ai-tl-box-pill">Strengths Today</span>
+      </div>
+      <ul class="ai-tl-list">
+        <li>Rapid execution of <strong>programmatic tasks</strong>.</li>
+        <li>Ability to identify and synthesize literature, write code, and iterate across workflows with <strong>broad cross-domain fluency</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="ai-tl-box b-gap">
+      <div class="ai-tl-box-head">
+        <span class="ai-tl-box-title">Not a Replacement for Human Subject Matter Expertise</span>
+        <span class="ai-tl-box-pill">The Expert Gap</span>
+      </div>
+      <ul class="ai-tl-list">
+        <li>AI lacks <strong>scientific context, judgment</strong>, and regulatory accountability.</li>
+        <li>AI is a transformative tool that still requires the <strong>hand of an SME</strong> to wield it to its full potential.</li>
+      </ul>
+    </div>
   </div>
 </div>
 ```
