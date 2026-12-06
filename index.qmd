@@ -234,8 +234,14 @@ page-layout: full
 
 ## Presentations
 
+:::: {.neopmx-presentations-layout}
 ::: {#talks-listing}
 :::
+
+```{=html}
+<aside id="neopmx-categories-slot" class="neopmx-cat-sidebar" aria-label="Presentation categories"></aside>
+```
+::::
 
 ```{=html}
 <div class="neopmx-about">
@@ -244,4 +250,16 @@ page-layout: full
   with reproducible R scripts and open source code hosted on
   <a href="https://github.com/ryancrass/neopmx" target="_blank" rel="noopener">GitHub</a>.
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const src = document.getElementById("quarto-margin-sidebar");
+  const dst = document.getElementById("neopmx-categories-slot");
+  if (!src || !dst) return;
+  const title = src.querySelector(".quarto-listing-category-title");
+  const list = src.querySelector(".quarto-listing-category");
+  if (title) dst.appendChild(title);
+  if (list) dst.appendChild(list);
+});
+</script>
 ```

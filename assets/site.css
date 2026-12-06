@@ -10,9 +10,15 @@ body {
   margin-right: 8px;
 }
 
-/* Hide Quarto's default plain title block on index.qmd since we render a custom hero */
-.neopmx-home #title-block-header {
+/* Hide Quarto's default plain title block and top-level margin sidebar on index.qmd;
+   categories are relocated beside the Presentations listing instead. */
+.neopmx-home #title-block-header,
+.neopmx-home #quarto-margin-sidebar {
   display: none;
+}
+
+.neopmx-home #quarto-content.page-columns main.column-page-left {
+  grid-column: page-start / page-end;
 }
 
 /* Hero Banner */
@@ -24,9 +30,9 @@ body {
   background: linear-gradient(135deg, #0f172a 0%, #111c2d 60%, #092218 100%);
   color: #f8fafc;
   border-radius: 16px;
-  padding: 2.4rem 2.75rem;
+  padding: 2.2rem 2.75rem;
   margin-top: 0.75rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
   border: 1px solid rgba(34, 197, 94, 0.22);
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
 }
@@ -64,17 +70,18 @@ body {
 }
 
 .neopmx-hero-desc {
-  font-size: 0.98rem;
+  font-size: 0.97rem;
   line-height: 1.6;
   color: #cbd5e1;
-  margin: 0 0 1.25rem 0;
-  max-width: 62ch;
+  margin: 0 0 0.85rem 0;
+  max-width: 78ch;
 }
 
 .neopmx-hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+  margin-top: 1.35rem;
 }
 
 .neopmx-btn-primary {
@@ -118,7 +125,7 @@ body {
 
 .neopmx-hero-logo {
   flex: 0 0 auto;
-  width: 178px;
+  width: 196px;
   height: auto;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
 }
@@ -177,7 +184,7 @@ body {
 
 .ai-tl-here-stem {
   width: 2.5px;
-  height: 28px;
+  height: 32px;
   background: #0d9488;
 }
 
@@ -217,7 +224,7 @@ body {
 
 .ai-tl-img-frame {
   width: 100%;
-  height: 122px;
+  height: 148px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid #e2e8f0;
@@ -292,9 +299,9 @@ body {
 
 .ai-tl-meter-row {
   display: grid;
-  grid-template-columns: 52px 1fr 58px;
+  grid-template-columns: 60px 1fr 62px;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .ai-tl-meter-lbl {
@@ -383,15 +390,16 @@ body {
 
 .ai-tl-box-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 12px;
+  flex-wrap: nowrap;
 }
 
 .ai-tl-box-title {
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 800;
+  line-height: 1.3;
   color: #0f766e;
 }
 
@@ -448,6 +456,67 @@ main.content h2 {
   margin-bottom: 1.25rem;
 }
 
+/* Presentations + inline Categories sidebar */
+.neopmx-presentations-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.neopmx-cat-sidebar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.neopmx-cat-sidebar .quarto-listing-category-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #475569;
+  margin: 0 0 0.6rem 0;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.neopmx-cat-sidebar .quarto-listing-category {
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.neopmx-cat-sidebar .quarto-listing-category .category {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  color: #334155;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.neopmx-cat-sidebar .quarto-listing-category .category:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.neopmx-cat-sidebar .quarto-listing-category .category.active {
+  background: #ecfdf5;
+  color: #15803d;
+  font-weight: 700;
+}
+
+.neopmx-cat-sidebar .quarto-category-count {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
 /* Listing Card Polish */
 .quarto-grid-item.card {
   border-radius: 12px;
@@ -489,7 +558,7 @@ main.content h2 {
 }
 
 /* Responsive */
-@media (max-width: 960px) {
+@media (max-width: 992px) {
   .ai-tl-stage {
     padding-top: 0;
   }
@@ -521,6 +590,9 @@ main.content h2 {
   }
   .neopmx-hero-logo {
     width: 140px;
+  }
+  .neopmx-presentations-layout {
+    grid-template-columns: 1fr;
   }
 }
 
