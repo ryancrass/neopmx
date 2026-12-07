@@ -12,13 +12,13 @@ knitr::opts_chunk$set(
 )
 ```
 
-# NeoPMx <a href="https://ryancrass.github.io/neopmx/"><img src="assets/logo.png" align="right" height="138" alt="NeoPMx hex sticker" /></a>
+# NeoPMx <a href="https://neopmx.com/"><img src="assets/logo.png" align="right" height="138" alt="NeoPMx hex sticker" /></a>
 
 **Automate the Code. Free Your Mind.**
 
 **NeoPMx** is an open-source collection of interactive Quarto Reveal.js presentations, architecture diagrams, and worked examples exploring **pharmacometrics + agentic AI**.
 
-- **Live site:** <https://ryancrass.github.io/neopmx/>
+- **Live site:** <https://neopmx.com/>
 
 ## Why NeoPMx?
 
@@ -29,6 +29,6 @@ aspects of modeling and simulation, scientist impact shifts toward analysis plan
 
 | Deck | Subtitle | Category | Links |
 | :--- | :--- | :--- | :--- |
-| **01 · Pharmacometrics + AI** | *Scientists thrive while technicians struggle to survive.* | Agentic Workflows | [Slides](https://ryancrass.github.io/neopmx/talks/01-agentic-pmx/01-agentic-pmx.html) · [Source](talks/01-agentic-pmx/01-agentic-pmx.qmd) |
+| **01 · Pharmacometrics + AI** | *Scientists thrive while technicians struggle to survive.* | Agentic Workflows | [Slides](https://neopmx.com/talks/01-agentic-pmx/01-agentic-pmx.html) · [Source](talks/01-agentic-pmx/01-agentic-pmx.qmd) |
 
 

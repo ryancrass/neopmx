@@ -15,7 +15,14 @@ execute:
 website:
   title: "NeoPMx"
   description: "Automate the Code. Free Your Mind. Interactive presentations and workflows for agentic pharmacometrics."
+  site-url: https://neopmx.com
+  repo-url: https://github.com/ryancrass/neopmx
   favicon: assets/logo.png
+  open-graph:
+    image: assets/logo.png
+  twitter-card:
+    image: assets/logo.png
+    card-style: summary
   navbar:
     logo: assets/logo.png
     logo-alt: "NeoPMx hex sticker logo"

@@ -1,12 +1,12 @@
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# NeoPMx <a href="https://ryancrass.github.io/neopmx/"><img src="assets/logo.png" align="right" height="138" alt="NeoPMx hex sticker" /></a>
+# NeoPMx <a href="https://neopmx.com/"><img src="assets/logo.png" align="right" height="138" alt="NeoPMx hex sticker" /></a>
 
 **Automate the Code. Free Your Mind.**
 
 **NeoPMx** is an open-source collection of interactive Quarto Reveal.js presentations, architecture diagrams, and worked examples exploring **pharmacometrics + agentic AI**.
 
-- **Live site:** <https://ryancrass.github.io/neopmx/>
+- **Live site:** <https://neopmx.com/>
 
 ## Why NeoPMx?
 
@@ -22,7 +22,7 @@ NeoPMx focuses on three core pillars:
 
 | Deck | Subtitle | Category | Links |
 | :--- | :--- | :--- | :--- |
-| **01 · Pharmacometrics + AI** | *Scientists thrive while technicians struggle to survive.* | Agentic Workflows | [Slides](https://ryancrass.github.io/neopmx/talks/01-agentic-pmx/01-agentic-pmx.html) · [Source](talks/01-agentic-pmx/01-agentic-pmx.qmd) |
+| **01 · Pharmacometrics + AI** | *Scientists thrive while technicians struggle to survive.* | Agentic Workflows | [Slides](https://neopmx.com/talks/01-agentic-pmx/01-agentic-pmx.html) · [Source](talks/01-agentic-pmx/01-agentic-pmx.qmd) |
 
 ## Repository Structure
 
@@ -75,8 +75,8 @@ quarto render
 2. Update the YAML frontmatter (`title`, `subtitle`, `categories`) and slide content.
 3. `assets/custom.scss` and `talks/_metadata.yml` automatically apply the NeoPMx title-slide hex badge and back-to-home navigation, and `index.qmd` automatically lists the new deck.
 
-### 4. Publishing to GitHub Pages
+### 4. Publishing to GitHub Pages (`neopmx.com`)
 
-The site is automatically rendered and deployed to GitHub Pages via GitHub Actions (`.github/workflows/publish.yml`) on every push to `main`.
+The site is automatically rendered and deployed to GitHub Pages (`https://neopmx.com/`) via GitHub Actions (`.github/workflows/publish.yml`) on every push to `main`. Requests to the legacy `https://ryancrass.github.io/neopmx/` URL automatically redirect to `https://neopmx.com/`. See [DEPLOYMENT.md](DEPLOYMENT.md) for Cloudflare DNS and custom domain setup details.
 
 New R packages added to `rproject.toml` for rendering should also be reflected in the `Install R dependencies` step in `.github/workflows/publish.yml`.
